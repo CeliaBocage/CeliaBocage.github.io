@@ -581,6 +581,28 @@ const cards = [
   // === EXPERIENCES ===
   {
     page: 'experiences',
+    title: `Apprentie cybersécurité - <a href="https://www.horiba.com" target="_blank" style="color: inherit; text-decoration: underline;">HORIBA ABX</a>`,
+    location: `Montpellier`,
+    date_range: `Depuis sept. 2026`,
+    image_url: null,
+    link_url: `https://www.horiba.com`,
+    context: `ALTERNANCE`,
+    category: `["Cybersécurité"]`,
+    languages: `[]`,
+    tools: `[]`,
+    libraries: `[]`,
+    tags: `["Cybersécurité","Alternance","Dispositifs médicaux"]`,
+    featured: 1,
+    sort_order: 0,
+    start_date: `2026-09`,
+    end_date: null,
+    description: `<ul class="card-description">
+    <li>Alternance du <strong>cycle ingénieur EPITA</strong>, majeure <strong>Cybersécurité &amp; Système</strong>, de septembre 2026 à juillet 2029.</li>
+    <li>Cybersécurité au sein d'un fabricant de <strong>dispositifs de diagnostic in vitro</strong> (automates d'hématologie et de chimie clinique).</li>
+</ul>`,
+  },
+  {
+    page: 'experiences',
     title: `Stage Tech, AI Governance &amp; Citizen Developers - <a href="https://weborama.com" target="_blank" style="color: inherit; text-decoration: underline;">Weborama</a>`,
     location: `Levallois-Perret`,
     date_range: `4 mois`,

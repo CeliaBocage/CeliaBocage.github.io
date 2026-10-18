@@ -4,7 +4,7 @@ Bienvenue sur le dépôt GitHub de mon portfolio en ligne. Ce site, conçu comme
 
 ## 🎯 Objectif
 
-L'objectif principal de ce portfolio est d'appuyer mes candidatures pour un **stage en cybersécurité** (Sécurité offensive, SOC, ou analyse de vulnérabilités) pour la période de **Février à Juillet 2026**.
+Ce portfolio présente mon parcours d'élève ingénieure à l'EPITA (majeure Cybersécurité & Système) et d'**apprentie cybersécurité chez HORIBA ABX** (sept. 2026 - juil. 2029). Je ne suis pas en recherche de poste.
 
 ## 📂 Contenu du Portfolio
 
