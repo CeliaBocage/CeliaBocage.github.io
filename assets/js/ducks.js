@@ -11,7 +11,11 @@
     const STORAGE_KEY = 'ducks-found';
 
     const SPECIAL_DUCKS = {
-        // exemple : terminal: (duck, detail) => { ... },
+        // Le canard de la page Projets emmène à la Villa d'Audenge,
+        // après un court délai pour laisser voir la bulle.
+        villa: () => {
+            setTimeout(() => window.location.assign('https://villa-audenge.celiabocage.com/'), 600);
+        },
     };
 
     function loadFound() {
