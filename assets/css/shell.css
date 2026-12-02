@@ -57,3 +57,31 @@
     font-size: 16px;
   }
 }
+
+/* "sl" : un canard passe à la place du train */
+.mare-screen {
+  overflow-x: hidden;
+}
+
+.mare-parade {
+  width: max-content;
+  min-width: 100%;
+  white-space: pre;
+  color: var(--duck);
+  animation: mare-parade 5s linear forwards;
+}
+
+@keyframes mare-parade {
+  from {
+    translate: 100% 0;
+  }
+  to {
+    translate: -100% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mare-parade {
+    animation: none;
+  }
+}

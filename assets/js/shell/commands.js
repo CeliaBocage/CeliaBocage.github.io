@@ -5,9 +5,18 @@
 (function () {
     const MAX_HISTORY = 50;
 
+    // Une réponse par tentative ; la dernière reste.
+    const SUDO_REPLIES = [
+        'visiteur n\'est pas dans le fichier sudoers. Cet incident sera signalé au canard.',
+        'Encore ? Le canard prend des notes.',
+        'Le canard a transmis ton dossier à sa mère.',
+        'Coin. (Traduction : non.)',
+    ];
+
     function create(fs, ui) {
         let cwd = fs.home;
         const history = [];
+        let sudoTries = 0;
         const path = (arg) => fs.resolve(arg, cwd);
         const label = () => (cwd === fs.home || cwd.startsWith(`${fs.home}/`)
             ? `~${cwd.slice(fs.home.length)}` : cwd);
@@ -100,7 +109,16 @@
                 return '';
             } }],
             // Non listées dans help.
-            ['sudo', { run: () => 'visiteur n\'est pas dans le fichier sudoers. Le canard a été prévenu.' }],
+            ['sudo', { run: () => {
+                const reply = SUDO_REPLIES[Math.min(sudoTries, SUDO_REPLIES.length - 1)];
+                sudoTries += 1;
+                return reply;
+            } }],
+            // La faute de frappe classique pour "ls".
+            ['sl', { run: () => {
+                ui.parade();
+                return '';
+            } }],
             ['coin', { run: () => 'Coin coin.' }],
         ]);
 
