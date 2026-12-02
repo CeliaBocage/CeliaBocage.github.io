@@ -1,0 +1,59 @@
+/* ===== Terminal caché de l'accueil (assets/js/shell/) ===== */
+
+/* Sans cela, une longue ligne élargit la colonne du terminal */
+.home .terminal {
+  min-width: 0;
+}
+
+.terminal [hidden] {
+  display: none;
+}
+
+.mare-screen {
+  max-height: 18rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.mare-typed {
+  margin-top: 0.5rem;
+  color: var(--on-pond-muted);
+}
+
+.mare-output {
+  color: #fff;
+}
+
+.mare-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.5rem;
+  margin-top: 0.6rem;
+}
+
+.mare-input {
+  flex: 1;
+  min-width: 8rem;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #fff;
+  font: inherit;
+  caret-color: var(--duck);
+}
+
+.terminal.is-open:focus-within {
+  outline: 1px solid rgba(255, 200, 61, 0.45);
+}
+
+/* En dessous de 16px, iOS zoome à la prise de focus */
+@media (pointer: coarse) {
+  .mare-input {
+    font-size: 16px;
+  }
+}
