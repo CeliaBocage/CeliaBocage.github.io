@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Célia Bocage – Page introuvable</title>
+    <meta name="robots" content="noindex">
+    <link rel="icon" href="/assets/Images/duck.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/css/home.css">
+    <link rel="stylesheet" href="/assets/css/theme.css">
+    <link rel="stylesheet" href="/assets/css/not-found.css">
+    <script src="/assets/js/theme.js"></script>
+</head>
+<body class="home lost">
+    <nav class="home-nav">
+        <a href="/" class="home-brand">
+            <span class="logo-mark">CB</span>
+            Célia Bocage
+        </a>
+        <ul>
+            <li><button type="button" class="theme-toggle" aria-label="Passer en mode sombre"></button></li>
+            <li><a href="/" class="home-nav-cta">Accueil</a></li>
+        </ul>
+    </nav>
+
+    <main class="lost-main">
+        <p class="lost-code">404</p>
+        <h1>Cette page a pris le large.</h1>
+        <p class="lost-text">
+            Le lien est cassé ou la page n'existe plus. Elle est peut-être
+            sous un canard : on vérifie ?
+        </p>
+
+        <div class="game-modes">
+            <button type="button" data-mode="kid" aria-pressed="true">Mode enfant : pêche</button>
+            <button type="button" data-mode="adult" aria-pressed="false">Mode adulte : tir</button>
+        </div>
+
+        <section class="game" data-game="kid" aria-label="Mini-jeu : la pêche aux canards">
+            <div class="game-head">
+                <span>Pêche aux canards</span>
+                <span class="game-tools">score <b id="score">0</b> / record <b id="best">0</b>
+                    <button type="button" class="game-zoom" aria-label="Agrandir le jeu">Agrandir</button></span>
+            </div>
+            <canvas id="pond" width="960" height="400"
+                    aria-label="Clique sur les canards pour les pêcher"></canvas>
+        </section>
+        <p class="game-help" data-game="kid">
+            Un clic pour lancer l'hameçon. Les canetons rapportent des points,
+            le doré beaucoup plus, les bottes en font perdre. 30 secondes.
+        </p>
+
+        <section class="game game-shoot" data-game="adult" aria-label="Mini-jeu : le tir aux canards" hidden>
+            <div class="game-head">
+                <span>Tir aux canards</span>
+                <span class="game-tools">score <b id="shoot-score">0</b> / record <b id="shoot-best">0</b>
+                    <button type="button" class="game-zoom" aria-label="Agrandir le jeu">Agrandir</button></span>
+            </div>
+            <canvas id="shoot" width="960" height="400"
+                    aria-label="Clique sur les canards en vol pour les toucher"></canvas>
+        </section>
+        <p class="game-help" data-game="adult" hidden>
+            Un clic pour tirer. Six balles : ça recharge tout seul quand c'est
+            vide, ou plus tôt avec <b>R</b> ou un clic droit. 30 secondes.
+        </p>
+
+        <p class="lost-links">
+            <a href="/">Retour à l'accueil</a>
+            <a href="/navigation/cv.html">Voir mon CV</a>
+        </p>
+    </main>
+
+<script src="/assets/js/game-modes.js"></script>
+<script src="/assets/js/duck-game.js"></script>
+<script src="/assets/js/duck-shoot.js"></script>
+</body>
+</html>

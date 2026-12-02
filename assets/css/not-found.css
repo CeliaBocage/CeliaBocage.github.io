@@ -1,0 +1,179 @@
+/* ===== Page 404 : la pêche aux canards ===== */
+body.lost {
+  min-height: 100vh;
+  background: var(--cream);
+}
+
+.lost-main {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 6.5rem clamp(1.2rem, 5vw, 2rem) 4rem;
+}
+
+.lost-code {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  margin-bottom: 0.4rem;
+}
+
+.lost-main h1 {
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  margin-bottom: 0.8rem;
+}
+
+.lost-text {
+  color: var(--ink-soft);
+  max-width: 34rem;
+  margin-bottom: 2rem;
+}
+
+/* Choix du mode */
+.game-modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.8rem;
+}
+
+.game-modes button {
+  font: 600 0.88rem/1 'Inter', system-ui, sans-serif;
+  padding: 0.6rem 1rem;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.game-modes button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--cream);
+}
+
+[data-theme="dark"] .game-modes button[aria-pressed="true"] {
+  color: var(--night);
+}
+
+.game.game-shoot canvas {
+  cursor: none;
+}
+
+/* Le stand de pêche : un cadre simple, pas de fausse fenêtre */
+.game {
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--pond-900);
+}
+
+.game-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--ink);
+  background: var(--cream);
+  border-bottom: 2px solid var(--ink);
+}
+
+.game-head b {
+  font-weight: 500;
+}
+
+.game-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.game-zoom {
+  font: inherit;
+  padding: 0.15rem 0.55rem;
+  border: 1.5px solid currentColor;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.game-zoom:hover {
+  background: var(--duck);
+  border-color: var(--duck);
+  color: var(--ink);
+}
+
+/* Jeu agrandi : plein écran, ou fenêtre fixe si le navigateur refuse */
+.game.is-big {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  border: none;
+  border-radius: 0;
+}
+
+.game:fullscreen {
+  display: flex;
+  flex-direction: column;
+  border: none;
+  border-radius: 0;
+}
+
+.game.is-big canvas,
+.game:fullscreen canvas {
+  width: min(100%, calc((100vh - 40px) * 2.4));
+  margin: auto;
+}
+
+.game canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: crosshair;
+  touch-action: manipulation;
+}
+
+.game-help {
+  margin-top: 0.7rem;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+.lost-links {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 2rem;
+  font-weight: 600;
+}
+
+.lost-links a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--duck);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.lost-links a:hover {
+  text-decoration-color: var(--ink);
+}
+
+[data-theme="dark"] body.lost {
+  background: var(--night);
+}
+
+[data-theme="dark"] .game {
+  border-color: var(--line);
+}
+
+[data-theme="dark"] .game-head {
+  background: var(--night);
+  border-bottom-color: var(--line);
+}
