@@ -211,6 +211,94 @@
         };
     }
 
+    // ----- Casse de la page -----
+
+    const BROKEN_PARTS = ':is(header, main, footer) :is(h1, h2, h3, p, li, img, a, button, dt, dd, pre, article)';
+    const BROKEN_SPARED = '.hidden-duck, .hidden-duck *, .mare-shell, .mare-shell *';
+    const BROKEN_VARIANTS = 8;
+    const BROKEN_RATIO = 0.55; // part des éléments abîmés
+    const BROKEN_WORDS = ['COIN', 'C̷O̷I̷N̷', '▓▓▓', 'ᴄᴏɪɴ', '�����', 'PAIN'];
+    const BROKEN_TICK = 700;
+
+    function createCracks() {
+        const ns = 'http://www.w3.org/2000/svg';
+        const svg = document.createElementNS(ns, 'svg');
+        svg.setAttribute('class', 'curse-cracks');
+        svg.setAttribute('viewBox', '0 0 100 100');
+        svg.setAttribute('preserveAspectRatio', 'none');
+        [[18, 22], [83, 64]].forEach(([cx, cy]) => {
+            for (let ray = 0; ray < 9; ray++) {
+                const angle = (ray / 9) * 2 * Math.PI + Math.random() * 0.5;
+                let points = `${cx},${cy}`;
+                for (let step = 1; step <= 4; step++) {
+                    const length = step * (4 + Math.random() * 4);
+                    const x = cx + Math.cos(angle) * length + Math.random() * 3 - 1.5;
+                    const y = cy + Math.sin(angle) * length + Math.random() * 3 - 1.5;
+                    points += ` ${x},${y}`;
+                }
+                const line = document.createElementNS(ns, 'polyline');
+                line.setAttribute('points', points);
+                svg.appendChild(line);
+            }
+        });
+        return svg;
+    }
+
+    // Remplace un mot dans quelques textes, en gardant l'original.
+    function corruptText(element, originals) {
+        element.childNodes.forEach((node) => {
+            if (node.nodeType !== Node.TEXT_NODE || originals.has(node)) return;
+            if (!node.data.trim() || Math.random() > 0.4) return;
+            const words = node.data.split(' ');
+            words[Math.floor(Math.random() * words.length)] = pickRandom(BROKEN_WORDS);
+            const broken = words.join(' ');
+            originals.set(node, { before: node.data, broken });
+            node.data = broken;
+        });
+    }
+
+    // Abîme la page, y compris le contenu chargé après coup ; renvoie la réparation.
+    function breakPage() {
+        const originals = new Map();
+        const targets = () => [...document.querySelectorAll(BROKEN_PARTS)]
+            .filter((element) => !element.matches(BROKEN_SPARED));
+
+        const damage = () => {
+            targets().forEach((element) => {
+                if (element.dataset.curse !== undefined) return;
+                const hit = Math.random() < BROKEN_RATIO;
+                element.dataset.curse = hit ? 1 + Math.floor(Math.random() * BROKEN_VARIANTS) : 0;
+                corruptText(element, originals);
+            });
+        };
+
+        const glitch = () => {
+            const list = targets();
+            if (!list.length) return;
+            const element = pickRandom(list);
+            element.classList.add('curse-glitch');
+            setTimeout(() => element.classList.remove('curse-glitch'), 450);
+        };
+
+        damage();
+        const timer = setInterval(() => {
+            damage();
+            glitch();
+        }, BROKEN_TICK);
+
+        return () => {
+            clearInterval(timer);
+            originals.forEach(({ before, broken }, node) => {
+                // Un texte réécrit entre-temps (contenu rechargé) reste tel quel.
+                if (node.data === broken) node.data = before;
+            });
+            document.querySelectorAll('[data-curse]').forEach((element) => {
+                element.removeAttribute('data-curse');
+                element.classList.remove('curse-glitch');
+            });
+        };
+    }
+
     function curse() {
         if (isCursed()) return;
         document.documentElement.setAttribute('data-cursed', '');
@@ -219,12 +307,14 @@
         const veil = document.createElement('div');
         veil.className = 'curse-veil';
         veil.setAttribute('aria-hidden', 'true');
+        veil.appendChild(createCracks());
 
         const title = document.title;
         document.title = 'C̷O̷I̷N̷.';
 
         const rain = createRain();
         const dismissWalkers = summonWalkers();
+        const repairPage = breakPage();
         const exit = document.createElement('button');
         exit.type = 'button';
         exit.className = 'curse-exit';
@@ -236,6 +326,7 @@
             veil.remove();
             rain.remove();
             dismissWalkers();
+            repairPage();
             exit.remove();
             streak = 0;
         });

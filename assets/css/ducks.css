@@ -242,6 +242,79 @@
   border-color: #ff3b3b;
 }
 
+/* ----- Page cassée (data-curse posé par ducks.js) ----- */
+html[data-cursed] {
+  overflow-x: clip;
+}
+
+.curse-cracks {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: rgba(255, 235, 235, 0.55);
+  stroke-width: 1.5px;
+}
+
+.curse-cracks polyline {
+  vector-effect: non-scaling-stroke;
+}
+
+/* Décroché : pend par un coin */
+[data-cursed] [data-curse="1"] {
+  transform-origin: top left;
+  rotate: 4deg;
+}
+
+[data-cursed] [data-curse="2"] {
+  translate: -18px 7px;
+  rotate: -2.5deg;
+}
+
+/* À l'envers dans le miroir */
+[data-cursed] [data-curse="3"] {
+  scale: -1 1;
+}
+
+[data-cursed] [data-curse="4"] {
+  transform: skewX(-14deg);
+}
+
+[data-cursed] [data-curse="5"] {
+  filter: blur(1.3px);
+}
+
+/* Tranché en deux, couleurs décalées */
+[data-cursed] [data-curse="6"] {
+  clip-path: polygon(0 0, 100% 0, 100% 42%, 96% 48%, 100% 55%, 100% 100%, 0 100%, 0 56%, 5% 50%, 0 44%);
+  text-shadow: 4px 0 rgba(255, 0, 0, 0.8), -4px 0 rgba(0, 255, 255, 0.7);
+}
+
+/* La feuille de style n'a pas chargé */
+[data-cursed] [data-curse="7"] {
+  font-family: 'Courier New', monospace;
+  color: #ff3b3b;
+  background: #000;
+  border: 2px dashed #ff3b3b;
+  border-radius: 0;
+}
+
+[data-cursed] [data-curse="8"] {
+  letter-spacing: -0.09em;
+  word-spacing: 0.8em;
+  opacity: 0.6;
+}
+
+[data-cursed] img[data-curse]:not([data-curse="0"]) {
+  rotate: 180deg;
+  filter: invert(1) contrast(1.6);
+}
+
+[data-cursed] .curse-glitch {
+  translate: 24px 0;
+  scale: 1.04 0.9;
+  filter: invert(1) hue-rotate(90deg);
+}
+
 @keyframes curse-fall {
   to {
     transform: translateY(110vh) rotate(540deg);
@@ -267,6 +340,12 @@
 
   [data-cursed] :is(h1, h2) {
     animation: none;
+  }
+
+  [data-cursed] .curse-glitch {
+    translate: none;
+    scale: none;
+    filter: none;
   }
 }
 
