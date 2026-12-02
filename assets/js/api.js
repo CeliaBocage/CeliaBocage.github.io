@@ -128,6 +128,98 @@ function miniMarkdown(text) {
     .replace(/\n/g, '<br>');
 }
 
+// ===== Rendu (partagé avec l'aperçu de l'admin) =====
+
+function chipsHtml(item) {
+  const parse = (v) => { try { return JSON.parse(v || '[]'); } catch { return []; } };
+  const chips = [];
+  if (item.context) chips.push(`<span class="chip chip-context">${item.context}</span>`);
+  parse(item.category).forEach(c => chips.push(`<span class="chip chip-category">${c}</span>`));
+  parse(item.languages).forEach(l => chips.push(`<span class="chip">${l}</span>`));
+  parse(item.tools).forEach(t => chips.push(`<span class="chip">${t}</span>`));
+  parse(item.libraries).forEach(l => chips.push(`<span class="chip">${l}</span>`));
+  parse(item.tags).forEach(t => chips.push(`<span class="chip chip-soft">${t}</span>`));
+  return chips;
+}
+
+function formatPostDate(value) {
+  const d = new Date(value);
+  if (Number.isNaN(d.getTime())) return value || '';
+  return d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+}
+
+function renderPostCardHtml(post) {
+  const chips = chipsHtml(post);
+  return `
+    <article class="post-card${post.featured ? ' post-featured' : ''}"
+      data-id="${post.id ?? ''}"
+      data-context="${post.context || ''}"
+      data-category='${post.category || '[]'}'
+      data-languages='${post.languages || '[]'}'
+      data-tools='${post.tools || '[]'}'
+      data-libraries='${post.libraries || '[]'}'
+      onclick="navigateToPost('${post.slug}')">
+      ${post.featured ? '<span class="featured-badge">★</span>' : ''}
+      ${post.image_url ? `<img src="${post.image_url}" alt="" class="post-card-image">` : ''}
+      <div class="post-card-body">
+        <time class="post-date">${formatPostDate(post.created_at)}</time>
+        <h2 class="post-title">${post.title}</h2>
+        ${post.summary ? `<p class="post-summary">${post.summary}</p>` : ''}
+      </div>
+      ${chips.length ? `<div class="chips-footer">${chips.join('')}</div>` : ''}
+    </article>`;
+}
+
+function renderPostDetailHtml(post) {
+  let tags = [];
+  try { tags = JSON.parse(post.tags || '[]'); } catch { tags = []; }
+  return `
+    <span class="post-date">${formatPostDate(post.created_at)}</span>
+    <h1 class="post-full-title">${post.title}</h1>
+    <div class="post-content">${post.content || ''}</div>
+    ${tags.length ? `<div class="post-chips">${tags.map(t => `<span class="chip">#${t}</span>`).join('')}</div>` : ''}`;
+}
+
+// Cartes mises en avant d'abord, puis `sort_order` comme ordre éditorial
+// (il suit la chronologie par défaut, et permet de forcer une carte en
+// tête quand elle le mérite). Le tri est stable : à égalité, l'ordre
+// chronologique renvoyé par l'API est conservé.
+function sortCards(cards) {
+  return cards.sort((a, b) =>
+    (b.featured ? 1 : 0) - (a.featured ? 1 : 0) ||
+    (a.sort_order ?? 0) - (b.sort_order ?? 0));
+}
+
+function renderCardHtml(card) {
+  const chips = chipsHtml(card);
+  const imageHtml = card.image_url
+    ? (card.link_url
+      ? `<a href="${card.link_url}" target="_blank"><img src="${card.image_url}" alt="" class="card-image"></a>`
+      : `<img src="${card.image_url}" alt="" class="card-image">`)
+    : '';
+  return `
+    <section class="experience-card${card.featured ? ' featured' : ''}"
+      data-id="${card.id ?? ''}"
+      data-context="${card.context || ''}"
+      data-category='${card.category || '[]'}'
+      data-languages='${card.languages || '[]'}'
+      data-tools='${card.tools || '[]'}'
+      data-libraries='${card.libraries || '[]'}'>
+      <div class="card-header">
+        <h2 class="card-title">${card.title}</h2>
+        ${imageHtml}
+        <div class="card-details-wrapper">
+          ${card.location ? `<span class="location">${card.location}</span>` : ''}
+          ${card.date_range ? `<span class="date">${card.date_range}</span>` : ''}
+        </div>
+      </div>
+      <div class="card-content">
+        ${card.description || ''}
+      </div>
+      ${chips.length ? `<div class="chips-footer">${chips.join('')}</div>` : ''}
+    </section>`;
+}
+
 // ===== Page Posts =====
 async function loadPosts() {
   const container = document.getElementById('posts-grid');
@@ -152,48 +244,7 @@ async function loadPosts() {
       return;
     }
 
-    container.innerHTML = posts.map(post => {
-      const tags = JSON.parse(post.tags || '[]');
-      const catValues = JSON.parse(post.category || '[]');
-      const languages = JSON.parse(post.languages || '[]');
-      const tools = JSON.parse(post.tools || '[]');
-      const libs = JSON.parse(post.libraries || '[]');
-      const date = new Date(post.created_at).toLocaleDateString('fr-FR', {
-        day: 'numeric', month: 'long', year: 'numeric'
-      });
-
-      // Build display chips (same structure as cards)
-      const chips = [];
-      if (post.context) chips.push(`<span class="chip chip-context">${post.context}</span>`);
-      catValues.forEach(c => chips.push(`<span class="chip chip-category">${c}</span>`));
-      languages.forEach(l => chips.push(`<span class="chip">${l}</span>`));
-      tools.forEach(t => chips.push(`<span class="chip">${t}</span>`));
-      libs.forEach(l => chips.push(`<span class="chip">${l}</span>`));
-      tags.forEach(t => chips.push(`<span class="chip chip-soft">${t}</span>`));
-
-      return `
-        <article class="post-card${post.featured ? ' post-featured' : ''}"
-          data-context="${post.context || ''}"
-          data-category='${post.category || '[]'}'
-          data-languages='${post.languages || '[]'}'
-          data-tools='${post.tools || '[]'}'
-          data-libraries='${post.libraries || '[]'}'
-          onclick="navigateToPost('${post.slug}')">
-          ${post.featured ? '<span class="featured-badge">★</span>' : ''}
-          ${post.image_url ? `<img src="${post.image_url}" alt="" class="post-card-image">` : ''}
-          <div class="post-card-body">
-            <time class="post-date">${date}</time>
-            <h2 class="post-title">${post.title}</h2>
-            ${post.summary ? `<p class="post-summary">${post.summary}</p>` : ''}
-          </div>
-          ${chips.length ? `
-            <div class="chips-footer">
-              ${chips.join('')}
-            </div>
-          ` : ''}
-        </article>
-      `;
-    }).join('');
+    container.innerHTML = posts.map(renderPostCardHtml).join('');
 
     // Init filters after cards are rendered
     initCardFilters();
@@ -213,24 +264,10 @@ async function loadSinglePost(slug) {
     if (!res.ok) throw new Error('Not found');
     const post = await res.json();
 
-    const tags = JSON.parse(post.tags || '[]');
-    const date = new Date(post.created_at).toLocaleDateString('fr-FR', {
-      day: 'numeric', month: 'long', year: 'numeric'
-    });
-
     container.style.display = 'none';
     if (filters) filters.style.display = 'none';
     detail.style.display = 'block';
-    detail.querySelector('#post-detail-content').innerHTML = `
-      <span class="post-date">${date}</span>
-      <h1 class="post-full-title">${post.title}</h1>
-      <div class="post-content">${post.content}</div>
-      ${tags.length ? `
-        <div class="post-chips">
-          ${tags.map(t => `<span class="chip">#${t}</span>`).join('')}
-        </div>
-      ` : ''}
-    `;
+    detail.querySelector('#post-detail-content').innerHTML = renderPostDetailHtml(post);
     window.scrollTo(0, 0);
   } catch {
     container.style.display = 'none';
@@ -477,63 +514,7 @@ async function loadCards(page, container) {
       return;
     }
 
-    // Cartes mises en avant d'abord, puis `sort_order` comme ordre éditorial
-    // (il suit la chronologie par défaut, et permet de forcer une carte en
-    // tête quand elle le mérite). Sans ça le drapeau `featured` ne servait
-    // qu'une fois un filtre actif.
-    cards.sort((a, b) =>
-      (b.featured ? 1 : 0) - (a.featured ? 1 : 0) ||
-      (a.sort_order ?? 0) - (b.sort_order ?? 0));
-
-    container.innerHTML = cards.map(card => {
-      const tags = JSON.parse(card.tags || '[]');
-      const catValues = JSON.parse(card.category || '[]');
-      const languages = JSON.parse(card.languages || '[]');
-      const tools = JSON.parse(card.tools || '[]');
-      const libs = JSON.parse(card.libraries || '[]');
-      const featuredClass = card.featured ? ' featured' : '';
-
-      const imageHtml = card.image_url
-        ? (card.link_url
-          ? `<a href="${card.link_url}" target="_blank"><img src="${card.image_url}" alt="" class="card-image"></a>`
-          : `<img src="${card.image_url}" alt="" class="card-image">`)
-        : '';
-
-      // Build display chips
-      const chips = [];
-      if (card.context) chips.push(`<span class="chip chip-context">${card.context}</span>`);
-      catValues.forEach(c => chips.push(`<span class="chip chip-category">${c}</span>`));
-      languages.forEach(l => chips.push(`<span class="chip">${l}</span>`));
-      tools.forEach(t => chips.push(`<span class="chip">${t}</span>`));
-      libs.forEach(l => chips.push(`<span class="chip">${l}</span>`));
-      tags.forEach(t => chips.push(`<span class="chip chip-soft">${t}</span>`));
-
-      return `
-        <section class="experience-card${featuredClass}"
-          data-context="${card.context || ''}"
-          data-category='${card.category || '[]'}'
-          data-languages='${card.languages || '[]'}'
-          data-tools='${card.tools || '[]'}'
-          data-libraries='${card.libraries || '[]'}'>
-          <div class="card-header">
-            <h2 class="card-title">${card.title}</h2>
-            ${imageHtml}
-            <div class="card-details-wrapper">
-              ${card.location ? `<span class="location">${card.location}</span>` : ''}
-              ${card.date_range ? `<span class="date">${card.date_range}</span>` : ''}
-            </div>
-          </div>
-          <div class="card-content">
-            ${card.description || ''}
-          </div>
-          ${chips.length ? `
-            <div class="chips-footer">
-              ${chips.join('')}
-            </div>
-          ` : ''}
-        </section>
-      `;
-    }).join('');
+    container.innerHTML = sortCards(cards).map(renderCardHtml).join('');
 
     initCardFilters();
   } catch {
@@ -543,6 +524,8 @@ async function loadCards(page, container) {
 
 // ===== Init =====
 document.addEventListener('DOMContentLoaded', () => {
+  // L'aperçu de l'admin réutilise les fonctions de rendu, sans le reste.
+  if (document.body.hasAttribute('data-admin-preview')) return;
   trackVisit();
   initContactForm();
 

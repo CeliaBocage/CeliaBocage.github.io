@@ -113,3 +113,13 @@ CREATE TABLE IF NOT EXISTS posts (
   created_at TEXT DEFAULT (datetime('now')),
   updated_at TEXT DEFAULT (datetime('now'))
 );
+
+-- Textes des pages statiques modifiés depuis l'admin. Chaque élément HTML
+-- marqué data-edit="clé" garde son contenu d'origine dans le fichier ; une
+-- ligne ici le remplace sur le site (assets/js/content.js). Supprimer la ligne
+-- rétablit le texte d'origine. api/content.js crée la table si besoin.
+CREATE TABLE IF NOT EXISTS site_content (
+  key TEXT PRIMARY KEY,
+  value TEXT NOT NULL,
+  updated_at TEXT DEFAULT (datetime('now'))
+);

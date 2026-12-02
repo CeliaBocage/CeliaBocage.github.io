@@ -61,9 +61,16 @@ Ce site est statique. Pour le visualiser localement :
 Un tableau de bord privé permet de gérer le contenu sans toucher au code :
 
 * **URL :** `/navigation/admin.html`
-* **Fonctions :** créer / modifier / supprimer les **publications** et les **cartes**, consulter les **statistiques de visites** et les **messages de contact**.
+* **Fonctions :** modifier **tous les textes du site** (accueil, CV, CV express, introductions des pages, sous-titre…), créer / modifier / réordonner / supprimer les **cartes** et les **publications**, consulter les **statistiques de visites** et les **messages de contact**.
 * **Accès :** protégé par mot de passe. Dans Vercel, définir `ADMIN_PASSWORD_HASH` (empreinte scrypt générée par `node scripts/hash-password.js`) ou, à défaut, `ADMIN_PASSWORD` en clair. Sans l'une des deux, toute écriture est refusée.
-* **Navigation :** vue d'ensemble, recherche et filtres, onglets dans l'URL (`#posts`, `#cards`…), raccourcis `1`–`5`, `/`, `N`, `R`, `Ctrl+S`, `Échap`.
+* **Édition avec aperçu :** l'onglet *Textes des pages* affiche la vraie page à côté de la liste de ses blocs ; on clique un texte dans l'aperçu pour le modifier (éditeur visuel ou HTML), le changement s'affiche en direct, puis *Tout enregistrer*. Les cartes et publications s'ouvrent dans un éditeur plein écran avec aperçu (ordinateur / téléphone), étiquettes avec suggestions, brouillon gardé automatiquement dans le navigateur.
+* **Navigation :** `Ctrl K` recherche tout (textes, cartes, posts, pages), onglets dans l'URL (`#pages/cv`, `#cards/12`…), raccourcis `1`–`6`, `/`, `N`, `R`, `Ctrl+S`, `Échap`.
+
+### Textes modifiables
+
+Chaque élément HTML marqué `data-edit="clé"` (par ex. `<p data-edit="cv.intro">`) est un bloc modifiable. Le HTML du fichier reste le **texte d'origine** ; une valeur enregistrée dans la table `site_content` le remplace sur le site via `assets/js/content.js`, sans redéploiement. *Texte d'origine* dans l'admin supprime la ligne et rétablit le fichier.
+
+Pour rendre un nouveau passage modifiable : ajouter `data-edit="page.nom"` sur l'élément (clé unique, en minuscules) et vérifier que la page charge `assets/js/content.js`. Il apparaît tout seul dans l'admin.
 
 ### Statistiques de visites
 
@@ -86,7 +93,7 @@ Les modifications sont écrites directement dans la base Turso et apparaissent s
 
 Voir [`.env.example`](.env.example). À définir dans Vercel :
 
-* Obligatoires : `TURSO_DB_URL`, `TURSO_DB_TOKEN`, `ADMIN_PASSWORD`.
+* Obligatoires : `TURSO_DB_URL`, `TURSO_DB_TOKEN`, `ADMIN_PASSWORD_HASH` (ou `ADMIN_PASSWORD`).
 * Pour l'alerte email : `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, et `MAIL_FROM` si le domaine d'envoi est vérifié dans Resend.
 
 ## 📧 Contact

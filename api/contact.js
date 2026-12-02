@@ -61,6 +61,22 @@ export default async function handler(req, res) {
     }
   }
 
+  // Vue admin : suppression d'un message
+  if (req.method === 'DELETE') {
+    if (!isAdmin(req)) {
+      return res.status(401).json({ error: 'Non autorisé' });
+    }
+    const id = req.query.id || (req.body && req.body.id);
+    if (!id) return res.status(400).json({ error: 'Champ requis : id' });
+    try {
+      await getDb().execute({ sql: 'DELETE FROM messages WHERE id = ?', args: [id] });
+      return res.status(200).json({ success: true });
+    } catch (err) {
+      console.error('Erreur contact (delete):', err);
+      return res.status(500).json({ error: 'Erreur serveur' });
+    }
+  }
+
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
   }

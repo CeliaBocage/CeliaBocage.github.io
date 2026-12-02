@@ -5,9 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
   <title>Admin – Célia Bocage</title>
+  <link rel="icon" href="../assets/Images/duck.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/admin.css?v=6">
+  <link rel="stylesheet" href="../assets/css/admin.css?v=7">
 </head>
 <body>
 
@@ -28,27 +29,76 @@
   <!-- ===== Application ===== -->
   <div id="app" class="app" hidden>
     <header class="admin-header">
-      <div class="admin-logo">Célia Bocage · Admin</div>
+      <div class="admin-logo">Célia Bocage · <span>Admin</span></div>
+      <button id="palette-btn" class="palette-trigger" type="button" title="Tout rechercher (Ctrl K)">
+        <span>🔍 Rechercher un texte, une carte, un post…</span> <kbd>Ctrl K</kbd>
+      </button>
       <div class="admin-header-right">
-        <button id="refresh-btn" class="btn-ghost" title="Recharger les données (R)">↻ Actualiser</button>
-        <a href="../index.html" target="_blank" rel="noopener" class="link-site">↗ Voir le site</a>
+        <button id="refresh-btn" class="btn-ghost" title="Recharger les données (R)">↻</button>
+        <a href="../index.html" target="_blank" rel="noopener" class="btn-ghost">↗ Site</a>
         <button id="logout-btn" class="btn-ghost">Déconnexion</button>
       </div>
     </header>
 
     <nav class="tabs" role="tablist">
-      <a class="tab-btn" href="#overview" data-tab="overview">Vue d'ensemble <kbd>1</kbd></a>
-      <a class="tab-btn" href="#posts" data-tab="posts">Publications <span class="tab-count" id="count-posts"></span> <kbd>2</kbd></a>
+      <a class="tab-btn" href="#overview" data-tab="overview">Accueil <kbd>1</kbd></a>
+      <a class="tab-btn" href="#pages" data-tab="pages">Textes des pages <span class="tab-count" id="count-pages"></span> <kbd>2</kbd></a>
       <a class="tab-btn" href="#cards" data-tab="cards">Cartes <span class="tab-count" id="count-cards"></span> <kbd>3</kbd></a>
-      <a class="tab-btn" href="#visits" data-tab="visits">Visites <kbd>4</kbd></a>
+      <a class="tab-btn" href="#posts" data-tab="posts">Publications <span class="tab-count" id="count-posts"></span> <kbd>4</kbd></a>
       <a class="tab-btn" href="#messages" data-tab="messages">Messages <span class="tab-count" id="count-messages"></span> <kbd>5</kbd></a>
+      <a class="tab-btn" href="#visits" data-tab="visits">Visites <kbd>6</kbd></a>
     </nav>
 
     <main class="admin-main">
       <!-- Vue d'ensemble -->
       <section id="tab-overview" class="tab-panel">
-        <h2>Vue d'ensemble</h2>
         <div id="overview-content">Chargement…</div>
+      </section>
+
+      <!-- Textes des pages : liste des blocs + aperçu réel de la page -->
+      <section id="tab-pages" class="tab-panel tab-wide" hidden>
+        <div class="page-picker" id="page-picker"></div>
+        <div class="pages-workspace">
+          <aside class="blocks-pane">
+            <input type="search" id="blocks-search" class="search" placeholder="Filtrer les blocs de cette page… ( / )">
+            <p class="pane-hint">Cliquez un bloc ici <b>ou directement dans l'aperçu</b> pour le modifier.</p>
+            <div id="blocks-list" class="blocks-list"></div>
+          </aside>
+          <div class="preview-pane">
+            <div class="preview-bar">
+              <span id="page-preview-title" class="preview-title"></span>
+              <span class="spacer"></span>
+              <div class="seg" id="page-device">
+                <button type="button" data-device="desktop" class="active" title="Ordinateur">🖥</button>
+                <button type="button" data-device="mobile" title="Téléphone">📱</button>
+              </div>
+              <a id="page-open" class="btn-small" target="_blank" rel="noopener">↗ Ouvrir</a>
+            </div>
+            <div class="preview-stage" id="page-stage">
+              <iframe id="page-frame" title="Aperçu de la page"></iframe>
+            </div>
+          </div>
+        </div>
+        <div class="savebar" id="pages-savebar" hidden>
+          <span id="pages-savebar-text"></span>
+          <span class="spacer"></span>
+          <button type="button" class="btn-ghost" id="pages-discard">Tout annuler</button>
+          <button type="button" class="btn-primary" id="pages-save">Tout enregistrer <kbd>Ctrl S</kbd></button>
+        </div>
+      </section>
+
+      <!-- Cartes -->
+      <section id="tab-cards" class="tab-panel" hidden>
+        <div class="panel-head">
+          <h2>Cartes</h2>
+          <button id="new-card-btn" class="btn-primary" title="Nouvelle (N)">+ Nouvelle carte</button>
+        </div>
+        <div class="toolbar">
+          <input type="search" id="cards-search" class="search" placeholder="Rechercher un titre, un lieu, une techno… ( / )">
+          <div class="chips" id="cards-filter"></div>
+        </div>
+        <p class="pane-hint">Glissez une carte par sa poignée <b>⠿</b> pour changer l'ordre d'affichage. Les cartes ★ restent en tête de page.</p>
+        <div id="cards-list" class="item-list"></div>
       </section>
 
       <!-- Posts -->
@@ -69,25 +119,6 @@
         <div id="posts-list" class="item-list"></div>
       </section>
 
-      <!-- Cartes -->
-      <section id="tab-cards" class="tab-panel" hidden>
-        <div class="panel-head">
-          <h2>Cartes</h2>
-          <button id="new-card-btn" class="btn-primary" title="Nouvelle (N)">+ Nouvelle carte</button>
-        </div>
-        <div class="toolbar">
-          <input type="search" id="cards-search" class="search" placeholder="Rechercher un titre, un lieu… ( / )">
-          <div class="chips" id="cards-filter"></div>
-        </div>
-        <div id="cards-list" class="item-list"></div>
-      </section>
-
-      <!-- Visites -->
-      <section id="tab-visits" class="tab-panel" hidden>
-        <h2>Statistiques de visites</h2>
-        <div id="visits-content"></div>
-      </section>
-
       <!-- Messages -->
       <section id="tab-messages" class="tab-panel" hidden>
         <div class="panel-head">
@@ -99,33 +130,72 @@
         <input type="search" id="messages-search" class="search" placeholder="Rechercher un nom, un email, un mot… ( / )">
         <div id="messages-content"></div>
       </section>
+
+      <!-- Visites -->
+      <section id="tab-visits" class="tab-panel" hidden>
+        <h2>Statistiques de visites</h2>
+        <div id="visits-content"></div>
+      </section>
     </main>
 
     <footer class="admin-footer">
-      Raccourcis : <kbd>1</kbd>–<kbd>5</kbd> onglets · <kbd>/</kbd> rechercher · <kbd>N</kbd> nouveau ·
-      <kbd>R</kbd> actualiser · dans l'éditeur <kbd>Ctrl</kbd>+<kbd>S</kbd> enregistrer, <kbd>Échap</kbd> fermer
+      <kbd>Ctrl</kbd>+<kbd>K</kbd> tout rechercher · <kbd>1</kbd>–<kbd>6</kbd> onglets · <kbd>/</kbd> filtrer ·
+      <kbd>N</kbd> nouveau · <kbd>R</kbd> actualiser · <kbd>Ctrl</kbd>+<kbd>S</kbd> enregistrer · <kbd>Échap</kbd> fermer
     </footer>
   </div>
 
-  <!-- ===== Éditeur (panneau latéral) ===== -->
+  <!-- ===== Éditeur plein écran (cartes et posts) : formulaire + aperçu ===== -->
   <div id="editor" class="editor" hidden>
-    <form id="editor-form" class="editor-box">
+    <form id="editor-form" class="editor-shell" novalidate>
       <div class="editor-head">
-        <h2 id="form-title">Éditer</h2>
-        <button type="button" id="editor-close" class="btn-icon" aria-label="Fermer">✕</button>
-      </div>
-      <div id="form-fields" class="editor-body"></div>
-      <div class="editor-actions">
-        <a id="editor-view" class="link-site" target="_blank" rel="noopener" hidden>↗ Voir sur le site</a>
+        <button type="button" id="editor-close" class="btn-icon" aria-label="Fermer" title="Fermer (Échap)">←</button>
+        <div class="editor-titles">
+          <span class="editor-kind" id="editor-kind"></span>
+          <h2 id="editor-title">Éditer</h2>
+        </div>
+        <span class="save-state" id="editor-state"></span>
         <span class="spacer"></span>
-        <button type="button" id="editor-cancel" class="btn-ghost">Annuler</button>
+        <div class="seg editor-mobile-switch" id="editor-switch">
+          <button type="button" data-pane="form" class="active">Formulaire</button>
+          <button type="button" data-pane="preview">Aperçu</button>
+        </div>
+        <button type="button" id="editor-delete" class="btn-ghost danger-text">Supprimer</button>
+        <a id="editor-view" class="btn-ghost" target="_blank" rel="noopener" hidden>↗ Voir sur le site</a>
         <button type="submit" class="btn-primary">Enregistrer <kbd>Ctrl S</kbd></button>
+      </div>
+      <div class="editor-split" data-pane="form">
+        <div class="editor-form-pane">
+          <div id="editor-draft" class="draft-banner" hidden></div>
+          <div id="form-fields"></div>
+        </div>
+        <div class="editor-preview-pane">
+          <div class="preview-bar">
+            <span class="preview-title">Aperçu en direct</span>
+            <span class="spacer"></span>
+            <div class="seg" id="editor-device">
+              <button type="button" data-device="desktop" class="active" title="Ordinateur">🖥</button>
+              <button type="button" data-device="mobile" title="Téléphone">📱</button>
+            </div>
+          </div>
+          <div class="preview-stage" id="editor-stage">
+            <iframe id="editor-frame" title="Aperçu" src="admin-preview.html"></iframe>
+          </div>
+        </div>
       </div>
     </form>
   </div>
 
+  <!-- ===== Recherche globale ===== -->
+  <div id="palette" class="palette" hidden>
+    <div class="palette-box" role="dialog" aria-label="Tout rechercher">
+      <input type="search" id="palette-input" placeholder="Un texte, une carte, un post, une page…" autocomplete="off">
+      <div id="palette-results" class="palette-results"></div>
+      <div class="palette-foot"><kbd>↑</kbd><kbd>↓</kbd> naviguer · <kbd>Entrée</kbd> ouvrir · <kbd>Échap</kbd> fermer</div>
+    </div>
+  </div>
+
   <div id="toast" class="toast" role="status"></div>
 
-  <script src="../assets/js/admin.js?v=6"></script>
+  <script src="../assets/js/admin.js?v=7"></script>
 </body>
 </html>

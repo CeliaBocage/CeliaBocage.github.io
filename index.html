@@ -38,14 +38,14 @@
     <header class="hero">
         <div class="hero-inner">
             <div class="hero-text">
-                <p class="hero-kicker">Cybersécurité · Systèmes · Data</p>
-                <h1>Célia Bocage</h1>
-                <p class="hero-role">
+                <p data-edit="home.kicker" class="hero-kicker">Cybersécurité · Systèmes · Data</p>
+                <h1 data-edit="home.name">Célia Bocage</h1>
+                <p data-edit="home.role" class="hero-role">
                     Élève ingénieure <strong>EPITA</strong>, majeure
                     <strong>Cybersécurité &amp; Système</strong>, et apprentie
                     cybersécurité chez <strong>HORIBA ABX</strong>.
                 </p>
-                <div class="hero-actions">
+                <div data-edit="home.actions" class="hero-actions">
                     <a href="navigation/cv.html" class="btn btn-primary">Voir mon CV</a>
                     <a href="navigation/projets.html" class="btn btn-secondary">Mes projets</a>
                 </div>
@@ -61,7 +61,7 @@
                 </div>
                 <div class="terminal-body">
                     <p class="cmd"><span class="prompt">$</span> cat profil.txt</p>
-                    <dl>
+                    <dl data-edit="home.profile">
                         <dt>Poste</dt><dd>Apprentie cybersécurité, HORIBA ABX</dd>
                         <dt>Cursus</dt><dd>Ingénieure EPITA, Cyber &amp; Système</dd>
                         <dt>Focus</dt><dd>Pentest, CTF, gouvernance IA</dd>
@@ -86,14 +86,14 @@
 
     <section class="water">
         <div class="water-inner">
-            <div class="stats" aria-label="Quelques chiffres">
+            <div data-edit="home.stats" class="stats" aria-label="Quelques chiffres">
                 <div class="stat"><span class="stat-value">2029</span><span class="stat-label">Diplôme d'ingénieure, en apprentissage</span></div>
                 <div class="stat"><span class="stat-value">3</span><span class="stat-label">Expériences tech : HORIBA, Weborama, ArtMajeur</span></div>
                 <div class="stat"><span class="stat-value">99,9 %</span><span class="stat-label">Précision de notre OCR neuronal en C</span></div>
                 <div class="stat"><span class="stat-value">200</span><span class="stat-label">Membres dans l'association que je préside</span></div>
             </div>
 
-            <article class="featured">
+            <article data-edit="home.featured" class="featured">
                 <div class="featured-label">Projet phare</div>
                 <h2>DB360 : la base d'événements qui explique les métriques</h2>
                 <p>
@@ -112,57 +112,57 @@
 
     <main>
         <section id="explorer" class="explore">
-            <h2>Explorer</h2>
+            <h2 data-edit="home.explore.title">Explorer</h2>
             <div class="explore-grid">
                 <a href="navigation/cv.html" class="explore-card explore-card-main">
                     <span class="explore-icon"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
                     <h3>Le CV complet</h3>
-                    <p>Tout mon parcours sur une page : formations, expériences, compétences et langues.</p>
+                    <p data-edit="home.explore.cv">Tout mon parcours sur une page : formations, expériences, compétences et langues.</p>
                     <span class="explore-arrow">→</span>
                 </a>
                 <a href="navigation/formations.html" class="explore-card">
                     <span class="explore-icon"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg></span>
                     <h3>Formations</h3>
-                    <p>EPITA, semestre en Irlande, BAFA.</p>
+                    <p data-edit="home.explore.formations">EPITA, semestre en Irlande, BAFA.</p>
                     <span class="explore-arrow">→</span>
                 </a>
                 <a href="navigation/experiences.html" class="explore-card">
                     <span class="explore-icon"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg></span>
                     <h3>Expériences</h3>
-                    <p>Cybersécurité, gouvernance IA, data science.</p>
+                    <p data-edit="home.explore.experiences">Cybersécurité, gouvernance IA, data science.</p>
                     <span class="explore-arrow">→</span>
                 </a>
                 <a href="navigation/projets.html" class="explore-card">
                     <span class="explore-icon"><svg viewBox="0 0 24 24"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg></span>
                     <h3>Projets</h3>
-                    <p>DB360, Kōan, OCR, jeux vidéo, sites en production.</p>
+                    <p data-edit="home.explore.projets">DB360, Kōan, OCR, jeux vidéo, sites en production.</p>
                     <span class="explore-arrow">→</span>
                 </a>
                 <a href="navigation/vie-associative.html" class="explore-card">
                     <span class="explore-icon"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-6 6.5-6s6.5 2.5 6.5 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2 .7 3.5 2.8 3.5 6"/></svg></span>
                     <h3>Vie associative</h3>
-                    <p>La Cave, Staff' Communication, Scouts.</p>
+                    <p data-edit="home.explore.vie-associative">La Cave, Staff' Communication, Scouts.</p>
                     <span class="explore-arrow">→</span>
                 </a>
                 <a href="navigation/passions.html" class="explore-card">
                     <span class="explore-icon"><svg viewBox="0 0 24 24"><path d="M2 8c2.5-2 4.5-2 7 0s4.5 2 7 0 4.5-2 6 0M2 14c2.5-2 4.5-2 7 0s4.5 2 7 0 4.5-2 6 0M2 20c2.5-2 4.5-2 7 0s4.5 2 7 0 4.5-2 6 0"/></svg></span>
                     <h3>Passions</h3>
-                    <p>CTF, rugby, surf, plongée, photographie.</p>
+                    <p data-edit="home.explore.passions">CTF, rugby, surf, plongée, photographie.</p>
                     <span class="explore-arrow">→</span>
                 </a>
                 <a href="navigation/posts.html" class="explore-card">
                     <span class="explore-icon"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg></span>
                     <h3>Publications</h3>
-                    <p>Articles et retours d'expérience.</p>
+                    <p data-edit="home.explore.posts">Articles et retours d'expérience.</p>
                     <span class="explore-arrow">→</span>
                 </a>
             </div>
         </section>
 
         <section class="contact-band">
-            <h2>Me contacter</h2>
-            <p>Une question, un projet, un CTF à partager : écrivez-moi.</p>
-            <div class="contact-links">
+            <h2 data-edit="home.contact.title">Me contacter</h2>
+            <p data-edit="home.contact.text">Une question, un projet, un CTF à partager : écrivez-moi.</p>
+            <div data-edit="home.contact.links" class="contact-links">
                 <a href="navigation/cv.html#contact" class="btn btn-accent">Formulaire de contact</a>
                 <a href="https://www.linkedin.com/in/célia-bocage-549b082ab" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn</a>
                 <a href="https://github.com/CeliaBocage" target="_blank" rel="noopener" class="btn btn-ghost">GitHub</a>
@@ -177,6 +177,7 @@
         </p>
     </footer>
 
+<script src="assets/js/content.js"></script>
 <script src="assets/js/main.js"></script>
 <script src="assets/js/api.js"></script>
 <script src="assets/js/ducks.js"></script>

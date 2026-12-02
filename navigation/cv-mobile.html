@@ -20,15 +20,15 @@
             <a href="../index.html" class="cvm-brand"><span class="cvm-mark">CB</span>Accueil</a>
             <button type="button" class="theme-toggle" aria-label="Passer en mode sombre"></button>
         </div>
-        <h1>Célia Bocage</h1>
-        <p class="cvm-role">Apprentie cybersécurité · <strong>HORIBA ABX</strong></p>
-        <p class="cvm-sub">Élève ingénieure EPITA, majeure Cybersécurité &amp; Système (2026 - 2029)</p>
-        <ul class="cvm-facts">
+        <h1 data-edit="cvm.name">Célia Bocage</h1>
+        <p data-edit="cvm.role" class="cvm-role">Apprentie cybersécurité · <strong>HORIBA ABX</strong></p>
+        <p data-edit="cvm.sub" class="cvm-sub">Élève ingénieure EPITA, majeure Cybersécurité &amp; Système (2026 - 2029)</p>
+        <ul data-edit="cvm.facts" class="cvm-facts">
             <li>📍 Montpellier</li>
             <li>🎓 Alternance jusqu'en juil. 2029</li>
             <li>🇬🇧 Anglais bilingue</li>
         </ul>
-        <nav class="cvm-actions" aria-label="Me contacter">
+        <nav data-edit="cvm.actions" class="cvm-actions" aria-label="Me contacter">
             <a href="mailto:celia.bocage.pro@gmail.com" class="cvm-btn cvm-btn-main">✉️ Email</a>
             <a href="https://www.linkedin.com/in/célia-bocage-549b082ab" target="_blank" rel="noopener" class="cvm-btn">LinkedIn</a>
             <a href="https://github.com/CeliaBocage" target="_blank" rel="noopener" class="cvm-btn">GitHub</a>
@@ -37,12 +37,12 @@
     </header>
 
     <main class="cvm-main">
-        <section>
+        <section data-edit="cvm.bref">
             <h2>En bref</h2>
             <p>J'évalue la sécurité du <strong>logiciel embarqué de dispositifs médicaux</strong> : audits, conformité cryptographique, SBOM. Avant ça, gouvernance IA chez Weborama, où j'ai mis <strong>DB360</strong> en production, et 8 mois de data science chez ArtMajeur. Pentest et CTF sur mon temps libre.</p>
         </section>
 
-        <section>
+        <section data-edit="cvm.experience">
             <h2>Expérience</h2>
             <article class="cvm-item cvm-now">
                 <div class="cvm-item-top">
@@ -79,7 +79,7 @@
             </article>
         </section>
 
-        <section>
+        <section data-edit="cvm.projets">
             <h2>Projets</h2>
             <ul class="cvm-list">
                 <li><strong>DB360</strong> : base d'événements 360, MongoDB, Node.js, Docker, Grafana.</li>
@@ -89,7 +89,7 @@
             </ul>
         </section>
 
-        <section>
+        <section data-edit="cvm.competences">
             <h2>Compétences</h2>
             <p class="cvm-label">Cybersécurité</p>
             <div class="cvm-chips">
@@ -101,7 +101,7 @@
             </div>
         </section>
 
-        <section>
+        <section data-edit="cvm.formation">
             <h2>Formation</h2>
             <ul class="cvm-list">
                 <li><strong>EPITA</strong>, cycle ingénieur en apprentissage, Cybersécurité &amp; Système <span class="cvm-date">2023 - 2029</span></li>
@@ -110,7 +110,7 @@
             </ul>
         </section>
 
-        <section>
+        <section data-edit="cvm.engagement">
             <h2>Engagement</h2>
             <ul class="cvm-list">
                 <li><strong>Présidente de La Cave</strong> : 200 membres, bureau de 8, événements jusqu'à 500 convives.</li>
@@ -119,7 +119,7 @@
             </ul>
         </section>
 
-        <section>
+        <section data-edit="cvm.langues">
             <h2>Langues</h2>
             <p>Français natif · Anglais bilingue (TOEIC, TOEFL) · Espagnol professionnel · Italien notions</p>
         </section>
@@ -130,6 +130,7 @@
     <footer class="cvm-foot">
         <p>&copy; <span id="year"></span> Célia Bocage</p>
     </footer>
+    <script src="../assets/js/content.js"></script>
     <script>
         document.getElementById('year').textContent = new Date().getFullYear();
     </script>
