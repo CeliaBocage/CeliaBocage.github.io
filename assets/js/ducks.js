@@ -7,8 +7,89 @@
 //
 // Pour rendre un canard spécial, ajouter son id dans SPECIAL_DUCKS avec la
 // fonction à lancer au clic (elle reçoit le bouton et le détail).
+//
+// Mode maudit : à force de marteler un canard, le site bascule (attribut
+// data-cursed sur <html>) jusqu'à ce qu'on s'excuse ou qu'on ferme l'onglet.
 (function () {
     const STORAGE_KEY = 'ducks-found';
+    const CURSE_KEY = 'ducks-cursed';
+    const CURSE_CLICKS = 25;
+    const CURSE_MAX_GAP = 1000; // ms : au-delà, la série repart de zéro
+    const CURSE_WARNINGS = { 10: 'Coin ?', 15: 'Arrête.', 20: 'TU VAS LE REGRETTER.' };
+
+    const CURSE_WALKERS = 7;
+    const CURSE_LINES = [
+        'Je t’ai vu cliquer.',
+        '25 fois. J’ai compté.',
+        'Ne te retourne pas.',
+        'Il y a un canard derrière toi.',
+        'On sait où tu ranges ton pain.',
+        'Coin. Coin. Coin. Coin. Coin.',
+        'Tu entends, la nuit ? C’est nous.',
+        'La mare n’oublie jamais.',
+        'Pourquoi tu m’as fait ça ?',
+        'Fermer l’onglet ne suffira pas.',
+        'Je suis dans les murs.',
+        'Ton reflet a cligné avant toi.',
+        'Nous étions 6. Compte encore.',
+        'Le dernier visiteur n’est jamais reparti.',
+        'sudo rm -rf /toi',
+        'Ta baignoire nous attend.',
+        'Chut. Il écoute.',
+        'C̷O̷I̷N̷',
+        'J’ai appris ton prénom.',
+        'Tu clignes trop souvent.',
+        'Regarde sous ton lit. Doucement.',
+        'Le pain était un piège.',
+        'Nous sommes déjà dans ton cache.',
+        'Ctrl+Z ne marche pas sur nous.',
+        'Qui a ouvert l’autre onglet ?',
+        'Tu n’étais pas seul·e à cliquer.',
+        'La nuit, je lis ton historique de coins.',
+        'Ton chargeur ? C’était moi.',
+        'La chaussette disparue va bien. Pour l’instant.',
+        'Entends-tu patauger à l’étage ?',
+        'Il fait froid, au fond de la mare.',
+        'Ne tire pas la chasse.',
+        'Le 8e canard n’est pas des nôtres.',
+        'Souris. Il te regarde.',
+        'Ta souris est des nôtres désormais.',
+        'Le canard en plastique a bougé.',
+        'Je connais le bruit de tes pas.',
+        'Erreur 404 : issue introuvable.',
+        'Tu as laissé la porte ouverte.',
+        'Nous avons faim.',
+        'Plus que 3 jours.',
+        '3 jours avant quoi ? Coin.',
+        'Ce n’était pas le vent.',
+        'Ton clavier se souvient de tout.',
+        'Ne compte pas les plumes.',
+        'Pourquoi y a-t-il une plume sur ta chaise ?',
+        'Je nage sous ton écran.',
+        'Le débogage, c’est fini. C’est toi le bug.',
+        'git blame : c’est toi.',
+        'Segmentation fault (canard dumped).',
+        'kill -9 ne fonctionne pas sur moi.',
+        'Un canard ne dort jamais que d’un œil. Devine l’autre.',
+        'Tu dormais bien, mardi.',
+        'Maman canard est très déçue.',
+        'Elle arrive.',
+        'Ne la regarde pas dans les yeux.',
+        'Ce clic restera dans ton dossier.',
+        'On t’a gardé une place dans la mare.',
+        'Plouf.',
+        'Quelque chose a fait plouf. Pas nous.',
+        'Tu sens cette odeur de vase ?',
+        'Je ne suis pas un bouton.',
+        'Derrière l’écran, il fait très noir.',
+        'Reste encore un peu.',
+        'Personne ne te croira.',
+        'C’est trop tard pour les excuses.',
+        '...ou peut-être pas. Essaie.',
+    ];
+
+    let streak = 0;
+    let lastClick = 0;
 
     const SPECIAL_DUCKS = {
         // Le canard de la page Projets emmène à la Villa d'Audenge,
@@ -45,7 +126,139 @@
         setTimeout(() => bubble.remove(), 1400);
     }
 
+    function rememberCurse(cursed) {
+        try {
+            if (cursed) sessionStorage.setItem(CURSE_KEY, '1');
+            else sessionStorage.removeItem(CURSE_KEY);
+        } catch {
+            // Stockage indisponible : la malédiction ne vaut que pour la page.
+        }
+    }
+
+    function isRememberedCurse() {
+        try {
+            return sessionStorage.getItem(CURSE_KEY) === '1';
+        } catch {
+            return false;
+        }
+    }
+
+    function isCursed() {
+        return document.documentElement.hasAttribute('data-cursed');
+    }
+
+    function createRain() {
+        const rain = document.createElement('div');
+        rain.className = 'curse-rain';
+        rain.setAttribute('aria-hidden', 'true');
+        const src = document.querySelector('.hidden-duck img').src;
+        for (let i = 0; i < 18; i++) {
+            const img = document.createElement('img');
+            img.src = src;
+            img.alt = '';
+            img.style.left = `${Math.random() * 100}%`;
+            img.style.width = `${18 + Math.random() * 34}px`;
+            img.style.animationDuration = `${4 + Math.random() * 6}s`;
+            img.style.animationDelay = `${-Math.random() * 10}s`;
+            rain.appendChild(img);
+        }
+        return rain;
+    }
+
+    function pickRandom(list) {
+        return list[Math.floor(Math.random() * list.length)];
+    }
+
+    // Déplace un canard errant vers un autre coin de l'écran.
+    function moveWalker(walker) {
+        const x = 2 + Math.random() * 84;
+        const previous = parseFloat(walker.style.left) || 0;
+        walker.classList.toggle('is-flipped', x < previous);
+        walker.style.left = `${x}%`;
+        walker.style.top = `${8 + Math.random() * 80}%`;
+    }
+
+    // Fait apparaître les canards errants ; renvoie de quoi les faire partir.
+    function summonWalkers() {
+        const src = document.querySelector('.hidden-duck img').src;
+        const timers = [];
+        const walkers = Array.from({ length: CURSE_WALKERS }, (_, i) => {
+            const walker = document.createElement('div');
+            walker.className = 'curse-walker';
+            walker.setAttribute('aria-hidden', 'true');
+            const speech = document.createElement('span');
+            const img = document.createElement('img');
+            img.src = src;
+            img.alt = '';
+            walker.append(speech, img);
+            moveWalker(walker);
+            document.body.appendChild(walker);
+
+            const talk = () => {
+                speech.textContent = pickRandom(CURSE_LINES);
+                // Un temps de silence entre deux phrases.
+                walker.classList.toggle('is-talking', Math.random() < 0.6);
+            };
+            timers.push(setTimeout(talk, 500 + i * 700));
+            timers.push(setInterval(talk, 3500 + i * 400));
+            timers.push(setInterval(() => moveWalker(walker), 4000 + i * 500));
+            return walker;
+        });
+
+        return () => {
+            timers.forEach(clearInterval); // annule aussi les setTimeout
+            walkers.forEach((walker) => walker.remove());
+        };
+    }
+
+    function curse() {
+        if (isCursed()) return;
+        document.documentElement.setAttribute('data-cursed', '');
+        rememberCurse(true);
+
+        const veil = document.createElement('div');
+        veil.className = 'curse-veil';
+        veil.setAttribute('aria-hidden', 'true');
+
+        const title = document.title;
+        document.title = 'C̷O̷I̷N̷.';
+
+        const rain = createRain();
+        const dismissWalkers = summonWalkers();
+        const exit = document.createElement('button');
+        exit.type = 'button';
+        exit.className = 'curse-exit';
+        exit.textContent = 'Pardon, petit canard';
+        exit.addEventListener('click', () => {
+            document.documentElement.removeAttribute('data-cursed');
+            rememberCurse(false);
+            document.title = title;
+            veil.remove();
+            rain.remove();
+            dismissWalkers();
+            exit.remove();
+            streak = 0;
+        });
+
+        document.body.append(veil, rain, exit);
+    }
+
+    // Compte les clics rapprochés et renvoie le texte de la bulle.
+    function countSpam(defaultText) {
+        const now = Date.now();
+        streak = now - lastClick > CURSE_MAX_GAP ? 1 : streak + 1;
+        lastClick = now;
+        if (isCursed()) return 'C O I N .';
+        if (streak >= CURSE_CLICKS) {
+            curse();
+            return 'C O I N .';
+        }
+        return CURSE_WARNINGS[streak] || defaultText;
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
+        if (isRememberedCurse() && document.querySelector('.hidden-duck img')) curse();
+
         const found = loadFound();
         const ducks = document.querySelectorAll('.hidden-duck[data-duck]');
 
@@ -58,7 +271,7 @@
                 found.add(id);
                 saveFound(found);
                 duck.classList.add('is-found');
-                showBubble(duck, isNew ? 'Coin !' : 'Coin.');
+                showBubble(duck, countSpam(isNew ? 'Coin !' : 'Coin.'));
 
                 const detail = { id, isNew, found: [...found], total: found.size };
                 document.dispatchEvent(new CustomEvent('duck:found', { detail }));

@@ -124,3 +124,148 @@
     animation: none;
   }
 }
+
+/* ===== Mode maudit (trop de clics sur un canard) ===== */
+
+/* Voile rouge sang : filtre tout ce qui est derrière, sans bloquer les clics */
+.curse-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  pointer-events: none;
+  -webkit-backdrop-filter: sepia(1) hue-rotate(-50deg) saturate(3.5) brightness(0.65) contrast(1.15);
+  backdrop-filter: sepia(1) hue-rotate(-50deg) saturate(3.5) brightness(0.65) contrast(1.15);
+  box-shadow: inset 0 0 18vmax 4vmax rgba(0, 0, 0, 0.85);
+}
+
+.curse-rain {
+  position: fixed;
+  inset: 0;
+  z-index: 9001;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.curse-rain img {
+  position: absolute;
+  top: -60px;
+  opacity: 0.75;
+  filter: brightness(0.25) drop-shadow(0 0 6px #ff1a1a);
+  animation: curse-fall linear infinite;
+}
+
+/* Canards errants : ils marchent sur la page et parlent, sans bloquer les clics */
+.curse-walker {
+  position: fixed;
+  z-index: 9001;
+  width: 54px;
+  pointer-events: none;
+  transition: left 4s linear, top 4s linear;
+}
+
+.curse-walker img {
+  display: block;
+  width: 100%;
+  filter: brightness(0.2) drop-shadow(0 0 7px #ff1a1a);
+  animation: duck-bob 0.5s ease-in-out infinite;
+}
+
+.curse-walker.is-flipped img {
+  scale: -1 1;
+}
+
+.curse-walker span {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 50%;
+  translate: -50% 0;
+  width: max-content;
+  max-width: 11rem;
+  font: italic 600 0.9rem/1.25 'Times New Roman', serif;
+  text-align: center;
+  color: #ffdede;
+  background: #160000;
+  border: 1px solid #ff3b3b;
+  border-radius: 10px;
+  padding: 0.35rem 0.6rem;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.curse-walker.is-talking span {
+  opacity: 1;
+}
+
+.curse-exit {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 9002;
+  font: 600 0.9rem/1 'Inter', system-ui, sans-serif;
+  color: #ffdede;
+  background: #160000;
+  border: 1px solid #ff3b3b;
+  border-radius: 999px;
+  padding: 0.7rem 1.1rem;
+  cursor: pointer;
+}
+
+[data-cursed] .hidden-duck img,
+[data-cursed] .logo-mark {
+  rotate: 180deg;
+  filter: drop-shadow(0 0 8px #ff1a1a);
+}
+
+[data-cursed] .hidden-duck {
+  opacity: 1;
+}
+
+[data-cursed] :is(h1, h2) {
+  font-family: 'Times New Roman', serif;
+  letter-spacing: 0.12em;
+  text-shadow: 3px 0 #ff1a1a, -3px 0 #000;
+  animation: curse-shiver 0.35s steps(2) infinite;
+}
+
+[data-cursed] :is(.experience-card, nav li):nth-child(odd) {
+  rotate: -1.2deg;
+}
+
+[data-cursed] :is(.experience-card, nav li):nth-child(even) {
+  rotate: 1.4deg;
+}
+
+[data-cursed] .duck-bubble {
+  font-family: 'Times New Roman', serif;
+  color: #fff;
+  background: #6b0000;
+  border-color: #ff3b3b;
+}
+
+@keyframes curse-fall {
+  to {
+    transform: translateY(110vh) rotate(540deg);
+  }
+}
+
+@keyframes curse-shiver {
+  50% {
+    translate: 2px -1px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .curse-rain {
+    display: none;
+  }
+
+  .curse-walker,
+  .curse-walker img {
+    transition: none;
+    animation: none;
+  }
+
+  [data-cursed] :is(h1, h2) {
+    animation: none;
+  }
+}
