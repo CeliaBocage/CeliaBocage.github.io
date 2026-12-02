@@ -1,4 +1,4 @@
-const CACHE_NAME = 'portfolio-v7';
+const CACHE_NAME = 'portfolio-v8';
 const CACHE_DURATION = 60 * 60 * 1000; // 1 heure en ms
 
 const PRECACHE_URLS = [
@@ -27,7 +27,9 @@ const PRECACHE_URLS = [
     '/assets/js/api.js',
     '/assets/Images/duck.svg',
     '/assets/js/ducks.js',
-    '/assets/css/ducks.css'
+    '/assets/css/ducks.css',
+    '/assets/css/theme.css',
+    '/assets/js/theme.js'
 ];
 
 // Installation : pre-cache des ressources principales

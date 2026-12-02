@@ -117,7 +117,8 @@ h3 {
 /* Hero */
 .hero {
   position: relative;
-  min-height: 92vh;
+  min-height: 100vh;
+  min-height: 100svh;
   display: flex;
   align-items: center;
   background:
@@ -679,8 +680,12 @@ main h2 {
 }
 
 @media (max-width: 560px) {
-  .home-nav ul li:not(:last-child) {
+  .home-nav ul li:not(:nth-last-child(-n + 2)) {
     display: none;
+  }
+
+  .home-nav ul {
+    gap: 0.8rem;
   }
 
   .explore-grid {
