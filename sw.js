@@ -103,7 +103,8 @@ self.addEventListener('fetch', (event) => {
 
             if (cached) {
                 const cachedTime = cached.headers.get('sw-cache-time');
-                const isExpired = cachedTime && (Date.now() - Number(cachedTime)) > CACHE_DURATION;
+                // Sans horodatage (entree du pre-cache), l'age est inconnu : expiree.
+                const isExpired = !cachedTime || (Date.now() - Number(cachedTime)) > CACHE_DURATION;
 
                 if (!isExpired) {
                     return cached;
