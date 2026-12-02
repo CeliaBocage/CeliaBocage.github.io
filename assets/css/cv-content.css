@@ -153,3 +153,75 @@
     text-decoration: none;
   }
 }
+
+/* --- CV compact sur téléphone : détails repliés, blocs secondaires masqués --- */
+@media (max-width: 700px) {
+  .cv-mobile-hide,
+  .cv-minor {
+    display: none !important;
+  }
+
+  .cv-foldable {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .cv-item.cv-foldable > ul {
+    display: none;
+  }
+
+  .cv-item.cv-foldable.is-open > ul {
+    display: block;
+  }
+
+  .cv-item.cv-foldable h3 {
+    padding-right: 1.6rem;
+    position: relative;
+  }
+
+  .cv-item.cv-foldable h3::after {
+    content: '';
+    position: absolute;
+    right: 0.2rem;
+    top: 0.45em;
+    width: 7px;
+    height: 7px;
+    border-right: 2px solid var(--ink-soft);
+    border-bottom: 2px solid var(--ink-soft);
+    transform: rotate(45deg);
+    transition: transform 0.2s;
+  }
+
+  .cv-item.cv-foldable.is-open h3::after {
+    transform: rotate(-135deg);
+    top: 0.7em;
+  }
+
+  .cv-item {
+    padding-bottom: 0.5rem;
+  }
+
+  .cv-main-content h2 {
+    margin-top: 1.6rem;
+  }
+
+  .intro-block.cv-foldable p {
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .intro-block.cv-foldable.is-open p {
+    display: block;
+  }
+
+  .intro-block.cv-foldable:not(.is-open)::after {
+    content: 'Lire la suite';
+    display: block;
+    margin-top: 0.4rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--pond-600);
+  }
+}

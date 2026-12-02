@@ -1,4 +1,4 @@
-const CACHE_NAME = 'portfolio-v9';
+const CACHE_NAME = 'portfolio-v10';
 const CACHE_DURATION = 60 * 60 * 1000; // 1 heure en ms
 
 const PRECACHE_URLS = [
@@ -7,6 +7,7 @@ const PRECACHE_URLS = [
     '/navigation/cv.html',
     '/navigation/cv-mobile.html',
     '/assets/css/cv-mobile.css',
+    '/assets/js/cv-compact.js',
     '/assets/css/home.css',
     '/navigation/formations.html',
     '/navigation/experiences.html',
