@@ -9,7 +9,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://celia-bocage-github-io.vercel.app; frame-src 'self'; frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"
+          "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self'; frame-src 'self'; frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"
         },
         {
           "key": "X-Frame-Options",
@@ -52,6 +52,12 @@
       "source": "/:dir(lib|scripts|db)/:path*",
       "destination": "/introuvable",
       "permanent": false
+    },
+    {
+      "source": "/((?!api/).*)",
+      "has": [{ "type": "host", "value": "celia-bocage-github-io.vercel.app" }],
+      "destination": "https://www.celiabocage.com/$1",
+      "permanent": true
     }
   ]
 }

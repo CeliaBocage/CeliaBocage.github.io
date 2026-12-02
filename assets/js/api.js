@@ -1,5 +1,5 @@
 // ===== Configuration =====
-const API_BASE = 'https://celia-bocage-github-io.vercel.app/api';
+const API_BASE = '/api';
 
 // ===== Code session anonyme =====
 // Stocké en localStorage et non en sessionStorage : sessionStorage est vidé à
@@ -116,14 +116,28 @@ function initContactForm() {
   });
 }
 
+// ===== Échappement =====
+// Tout champ texte interpolé dans un template innerHTML passe par ici.
+function escapeHtml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+// Liens : seuls ces débuts sont acceptés, ce qui écarte javascript: et data:.
+function isSafeUrl(url) {
+  return /^(https?:\/\/|mailto:|\/)/i.test(String(url ?? '').trim());
+}
+
 // ===== Mini markdown -> HTML =====
 function miniMarkdown(text) {
-  return text
+  return escapeHtml(text)
     .replace(/```([\s\S]*?)```/g, '<pre><code>$1</code></pre>')
     .replace(/`([^`]+)`/g, '<code>$1</code>')
     .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
     .replace(/\*(.+?)\*/g, '<em>$1</em>')
-    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank">$1</a>')
+    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (match, label, url) =>
+      (isSafeUrl(url) ? `<a href="${url}" target="_blank">${label}</a>` : label))
     .replace(/\n\n/g, '</p><p>')
     .replace(/\n/g, '<br>');
 }
@@ -133,18 +147,19 @@ function miniMarkdown(text) {
 function chipsHtml(item) {
   const parse = (v) => { try { return JSON.parse(v || '[]'); } catch { return []; } };
   const chips = [];
-  if (item.context) chips.push(`<span class="chip chip-context">${item.context}</span>`);
-  parse(item.category).forEach(c => chips.push(`<span class="chip chip-category">${c}</span>`));
-  parse(item.languages).forEach(l => chips.push(`<span class="chip">${l}</span>`));
-  parse(item.tools).forEach(t => chips.push(`<span class="chip">${t}</span>`));
-  parse(item.libraries).forEach(l => chips.push(`<span class="chip">${l}</span>`));
-  parse(item.tags).forEach(t => chips.push(`<span class="chip chip-soft">${t}</span>`));
+  const add = (value, cls) => chips.push(`<span class="chip${cls}">${escapeHtml(value)}</span>`);
+  if (item.context) add(item.context, ' chip-context');
+  parse(item.category).forEach(c => add(c, ' chip-category'));
+  parse(item.languages).forEach(l => add(l, ''));
+  parse(item.tools).forEach(t => add(t, ''));
+  parse(item.libraries).forEach(l => add(l, ''));
+  parse(item.tags).forEach(t => add(t, ' chip-soft'));
   return chips;
 }
 
 function formatPostDate(value) {
   const d = new Date(value);
-  if (Number.isNaN(d.getTime())) return value || '';
+  if (Number.isNaN(d.getTime())) return escapeHtml(value);
   return d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
 }
 
@@ -152,19 +167,19 @@ function renderPostCardHtml(post) {
   const chips = chipsHtml(post);
   return `
     <article class="post-card${post.featured ? ' post-featured' : ''}"
-      data-id="${post.id ?? ''}"
-      data-context="${post.context || ''}"
-      data-category='${post.category || '[]'}'
-      data-languages='${post.languages || '[]'}'
-      data-tools='${post.tools || '[]'}'
-      data-libraries='${post.libraries || '[]'}'
-      onclick="navigateToPost('${post.slug}')">
+      data-id="${escapeHtml(post.id)}"
+      data-slug="${escapeHtml(post.slug)}"
+      data-context="${escapeHtml(post.context)}"
+      data-category='${escapeHtml(post.category || '[]')}'
+      data-languages='${escapeHtml(post.languages || '[]')}'
+      data-tools='${escapeHtml(post.tools || '[]')}'
+      data-libraries='${escapeHtml(post.libraries || '[]')}'>
       ${post.featured ? '<span class="featured-badge">★</span>' : ''}
-      ${post.image_url ? `<img src="${post.image_url}" alt="" class="post-card-image">` : ''}
+      ${post.image_url ? `<img src="${escapeHtml(post.image_url)}" alt="" class="post-card-image">` : ''}
       <div class="post-card-body">
         <time class="post-date">${formatPostDate(post.created_at)}</time>
-        <h2 class="post-title">${post.title}</h2>
-        ${post.summary ? `<p class="post-summary">${post.summary}</p>` : ''}
+        <h2 class="post-title">${escapeHtml(post.title)}</h2>
+        ${post.summary ? `<p class="post-summary">${escapeHtml(post.summary)}</p>` : ''}
       </div>
       ${chips.length ? `<div class="chips-footer">${chips.join('')}</div>` : ''}
     </article>`;
@@ -175,9 +190,9 @@ function renderPostDetailHtml(post) {
   try { tags = JSON.parse(post.tags || '[]'); } catch { tags = []; }
   return `
     <span class="post-date">${formatPostDate(post.created_at)}</span>
-    <h1 class="post-full-title">${post.title}</h1>
-    <div class="post-content">${post.content || ''}</div>
-    ${tags.length ? `<div class="post-chips">${tags.map(t => `<span class="chip">#${t}</span>`).join('')}</div>` : ''}`;
+    <h1 class="post-full-title">${escapeHtml(post.title)}</h1>
+    <div class="post-content">${sanitizeHtml(post.content)}</div>
+    ${tags.length ? `<div class="post-chips">${tags.map(t => `<span class="chip">#${escapeHtml(t)}</span>`).join('')}</div>` : ''}`;
 }
 
 // Cartes mises en avant d'abord, puis `sort_order` comme ordre éditorial
@@ -192,29 +207,30 @@ function sortCards(cards) {
 
 function renderCardHtml(card) {
   const chips = chipsHtml(card);
-  const imageHtml = card.image_url
-    ? (card.link_url
-      ? `<a href="${card.link_url}" target="_blank"><img src="${card.image_url}" alt="" class="card-image"></a>`
-      : `<img src="${card.image_url}" alt="" class="card-image">`)
+  const img = card.image_url
+    ? `<img src="${escapeHtml(card.image_url)}" alt="" class="card-image">`
     : '';
+  const imageHtml = img && isSafeUrl(card.link_url)
+    ? `<a href="${escapeHtml(card.link_url)}" target="_blank">${img}</a>`
+    : img;
   return `
     <section class="experience-card${card.featured ? ' featured' : ''}"
-      data-id="${card.id ?? ''}"
-      data-context="${card.context || ''}"
-      data-category='${card.category || '[]'}'
-      data-languages='${card.languages || '[]'}'
-      data-tools='${card.tools || '[]'}'
-      data-libraries='${card.libraries || '[]'}'>
+      data-id="${escapeHtml(card.id)}"
+      data-context="${escapeHtml(card.context)}"
+      data-category='${escapeHtml(card.category || '[]')}'
+      data-languages='${escapeHtml(card.languages || '[]')}'
+      data-tools='${escapeHtml(card.tools || '[]')}'
+      data-libraries='${escapeHtml(card.libraries || '[]')}'>
       <div class="card-header">
-        <h2 class="card-title">${card.title}</h2>
+        <h2 class="card-title">${sanitizeTitle(card.title)}</h2>
         ${imageHtml}
         <div class="card-details-wrapper">
-          ${card.location ? `<span class="location">${card.location}</span>` : ''}
-          ${card.date_range ? `<span class="date">${card.date_range}</span>` : ''}
+          ${card.location ? `<span class="location">${escapeHtml(card.location)}</span>` : ''}
+          ${card.date_range ? `<span class="date">${escapeHtml(card.date_range)}</span>` : ''}
         </div>
       </div>
       <div class="card-content">
-        ${card.description || ''}
+        ${sanitizeHtml(card.description)}
       </div>
       ${chips.length ? `<div class="chips-footer">${chips.join('')}</div>` : ''}
     </section>`;
@@ -279,8 +295,14 @@ async function loadSinglePost(slug) {
 }
 
 function navigateToPost(slug) {
-  window.location.href = `posts?slug=${slug}`;
+  window.location.href = `posts?slug=${encodeURIComponent(slug)}`;
 }
+
+// Un seul écouteur pour toutes les vignettes, à la place d'un onclick inline.
+document.addEventListener('click', (e) => {
+  const card = e.target.closest('.post-card[data-slug]');
+  if (card) navigateToPost(card.dataset.slug);
+});
 
 // ===== Filtrage dynamique (multi-sélection, menus dépliants) =====
 
@@ -351,13 +373,13 @@ function initCardFilters() {
   const barHTML = categories.map((cat, i) => `
     <div class="filter-group" data-cat-index="${i}">
       <button class="filter-group-toggle" type="button">
-        ${cat.name}
+        ${escapeHtml(cat.name)}
         <span class="filter-badge" data-badge="${i}">0</span>
         <span class="filter-arrow">▾</span>
       </button>
       <div class="filter-group-panel">
         ${cat.tags.map(tag =>
-          `<button class="filter-chip" type="button" data-tag="${tag}" data-cat="${cat.name}">${tag}</button>`
+          `<button class="filter-chip" type="button" data-tag="${escapeHtml(tag)}" data-cat="${escapeHtml(cat.name)}">${escapeHtml(tag)}</button>`
         ).join('')}
       </div>
     </div>
@@ -439,8 +461,8 @@ function initCardFilters() {
       return;
     }
     container.innerHTML = allSelected.map(({ catName, tag }) =>
-      `<span class="filter-active-tag" data-cat="${catName}" data-tag="${tag}">
-        ${tag} <span class="remove-tag">&times;</span>
+      `<span class="filter-active-tag" data-cat="${escapeHtml(catName)}" data-tag="${escapeHtml(tag)}">
+        ${escapeHtml(tag)} <span class="remove-tag">&times;</span>
       </span>`
     ).join('');
     container.querySelectorAll('.filter-active-tag').forEach(el => {
@@ -448,7 +470,7 @@ function initCardFilters() {
         const catName = el.dataset.cat;
         const tag = el.dataset.tag;
         selections[catName].delete(tag);
-        const chip = filterContainer.querySelector(`.filter-chip[data-tag="${tag}"][data-cat="${catName}"]`);
+        const chip = filterContainer.querySelector(`.filter-chip[data-tag="${CSS.escape(tag)}"][data-cat="${CSS.escape(catName)}"]`);
         if (chip) chip.classList.remove('active');
         updateBadges();
         updateActiveTags();

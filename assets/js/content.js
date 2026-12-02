@@ -7,7 +7,7 @@
 // La dernière version reçue est gardée en localStorage et appliquée dès le
 // chargement, pour éviter de voir l'ancien texte clignoter avant le nouveau.
 (function () {
-    var API = 'https://celia-bocage-github-io.vercel.app/api/content';
+    var API = '/api/content';
     var CACHE_KEY = 'site_content';
     var originals = new WeakMap();
 
@@ -18,8 +18,11 @@
     function apply(map) {
         blocks().forEach(function (el) {
             if (!originals.has(el)) originals.set(el, el.innerHTML);
+            // La valeur venue de la base est du HTML : on la nettoie. Le texte
+            // d'origine, lui, vient du fichier et reste tel quel.
             var value = map && Object.prototype.hasOwnProperty.call(map, el.dataset.edit)
-                ? map[el.dataset.edit]
+                && typeof map[el.dataset.edit] === 'string'
+                ? window.sanitizeHtml(map[el.dataset.edit])
                 : originals.get(el);
             if (typeof value === 'string' && el.innerHTML !== value) el.innerHTML = value;
         });

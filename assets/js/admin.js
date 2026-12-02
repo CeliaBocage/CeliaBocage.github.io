@@ -10,7 +10,7 @@
 // L'état de navigation vit dans l'URL (#pages/cv/cv.intro, #cards/12…) :
 // rechargement et bouton « précédent » gardent la position.
 
-const API_BASE = 'https://celia-bocage-github-io.vercel.app/api';
+const API_BASE = '/api';
 const PW_KEY = 'admin_pw';
 const BLOCK_DRAFTS_KEY = 'admin_block_drafts';
 const DRAFT_PREFIX = 'admin_draft:';
@@ -97,9 +97,9 @@ function matches(item, query, keys) {
 }
 
 function htmlToText(html) {
-  const div = document.createElement('div');
-  div.innerHTML = html || '';
-  return div.textContent.replace(/\s+/g, ' ').trim();
+  // DOMParser donne un document inerte : rien n'y est chargé ni exécuté.
+  const doc = new DOMParser().parseFromString(html || '', 'text/html');
+  return doc.body.textContent.replace(/\s+/g, ' ').trim();
 }
 
 function truncate(str, n) {
@@ -1440,7 +1440,7 @@ function renderPosts() {
         || (f === 'featured' && p.featured)));
   $('posts-list').innerHTML = list.map(p => `
     <div class="item-row" data-action="edit-post" data-id="${p.id}" tabindex="0">
-      ${p.image_url ? `<img class="row-thumb" src="${escapeHtml(p.image_url)}" alt="" loading="lazy" onerror="this.remove()">` : '<span class="row-thumb empty">✎</span>'}
+      ${p.image_url ? `<img class="row-thumb" src="${escapeHtml(p.image_url)}" alt="" loading="lazy">` : '<span class="row-thumb empty">✎</span>'}
       <div class="item-main">
         <strong>${escapeHtml(p.title)}</strong>
         <span class="badges">
@@ -1529,7 +1529,7 @@ function renderCards() {
       + group.map(c => `
       <div class="item-row" data-action="edit-card" data-id="${c.id}" tabindex="0" data-card="${c.id}">
         ${canDrag ? '<span class="drag-handle" title="Glisser pour réordonner">⠿</span>' : ''}
-        ${c.image_url ? `<img class="row-thumb" src="${escapeHtml(c.image_url)}" alt="" loading="lazy" onerror="this.remove()">` : ''}
+        ${c.image_url ? `<img class="row-thumb" src="${escapeHtml(c.image_url)}" alt="" loading="lazy">` : ''}
         <div class="item-main">
           <strong>${escapeHtml(htmlToText(c.title))}</strong>
           <div class="item-sub">${escapeHtml([c.location, c.date_range].filter(Boolean).join(' · '))}</div>
@@ -1968,6 +1968,8 @@ document.addEventListener('DOMContentLoaded', async () => {
   $('palette-results').addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (b) runPalette(Number(b.dataset.i)); });
 
   $('app').addEventListener('click', onAppClick);
+  // Vignette introuvable : on la retire. `error` ne remonte pas, d'où la capture.
+  $('app').addEventListener('error', (e) => { if (e.target.matches('img.row-thumb')) e.target.remove(); }, true);
   document.addEventListener('keydown', onKey);
   window.addEventListener('hashchange', () => { if (!$('app').hidden) route(); });
   window.addEventListener('beforeunload', (e) => {
