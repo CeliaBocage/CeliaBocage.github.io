@@ -54,7 +54,7 @@
       "permanent": false
     },
     {
-      "source": "/((?!api/).*)",
+      "source": "/((?!api/|sw\\.js$).*)",
       "has": [{ "type": "host", "value": "celia-bocage-github-io.vercel.app" }],
       "destination": "https://www.celiabocage.com/$1",
       "permanent": true

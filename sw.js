@@ -1,6 +1,21 @@
 const CACHE_NAME = 'portfolio-v13';
 const CACHE_DURATION = 60 * 60 * 1000; // 1 heure en ms
 
+// Sur l'ancien hote, redirige vers celiabocage.com, ce service worker ne sert
+// qu'a se retirer : sans cela, les visiteurs deja venus restent sur les pages
+// en cache et ne voient jamais la redirection.
+const RETIRED = self.location.hostname === 'celia-bocage-github-io.vercel.app';
+
+async function retire() {
+    await self.clients.claim();
+    const keys = await caches.keys();
+    await Promise.all(keys.map((key) => caches.delete(key)));
+    await self.registration.unregister();
+    const windows = await self.clients.matchAll({ type: 'window' });
+    // Sans await : la navigation attend la fin de l'activation.
+    windows.forEach((client) => client.navigate(client.url));
+}
+
 const PRECACHE_URLS = [
     '/',
     '/navigation/cv',
@@ -41,6 +56,10 @@ const PRECACHE_URLS = [
 
 // Installation : pre-cache des ressources principales
 self.addEventListener('install', (event) => {
+    if (RETIRED) {
+        self.skipWaiting();
+        return;
+    }
     event.waitUntil(
         caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE_URLS))
     );
@@ -49,6 +68,10 @@ self.addEventListener('install', (event) => {
 
 // Activation : nettoyage des anciens caches
 self.addEventListener('activate', (event) => {
+    if (RETIRED) {
+        event.waitUntil(retire());
+        return;
+    }
     event.waitUntil(
         caches.keys().then((keys) =>
             Promise.all(
@@ -62,7 +85,7 @@ self.addEventListener('activate', (event) => {
 // Fetch : network-first pour l'API, cache-first pour les assets statiques
 self.addEventListener('fetch', (event) => {
     // Ignorer les requetes non-GET
-    if (event.request.method !== 'GET') return;
+    if (RETIRED || event.request.method !== 'GET') return;
 
     // Ne pas cacher les appels API, toujours aller au reseau
     const url = new URL(event.request.url);
