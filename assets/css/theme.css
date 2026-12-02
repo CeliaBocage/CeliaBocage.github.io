@@ -60,10 +60,6 @@
 }
 
 @media (max-width: 900px) {
-  .site-wrapper > header {
-    position: relative;
-  }
-
   .theme-toggle-sidebar {
     top: 1.1rem;
   }

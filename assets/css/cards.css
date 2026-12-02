@@ -202,3 +202,235 @@
   opacity: 0.7;
   font-style: italic;
 }
+
+/* ===== Vignettes compactes ===== */
+.experience-card.card-tile {
+  position: relative;
+  overflow: hidden;
+  gap: 0.3rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--line, #e8e3d6);
+  border-radius: 12px;
+  background: var(--surface, #fff);
+  box-shadow: none;
+  color: var(--ink);
+  text-decoration: none;
+  /* "backwards" : l'entrée ne bloque pas ensuite l'effet au survol. */
+  animation: tile-in 0.35s ease-out backwards;
+}
+
+.card-tile:nth-child(2) { animation-delay: 0.04s; }
+.card-tile:nth-child(3) { animation-delay: 0.08s; }
+.card-tile:nth-child(4) { animation-delay: 0.12s; }
+.card-tile:nth-child(5) { animation-delay: 0.16s; }
+.card-tile:nth-child(6) { animation-delay: 0.2s; }
+.card-tile:nth-child(n + 7) { animation-delay: 0.24s; }
+
+@keyframes tile-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/* Trait jaune qui se déroule au survol */
+.card-tile::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: var(--duck);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s;
+}
+
+.card-tile.featured::before {
+  transform: scaleX(1);
+}
+
+.card-tile::after {
+  content: '\2192';
+  position: absolute;
+  right: 0.8rem;
+  bottom: 0.6rem;
+  color: var(--duck-deep);
+  font-weight: 700;
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.experience-card.card-tile:hover,
+.experience-card.card-tile:focus-visible {
+  border-color: var(--duck);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px -16px rgba(11, 59, 64, 0.5);
+}
+
+.card-tile:hover::before,
+.card-tile:focus-visible::before {
+  transform: scaleX(1);
+}
+
+.card-tile:hover::after,
+.card-tile:focus-visible::after {
+  opacity: 1;
+  transform: none;
+}
+
+.tile-head {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.tile-image {
+  width: auto;
+  min-width: 30px;
+  max-width: 64px;
+  height: 30px;
+  flex-shrink: 0;
+  object-fit: contain;
+  border-radius: 7px;
+  background: #fff;
+  transition: transform 0.25s;
+}
+
+.card-tile:hover .tile-image {
+  transform: rotate(-6deg) scale(1.08);
+}
+
+.experience-card.card-tile .card-title {
+  font-size: 0.92rem;
+  line-height: 1.35;
+  color: var(--ink);
+  margin: 0;
+}
+
+.tile-meta {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.tile-excerpt {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+
+.card-tile .chips-footer {
+  padding: 0.25rem 1.2rem 0 0;
+  gap: 0.25rem;
+}
+
+.experience-card.card-tile .chips-footer .chip {
+  padding: 0.05rem 0.45rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  background: var(--color-background-app);
+  border-color: var(--line, #e8e3d6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .experience-card.card-tile,
+  .card-tile::before,
+  .card-tile::after,
+  .tile-image {
+    animation: none;
+    transition: none;
+  }
+
+  .experience-card.card-tile:hover,
+  .card-tile:hover .tile-image {
+    transform: none;
+  }
+}
+
+/* ===== Fiche d'une carte ===== */
+.fiche {
+  max-width: 75ch;
+  margin-top: 1rem;
+}
+
+.fiche-title {
+  font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+  line-height: 1.2;
+  margin-bottom: 0.4rem;
+}
+
+.fiche-title a {
+  color: inherit;
+}
+
+.fiche-meta {
+  color: var(--ink-soft);
+  font-weight: 600;
+  margin-bottom: 1.2rem;
+}
+
+.fiche-image {
+  display: block;
+  max-width: 100%;
+  max-height: 240px;
+  border-radius: 14px;
+  background: #fff;
+  margin-bottom: 1.2rem;
+}
+
+.fiche-content ul {
+  padding-left: 1.2rem;
+}
+
+.fiche-content li {
+  margin-bottom: 0.7rem;
+  line-height: 1.7;
+}
+
+.fiche-content li::marker {
+  color: var(--duck-deep);
+}
+
+.fiche-content .card-illustrated {
+  flex-direction: column;
+}
+
+.fiche-content .card-illustrated img {
+  width: 100%;
+  max-height: 260px;
+}
+
+.fiche-content .card-illustrated .illustrated-text {
+  padding-left: 1.2rem;
+  list-style: disc;
+}
+
+.fiche-content .card-illustrated .illustrated-text li {
+  padding-left: 0;
+  color: inherit;
+  font-size: 1rem;
+}
+
+.fiche-content .card-illustrated .illustrated-text li::before {
+  content: none;
+}
+
+.fiche-link {
+  display: inline-block;
+  margin-top: 0.8rem;
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration-color: var(--duck);
+  text-decoration-thickness: 2px;
+}
+
+.fiche-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 1.4rem;
+}

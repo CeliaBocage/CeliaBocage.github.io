@@ -46,6 +46,11 @@ function trackVisit() {
   else if (path.includes('vie-associative')) page = 'vie-associative';
   else if (path.includes('passions')) page = 'passions';
   else if (path.includes('posts')) page = 'posts';
+  else if (path.includes('/fiche')) {
+    // Une fiche compte pour la rubrique dont elle vient.
+    const from = new URLSearchParams(window.location.search).get('page');
+    if (Object.prototype.hasOwnProperty.call(CARD_PAGES, from)) page = from;
+  }
 
   applyNoTrackParam();
 
@@ -205,35 +210,62 @@ function sortCards(cards) {
     (a.sort_order ?? 0) - (b.sort_order ?? 0));
 }
 
+// Pages qui affichent des cartes, avec le nom de leur rubrique.
+const CARD_PAGES = {
+  formations: 'Formations',
+  experiences: 'Expériences',
+  projets: 'Projets',
+  'vie-associative': 'Vie associative',
+  passions: 'Passions',
+};
+
+// Texte seul d'un fragment HTML. DOMParser n'exécute ni ne charge rien.
+function plainText(html, selector) {
+  const doc = new DOMParser().parseFromString(String(html ?? ''), 'text/html');
+  const node = selector ? doc.querySelector(selector) : doc.body;
+  return node ? node.textContent.trim() : '';
+}
+
+function cardUrl(card) {
+  return `fiche?page=${encodeURIComponent(card.page)}&id=${encodeURIComponent(card.id)}`;
+}
+
+// Vignette : l'essentiel seulement, tout le reste est sur la fiche.
 function renderCardHtml(card) {
-  const chips = chipsHtml(card);
-  const img = card.image_url
-    ? `<img src="${escapeHtml(card.image_url)}" alt="" class="card-image">`
-    : '';
-  const imageHtml = img && isSafeUrl(card.link_url)
-    ? `<a href="${escapeHtml(card.link_url)}" target="_blank">${img}</a>`
-    : img;
+  const chips = chipsHtml({ context: card.context, category: card.category }).slice(0, 3);
+  const excerpt = plainText(card.description, 'li, p');
+  const meta = [card.date_range, card.location].filter(Boolean).map(escapeHtml).join(' · ');
   return `
-    <section class="experience-card${card.featured ? ' featured' : ''}"
+    <a class="experience-card card-tile${card.featured ? ' featured' : ''}"
+      href="${escapeHtml(cardUrl(card))}"
       data-id="${escapeHtml(card.id)}"
       data-context="${escapeHtml(card.context)}"
       data-category='${escapeHtml(card.category || '[]')}'
       data-languages='${escapeHtml(card.languages || '[]')}'
       data-tools='${escapeHtml(card.tools || '[]')}'
       data-libraries='${escapeHtml(card.libraries || '[]')}'>
-      <div class="card-header">
-        <h2 class="card-title">${sanitizeTitle(card.title)}</h2>
-        ${imageHtml}
-        <div class="card-details-wrapper">
-          ${card.location ? `<span class="location">${escapeHtml(card.location)}</span>` : ''}
-          ${card.date_range ? `<span class="date">${escapeHtml(card.date_range)}</span>` : ''}
-        </div>
+      <div class="tile-head">
+        ${card.image_url ? `<img src="${escapeHtml(card.image_url)}" alt="" class="tile-image" loading="lazy">` : ''}
+        <h2 class="card-title">${escapeHtml(plainText(card.title))}</h2>
       </div>
-      <div class="card-content">
-        ${sanitizeHtml(card.description)}
-      </div>
+      ${meta ? `<p class="tile-meta">${meta}</p>` : ''}
+      ${excerpt ? `<p class="tile-excerpt">${escapeHtml(excerpt)}</p>` : ''}
       ${chips.length ? `<div class="chips-footer">${chips.join('')}</div>` : ''}
-    </section>`;
+    </a>`;
+}
+
+// Fiche complète d'une carte (page fiche et aperçu de l'admin).
+function renderCardDetailHtml(card) {
+  const chips = chipsHtml(card);
+  const meta = [card.date_range, card.location].filter(Boolean).map(escapeHtml).join(' · ');
+  const link = isSafeUrl(card.link_url) ? escapeHtml(card.link_url) : '';
+  return `
+    <h1 class="fiche-title">${sanitizeTitle(card.title)}</h1>
+    ${meta ? `<p class="fiche-meta">${meta}</p>` : ''}
+    ${card.image_url ? `<img src="${escapeHtml(card.image_url)}" alt="" class="fiche-image">` : ''}
+    <div class="fiche-content">${sanitizeHtml(card.description)}</div>
+    ${link ? `<a class="fiche-link" href="${link}" target="_blank" rel="noopener">Voir le site ↗</a>` : ''}
+    ${chips.length ? `<div class="fiche-chips">${chips.join('')}</div>` : ''}`;
 }
 
 // ===== Page Posts =====
@@ -486,6 +518,7 @@ function initCardFilters() {
       // Reset to default DOM order (by date)
       const parent = grid;
       cards.forEach(card => parent.appendChild(card));
+      paginateCards(grid);
       return;
     }
 
@@ -522,7 +555,38 @@ function initCardFilters() {
     const rest = visible.filter(c => !c.classList.contains('post-featured') && !c.classList.contains('featured'));
     const hidden = cards.filter(c => c.style.display === 'none');
     [...featured, ...rest, ...hidden].forEach(card => parent.appendChild(card));
+    paginateCards(grid);
   }
+}
+
+// ===== Affichage progressif des vignettes =====
+const CARDS_STEP = 4;
+
+// Montre les `limit` premières vignettes retenues par les filtres. Les autres
+// sont masquées par une classe, `style.display` restant réservé aux filtres.
+function paginateCards(grid, limit = CARDS_STEP) {
+  if (!grid || !grid.classList.contains('experience-grid')) return;
+  let button = grid.parentElement.querySelector('.load-more');
+  if (!button) {
+    button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'load-more';
+    grid.after(button);
+  }
+
+  const cards = [...grid.querySelectorAll('.card-tile')];
+  const matching = cards.filter(card => card.style.display !== 'none');
+  cards.forEach(card => card.classList.remove('is-later'));
+  matching.slice(limit).forEach(card => card.classList.add('is-later'));
+
+  const remaining = matching.length - limit;
+  button.hidden = remaining <= 0;
+  button.textContent = `Charger plus (${remaining})`;
+  button.onclick = () => {
+    paginateCards(grid, limit + CARDS_STEP);
+    // Le focus suit la première vignette apparue (utile au clavier).
+    matching[limit].focus({ preventScroll: true });
+  };
 }
 
 // ===== Chargement dynamique des cartes =====
@@ -539,6 +603,7 @@ async function loadCards(page, container) {
     container.innerHTML = sortCards(cards).map(renderCardHtml).join('');
 
     initCardFilters();
+    paginateCards(container);
   } catch {
     container.innerHTML = '<p class="empty-state">Impossible de charger le contenu.</p>';
   }

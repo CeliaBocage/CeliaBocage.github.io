@@ -15,7 +15,9 @@
     var others = (msg.siblings || []).filter(function (c) { return c.id !== current.id; });
     var cards = sortCards(others.concat([current]));
     root.innerHTML = '<h1>' + escapeHtml(msg.pageTitle) + '</h1>'
-      + '<div class="experience-grid">' + cards.map(renderCardHtml).join('') + '</div>';
+      + '<div class="experience-grid">' + cards.map(renderCardHtml).join('') + '</div>'
+      + '<p class="admin-preview-label">La fiche de cette carte</p>'
+      + '<div class="fiche">' + renderCardDetailHtml(current) + '</div>';
     return root.querySelector('.experience-card[data-id="' + CSS.escape(String(current.id)) + '"]');
   }
 

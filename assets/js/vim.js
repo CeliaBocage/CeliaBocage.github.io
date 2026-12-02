@@ -67,6 +67,9 @@
     function changePage(step) {
         let path = window.location.pathname.replace(/\.html$/, '').replace(/\/index$/, '/');
         if (path === '/navigation/cv-mobile') path = '/navigation/cv';
+        if (path === '/navigation/fiche') {
+            path = `/navigation/${new URLSearchParams(window.location.search).get('page')}`;
+        }
         const index = Math.max(0, PAGES.indexOf(path));
         window.location.href = PAGES[(index + step + PAGES.length) % PAGES.length];
     }
