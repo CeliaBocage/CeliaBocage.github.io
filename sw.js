@@ -1,4 +1,4 @@
-const CACHE_NAME = 'portfolio-v14';
+const CACHE_NAME = 'portfolio-v15';
 const CACHE_DURATION = 60 * 60 * 1000; // 1 heure en ms
 
 // Sur l'ancien hote, redirige vers celiabocage.com, ce service worker ne sert
@@ -56,7 +56,9 @@ const PRECACHE_URLS = [
     '/assets/js/shell/files.js',
     '/assets/js/shell/vfs.js',
     '/assets/js/shell/commands.js',
-    '/assets/js/shell/terminal.js'
+    '/assets/js/shell/terminal.js',
+    '/assets/css/vim.css',
+    '/assets/js/vim.js'
 ];
 
 // Installation : pre-cache des ressources principales
