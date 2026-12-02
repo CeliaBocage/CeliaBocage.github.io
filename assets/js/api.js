@@ -279,7 +279,7 @@ async function loadSinglePost(slug) {
 }
 
 function navigateToPost(slug) {
-  window.location.href = `posts.html?slug=${slug}`;
+  window.location.href = `posts?slug=${slug}`;
 }
 
 // ===== Filtrage dynamique (multi-sélection, menus dépliants) =====

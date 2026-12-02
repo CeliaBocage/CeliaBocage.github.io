@@ -1,20 +1,19 @@
-const CACHE_NAME = 'portfolio-v11';
+const CACHE_NAME = 'portfolio-v12';
 const CACHE_DURATION = 60 * 60 * 1000; // 1 heure en ms
 
 const PRECACHE_URLS = [
     '/',
-    '/index.html',
-    '/navigation/cv.html',
-    '/navigation/cv-mobile.html',
+    '/navigation/cv',
+    '/navigation/cv-mobile',
     '/assets/css/cv-mobile.css',
     '/assets/js/cv-compact.js',
     '/assets/css/home.css',
-    '/navigation/formations.html',
-    '/navigation/experiences.html',
-    '/navigation/projets.html',
-    '/navigation/vie-associative.html',
-    '/navigation/passions.html',
-    '/navigation/posts.html',
+    '/navigation/formations',
+    '/navigation/experiences',
+    '/navigation/projets',
+    '/navigation/vie-associative',
+    '/navigation/passions',
+    '/navigation/posts',
     '/assets/css/style.css',
     '/assets/css/base.css',
     '/assets/css/navigation.css',

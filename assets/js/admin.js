@@ -21,15 +21,15 @@ const LIST_KEYS = ['category', 'languages', 'tools', 'libraries', 'tags'];
 // Pages du site dont les textes sont modifiables. `path` est relatif à
 // /navigation/, où vit l'admin.
 const SITE_PAGES = [
-  { id: 'home', label: 'Accueil', path: '../index.html' },
-  { id: 'cv', label: 'CV', path: 'cv.html' },
-  { id: 'cv-mobile', label: 'CV express', path: 'cv-mobile.html' },
-  { id: 'formations', label: 'Formations', path: 'formations.html', cards: true },
-  { id: 'experiences', label: 'Expériences', path: 'experiences.html', cards: true },
-  { id: 'projets', label: 'Projets', path: 'projets.html', cards: true },
-  { id: 'vie-associative', label: 'Vie associative', path: 'vie-associative.html', cards: true },
-  { id: 'passions', label: 'Passions', path: 'passions.html', cards: true },
-  { id: 'posts', label: 'Publications', path: 'posts.html', posts: true },
+  { id: 'home', label: 'Accueil', path: '/' },
+  { id: 'cv', label: 'CV', path: 'cv' },
+  { id: 'cv-mobile', label: 'CV express', path: 'cv-mobile' },
+  { id: 'formations', label: 'Formations', path: 'formations', cards: true },
+  { id: 'experiences', label: 'Expériences', path: 'experiences', cards: true },
+  { id: 'projets', label: 'Projets', path: 'projets', cards: true },
+  { id: 'vie-associative', label: 'Vie associative', path: 'vie-associative', cards: true },
+  { id: 'passions', label: 'Passions', path: 'passions', cards: true },
+  { id: 'posts', label: 'Publications', path: 'posts', posts: true },
 ];
 const CARD_PAGES = SITE_PAGES.filter(p => p.cards);
 const pageById = (id) => SITE_PAGES.find(p => p.id === id);
@@ -190,8 +190,8 @@ function updateCounts() {
   pagesCount.classList.toggle('warn', drafts > 0);
 }
 
-function postUrl(p) { return `posts.html?slug=${encodeURIComponent(p.slug)}`; }
-function cardUrl(c) { return `${encodeURIComponent(c.page)}.html`; }
+function postUrl(p) { return `posts?slug=${encodeURIComponent(p.slug)}`; }
+function cardUrl(c) { return `${encodeURIComponent(c.page)}`; }
 
 // ---- Connexion --------------------------------------------------------------
 
@@ -554,7 +554,7 @@ function createRichEditor({ value = '', onChange, tall = false, inline = false }
   }
 
   function askUrl() {
-    const url = prompt('Adresse du lien (https://…, page.html, mailto:…) :', 'https://');
+    const url = prompt('Adresse du lien (https://…, page, mailto:…) :', 'https://');
     return url && url !== 'https://' ? url.trim() : null;
   }
 
@@ -1291,7 +1291,7 @@ function onEditorChange(key) {
 
 function updateSlugPreview() {
   const el = document.querySelector('.slug-preview');
-  if (el) el.textContent = editor.data.slug ? `→ navigation/posts.html?slug=${editor.data.slug}` : '';
+  if (el) el.textContent = editor.data.slug ? `→ navigation/posts?slug=${editor.data.slug}` : '';
 }
 
 function updateEditorState() {
