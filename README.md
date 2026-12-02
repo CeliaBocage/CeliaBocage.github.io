@@ -62,7 +62,8 @@ Un tableau de bord privé permet de gérer le contenu sans toucher au code :
 
 * **URL :** `/navigation/admin.html`
 * **Fonctions :** créer / modifier / supprimer les **publications** et les **cartes**, consulter les **statistiques de visites** et les **messages de contact**.
-* **Accès :** protégé par mot de passe (variable d'environnement `ADMIN_PASSWORD`, définie dans Vercel, jamais dans le code). Sans ce mot de passe, toute écriture est refusée.
+* **Accès :** protégé par mot de passe. Dans Vercel, définir `ADMIN_PASSWORD_HASH` (empreinte scrypt générée par `node scripts/hash-password.js`) ou, à défaut, `ADMIN_PASSWORD` en clair. Sans l'une des deux, toute écriture est refusée.
+* **Navigation :** vue d'ensemble, recherche et filtres, onglets dans l'URL (`#posts`, `#cards`…), raccourcis `1`–`5`, `/`, `N`, `R`, `Ctrl+S`, `Échap`.
 
 ### Statistiques de visites
 

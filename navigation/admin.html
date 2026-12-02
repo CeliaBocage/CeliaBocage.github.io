@@ -7,7 +7,7 @@
   <title>Admin – Célia Bocage</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/admin.css?v=5">
+  <link rel="stylesheet" href="../assets/css/admin.css?v=6">
 </head>
 <body>
 
@@ -16,79 +16,116 @@
     <form id="login-form" class="login-box">
       <h1>Administration</h1>
       <p>Espace privé, mot de passe requis.</p>
-      <input type="password" id="login-pw" placeholder="Mot de passe" autocomplete="new-password" readonly required>
-      <button type="submit">Se connecter</button>
+      <div class="pw-wrap">
+        <input type="password" id="login-pw" placeholder="Mot de passe" autocomplete="new-password" readonly required>
+        <button type="button" id="pw-toggle" class="pw-toggle" aria-label="Afficher le mot de passe">👁</button>
+      </div>
+      <button type="submit" class="btn-primary">Se connecter</button>
       <div id="login-error" class="login-error"></div>
     </form>
   </div>
 
   <!-- ===== Application ===== -->
-  <div id="app" class="app" style="display:none;">
+  <div id="app" class="app" hidden>
     <header class="admin-header">
       <div class="admin-logo">Célia Bocage · Admin</div>
       <div class="admin-header-right">
-        <a href="../index.html" class="link-site">↗ Voir le site</a>
+        <button id="refresh-btn" class="btn-ghost" title="Recharger les données (R)">↻ Actualiser</button>
+        <a href="../index.html" target="_blank" rel="noopener" class="link-site">↗ Voir le site</a>
         <button id="logout-btn" class="btn-ghost">Déconnexion</button>
       </div>
     </header>
 
-    <nav class="tabs">
-      <button class="tab-btn active" data-tab="posts">Publications</button>
-      <button class="tab-btn" data-tab="cards">Cartes</button>
-      <button class="tab-btn" data-tab="visits">Visites</button>
-      <button class="tab-btn" data-tab="messages">Messages</button>
+    <nav class="tabs" role="tablist">
+      <a class="tab-btn" href="#overview" data-tab="overview">Vue d'ensemble <kbd>1</kbd></a>
+      <a class="tab-btn" href="#posts" data-tab="posts">Publications <span class="tab-count" id="count-posts"></span> <kbd>2</kbd></a>
+      <a class="tab-btn" href="#cards" data-tab="cards">Cartes <span class="tab-count" id="count-cards"></span> <kbd>3</kbd></a>
+      <a class="tab-btn" href="#visits" data-tab="visits">Visites <kbd>4</kbd></a>
+      <a class="tab-btn" href="#messages" data-tab="messages">Messages <span class="tab-count" id="count-messages"></span> <kbd>5</kbd></a>
     </nav>
 
     <main class="admin-main">
+      <!-- Vue d'ensemble -->
+      <section id="tab-overview" class="tab-panel">
+        <h2>Vue d'ensemble</h2>
+        <div id="overview-content">Chargement…</div>
+      </section>
+
       <!-- Posts -->
-      <section id="tab-posts" class="tab-panel">
+      <section id="tab-posts" class="tab-panel" hidden>
         <div class="panel-head">
           <h2>Publications</h2>
-          <button id="new-post-btn" class="btn-primary">+ Nouveau post</button>
+          <button id="new-post-btn" class="btn-primary" title="Nouveau (N)">+ Nouveau post</button>
+        </div>
+        <div class="toolbar">
+          <input type="search" id="posts-search" class="search" placeholder="Rechercher un titre, un tag… ( / )">
+          <div class="chips" id="posts-filter">
+            <button class="chip active" data-filter="all">Tous</button>
+            <button class="chip" data-filter="published">Publiés</button>
+            <button class="chip" data-filter="draft">Brouillons</button>
+            <button class="chip" data-filter="featured">★ Vedette</button>
+          </div>
         </div>
         <div id="posts-list" class="item-list"></div>
       </section>
 
       <!-- Cartes -->
-      <section id="tab-cards" class="tab-panel" style="display:none;">
+      <section id="tab-cards" class="tab-panel" hidden>
         <div class="panel-head">
-          <h2>Cartes (formations, expériences, projets…)</h2>
-          <button id="new-card-btn" class="btn-primary">+ Nouvelle carte</button>
+          <h2>Cartes</h2>
+          <button id="new-card-btn" class="btn-primary" title="Nouvelle (N)">+ Nouvelle carte</button>
+        </div>
+        <div class="toolbar">
+          <input type="search" id="cards-search" class="search" placeholder="Rechercher un titre, un lieu… ( / )">
+          <div class="chips" id="cards-filter"></div>
         </div>
         <div id="cards-list" class="item-list"></div>
       </section>
 
       <!-- Visites -->
-      <section id="tab-visits" class="tab-panel" style="display:none;">
+      <section id="tab-visits" class="tab-panel" hidden>
         <h2>Statistiques de visites</h2>
         <div id="visits-content"></div>
       </section>
 
       <!-- Messages -->
-      <section id="tab-messages" class="tab-panel" style="display:none;">
-        <h2>Messages de contact</h2>
+      <section id="tab-messages" class="tab-panel" hidden>
+        <div class="panel-head">
+          <h2>Messages de contact</h2>
+          <button id="test-email-btn" class="btn-ghost" type="button">Tester l'envoi d'email</button>
+        </div>
         <p class="panel-note">Chaque nouveau message est envoyé par email en plus d'être listé ici.
           Le bouton vérifie que cet envoi fonctionne, sans attendre un vrai message.</p>
-        <button id="test-email-btn" class="btn-ghost" type="button">Tester l'envoi d'email</button>
+        <input type="search" id="messages-search" class="search" placeholder="Rechercher un nom, un email, un mot… ( / )">
         <div id="messages-content"></div>
       </section>
     </main>
+
+    <footer class="admin-footer">
+      Raccourcis : <kbd>1</kbd>–<kbd>5</kbd> onglets · <kbd>/</kbd> rechercher · <kbd>N</kbd> nouveau ·
+      <kbd>R</kbd> actualiser · dans l'éditeur <kbd>Ctrl</kbd>+<kbd>S</kbd> enregistrer, <kbd>Échap</kbd> fermer
+    </footer>
   </div>
 
-  <!-- ===== Éditeur (modal) ===== -->
-  <div id="editor" class="editor" style="display:none;">
+  <!-- ===== Éditeur (panneau latéral) ===== -->
+  <div id="editor" class="editor" hidden>
     <form id="editor-form" class="editor-box">
-      <h2 id="form-title">Éditer</h2>
-      <div id="form-fields"></div>
+      <div class="editor-head">
+        <h2 id="form-title">Éditer</h2>
+        <button type="button" id="editor-close" class="btn-icon" aria-label="Fermer">✕</button>
+      </div>
+      <div id="form-fields" class="editor-body"></div>
       <div class="editor-actions">
+        <a id="editor-view" class="link-site" target="_blank" rel="noopener" hidden>↗ Voir sur le site</a>
+        <span class="spacer"></span>
         <button type="button" id="editor-cancel" class="btn-ghost">Annuler</button>
-        <button type="submit" class="btn-primary">Enregistrer</button>
+        <button type="submit" class="btn-primary">Enregistrer <kbd>Ctrl S</kbd></button>
       </div>
     </form>
   </div>
 
-  <div id="toast" class="toast"></div>
+  <div id="toast" class="toast" role="status"></div>
 
-  <script src="../assets/js/admin.js?v=5"></script>
+  <script src="../assets/js/admin.js?v=6"></script>
 </body>
 </html>
