@@ -22,6 +22,18 @@ async function getOrCreateSessionId(db, session_code) {
   return Number(result.lastInsertRowid);
 }
 
+// Longueurs maximales acceptées (reprises en maxlength dans le formulaire).
+const MAX_LENGTHS = { nom: 100, email: 254, sujet: 200, message: 5000, session_code: 64 };
+
+// Renvoie le premier champ qui n'est pas du texte ou qui est trop long.
+function findInvalidField(body) {
+  return Object.keys(MAX_LENGTHS).find((key) => {
+    const value = body[key];
+    if (value === undefined || value === null) return false;
+    return typeof value !== 'string' || value.length > MAX_LENGTHS[key];
+  });
+}
+
 export default async function handler(req, res) {
   if (req.method === 'OPTIONS') {
     return res.status(200).end();
@@ -81,7 +93,12 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  const { nom, email, sujet, message, session_code } = req.body;
+  const body = req.body || {};
+  const invalid = findInvalidField(body);
+  if (invalid) {
+    return res.status(400).json({ error: `Champ invalide ou trop long : ${invalid}` });
+  }
+  const { nom, email, sujet, message, session_code } = body;
 
   if (!nom || !email || !message) {
     return res.status(400).json({ error: 'Champs requis : nom, email, message' });

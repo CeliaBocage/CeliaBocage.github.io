@@ -21,6 +21,11 @@ async function getOrCreateSessionId(db, session_code) {
   return Number(result.lastInsertRowid);
 }
 
+// Refuse les paramètres répétés (tableaux) et les valeurs démesurées.
+function isShortText(value, max) {
+  return value === null || (typeof value === 'string' && value.length <= max);
+}
+
 export default async function handler(req, res) {
   if (req.method === 'OPTIONS') {
     return res.status(200).end();
@@ -28,6 +33,10 @@ export default async function handler(req, res) {
 
   const page = req.query.page || 'home';
   const session_code = req.query.session || null;
+
+  if (!isShortText(page, 200) || !isShortText(session_code, 64)) {
+    return res.status(400).json({ error: 'Paramètre invalide' });
+  }
 
   try {
     const db = getDb();

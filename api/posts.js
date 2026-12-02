@@ -22,11 +22,13 @@ export default async function handler(req, res) {
       const { slug, tag, all } = req.query;
       const admin = isAdmin(req);
 
-      // Diagnostic : indique si ADMIN_PASSWORD est configuré côté serveur et si
+      // Diagnostic : indique si un mot de passe admin est configuré côté serveur et si
       // le header fourni correspond. Ne révèle jamais le mot de passe lui-même.
       if (req.query.authcheck) {
         return res.status(200).json({
-          admin_configured: Boolean(process.env.ADMIN_PASSWORD),
+          admin_configured: Boolean(
+            process.env.ADMIN_PASSWORD_HASH || process.env.ADMIN_PASSWORD
+          ),
           authenticated: admin,
         });
       }
