@@ -1,0 +1,276 @@
+/* --- CV express : page courte pensée pour le téléphone --- */
+:root {
+  --pond-900: #082f33;
+  --pond-800: #0b3b40;
+  --pond-700: #0f5257;
+  --duck: #ffc83d;
+  --duck-deep: #f2a900;
+  --cream: #faf8f3;
+  --cream-deep: #e8e3d6;
+  --ink: #1b2629;
+  --ink-soft: #57676b;
+  --card: #ffffff;
+  --font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+}
+
+[data-theme="dark"] {
+  --cream: #0a1517;
+  --cream-deep: #22393c;
+  --card: #112326;
+  --ink: #e6ecea;
+  --ink-soft: #9db0b1;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body.cvm {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font: 400 15px/1.5 'Inter', system-ui, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+.cvm a {
+  color: inherit;
+}
+
+/* En-tête */
+.cvm-head {
+  background: linear-gradient(160deg, var(--pond-800), var(--pond-900));
+  color: #fff8e7;
+  padding: max(1rem, env(safe-area-inset-top)) 1.25rem 1.5rem;
+  border-radius: 0 0 22px 22px;
+}
+
+.cvm-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.25rem;
+}
+
+.cvm-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
+
+.cvm-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--duck);
+  color: var(--pond-900);
+  font: 700 0.8rem var(--font-display);
+}
+
+.cvm-head .theme-toggle {
+  width: 36px;
+  height: 36px;
+  border-color: rgba(255, 248, 231, 0.2);
+  color: rgba(255, 248, 231, 0.8);
+}
+
+.cvm-head h1 {
+  margin: 0;
+  font: 700 2rem/1.1 var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+.cvm-role {
+  margin: 0.4rem 0 0;
+  font-size: 1.05rem;
+}
+
+.cvm-role strong {
+  color: var(--duck);
+}
+
+.cvm-sub {
+  margin: 0.2rem 0 0;
+  font-size: 0.85rem;
+  opacity: 0.75;
+}
+
+.cvm-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  font-size: 0.8rem;
+}
+
+.cvm-facts li {
+  padding: 0.25rem 0.6rem;
+  border: 1px solid rgba(255, 248, 231, 0.22);
+  border-radius: 999px;
+}
+
+.cvm-actions {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+
+.cvm-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  border-radius: 12px;
+  background: rgba(255, 248, 231, 0.1);
+  border: 1px solid rgba(255, 248, 231, 0.18);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.cvm-btn-main {
+  background: var(--duck);
+  border-color: var(--duck);
+  color: var(--pond-900) !important;
+}
+
+/* Contenu */
+.cvm-main {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 0.5rem 1.25rem 1rem;
+}
+
+.cvm-main section {
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--cream-deep);
+}
+
+.cvm-main h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.7rem;
+  font: 600 0.8rem var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+}
+
+.cvm-main h2::before {
+  content: '';
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  background: var(--duck);
+}
+
+.cvm-main p {
+  margin: 0;
+}
+
+.cvm-item {
+  background: var(--card);
+  border: 1px solid var(--cream-deep);
+  border-radius: 14px;
+  padding: 0.85rem 1rem;
+  margin-bottom: 0.6rem;
+}
+
+.cvm-now {
+  border-left: 4px solid var(--duck);
+}
+
+.cvm-item-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.cvm-item h3 {
+  margin: 0;
+  font: 600 1rem var(--font-display);
+}
+
+.cvm-date {
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.cvm-org {
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+.cvm-item ul,
+.cvm-list {
+  margin: 0.5rem 0 0;
+  padding-left: 1.1rem;
+}
+
+.cvm-list {
+  margin: 0;
+}
+
+.cvm-item li,
+.cvm-list li {
+  margin-bottom: 0.3rem;
+}
+
+.cvm-list .cvm-date {
+  display: block;
+}
+
+.cvm-label {
+  margin: 0.6rem 0 0.4rem !important;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.cvm-label:first-of-type {
+  margin-top: 0 !important;
+}
+
+.cvm-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.cvm-chips span {
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  background: var(--card);
+  border: 1px solid var(--cream-deep);
+  font-size: 0.8rem;
+}
+
+.cvm-full {
+  display: block;
+  margin: 1.4rem 0 0.5rem;
+  padding: 0.85rem;
+  text-align: center;
+  border-radius: 12px;
+  background: var(--pond-700);
+  color: #fff8e7 !important;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.cvm-foot {
+  padding: 1rem 1.25rem max(1.5rem, env(safe-area-inset-bottom));
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+}

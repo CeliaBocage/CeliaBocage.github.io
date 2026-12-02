@@ -134,3 +134,22 @@
   border-radius: 50%;
   background: var(--pond-600);
 }
+
+/* Lien vers le CV express, affiché seulement sur petit écran */
+.cv-express-link {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .cv-express-link {
+    display: block;
+    margin: 0.5rem 0 1rem;
+    padding: 0.75rem 1rem;
+    border-radius: 12px;
+    background: var(--duck);
+    color: var(--pond-900);
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+  }
+}
