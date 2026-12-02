@@ -4,3 +4,5 @@ secrets
 node_modules
 .claude/base-connaissances.json
 dashboard/
+.vercel
+.env*

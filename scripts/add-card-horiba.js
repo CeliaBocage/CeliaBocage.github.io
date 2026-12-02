@@ -18,22 +18,27 @@ const card = {
   page: 'experiences',
   title: `Apprentie cybersécurité - <a href="https://www.horiba.com" target="_blank" style="color: inherit; text-decoration: underline;">HORIBA ABX</a>`,
   location: `Montpellier`,
-  date_range: `Depuis sept. 2026`,
+  date_range: `Depuis oct. 2026`,
   image_url: null,
   link_url: `https://www.horiba.com`,
   context: `ALTERNANCE`,
   category: `["Cybersécurité"]`,
   languages: `[]`,
-  tools: `[]`,
+  tools: `["FIPS 140-2","SBOM"]`,
   libraries: `[]`,
-  tags: `["Cybersécurité","Alternance","Dispositifs médicaux"]`,
+  tags: `["Cybersécurité","Alternance","Dispositifs médicaux","Audit","Conformité"]`,
   featured: 1,
   sort_order: 0,
-  start_date: `2026-09`,
+  start_date: `2026-10`,
   end_date: null,
   description: `<ul class="card-description">
-    <li>Alternance du <strong>cycle ingénieur EPITA</strong>, majeure <strong>Cybersécurité &amp; Système</strong>, de septembre 2026 à juillet 2029.</li>
-    <li>Cybersécurité au sein d'un fabricant de <strong>dispositifs de diagnostic in vitro</strong> (automates d'hématologie et de chimie clinique).</li>
+    <li>Évaluation de la cybersécurité du <strong>logiciel embarqué d'automates d'analyse sanguine</strong>, pour vérifier sa conformité aux exigences cyber du marché des <strong>dispositifs médicaux</strong>.</li>
+    <li><strong>Revue d'exigences de sécurité</strong> : définition des critères de vérification, collecte et analyse des preuves, verdict de conformité.</li>
+    <li><strong>Conformité cryptographique</strong> : algorithmes approuvés, <strong>FIPS 140-2</strong>, chiffrement, hachage et protection des identifiants.</li>
+    <li><strong>Audits de sécurité</strong> : durcissement du système, gestion des privilèges, exposition réseau, minimisation de l'image de production.</li>
+    <li>Analyse de bases contenant des <strong>données personnelles et de santé (PII/PHI)</strong> ; inventaire des composants logiciels (<strong>SBOM</strong>) et suivi des vulnérabilités.</li>
+    <li>Rédaction de <strong>rapports d'audit</strong> pour les responsables sécurité et les équipes de développement.</li>
+    <li>Alternance du <strong>cycle ingénieur EPITA</strong>, majeure <strong>Cybersécurité &amp; Système</strong> (sept. 2026 - juil. 2029).</li>
 </ul>`,
 };
 
