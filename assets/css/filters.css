@@ -22,11 +22,11 @@
   align-items: center;
   gap: 0.4rem;
   font-size: 0.82rem;
-  border-radius: 6px;
-  padding: 0.4rem 0.75rem;
-  border: 1px solid var(--color-primary-dark);
-  color: var(--color-primary-dark);
-  background: #f2f6fb;
+  border-radius: 999px;
+  padding: 0.45rem 0.95rem;
+  border: 1px solid var(--cream-deep);
+  color: var(--ink);
+  background: #fff;
   cursor: pointer;
   font-weight: 600;
   transition: all 0.15s;
@@ -34,7 +34,8 @@
 }
 
 .filter-group-toggle:hover {
-  background: #e4edf7;
+  background: var(--cream);
+  border-color: #cfc7b3;
 }
 
 .filter-group-toggle .filter-arrow {
@@ -70,10 +71,10 @@
   left: 0;
   z-index: 100;
   background: #fff;
-  border: 1px solid #d0d7de;
-  border-radius: 8px;
-  padding: 0.5rem;
-  box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+  border: 1px solid var(--cream-deep);
+  border-radius: 12px;
+  padding: 0.6rem;
+  box-shadow: 0 16px 36px -16px rgba(11, 59, 64, 0.35);
   min-width: 200px;
   max-width: 340px;
   flex-wrap: wrap;
@@ -86,11 +87,11 @@
 
 .filter-chip {
   font-size: 0.78rem;
-  border-radius: 4px;
-  padding: 0.25rem 0.6rem;
-  border: 1px solid var(--color-primary-dark);
-  color: var(--color-primary-dark);
-  background: #f2f6fb;
+  border-radius: 999px;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--cream-deep);
+  color: var(--ink);
+  background: var(--cream);
   cursor: pointer;
   font-weight: 500;
   transition: all 0.15s;
@@ -109,9 +110,9 @@
 
 .filter-reset {
   font-size: 0.78rem;
-  border-radius: 6px;
-  padding: 0.4rem 0.75rem;
-  border: 1px solid #c0c0c0;
+  border-radius: 999px;
+  padding: 0.45rem 0.95rem;
+  border: 1px solid var(--cream-deep);
   color: #666;
   background: #f5f5f5;
   cursor: pointer;
@@ -139,8 +140,8 @@
   gap: 0.25rem;
   background: var(--color-primary-dark);
   color: #fff;
-  padding: 0.15rem 0.5rem;
-  border-radius: 4px;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
   font-size: 0.75rem;
   cursor: pointer;
   transition: opacity 0.15s;

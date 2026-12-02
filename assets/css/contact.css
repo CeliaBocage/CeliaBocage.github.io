@@ -2,16 +2,17 @@
 .contact-section {
   margin-top: 2.5rem;
   padding-top: 2rem;
-  border-top: 1px solid #e0e0e0;
+  position: relative;
+  border-top: 1px solid var(--cream-deep);
+  scroll-margin-top: 1.5rem;
 }
 
 .contact-section h2 {
-  font-size: 1.1rem;
-  color: var(--color-primary-dark);
-  text-transform: uppercase;
-  font-weight: 700;
+  font-size: 1.35rem;
+  color: var(--ink);
+  font-weight: 600;
   margin-bottom: 1rem;
-  padding-left: 1.5rem;
+  padding-left: 1.4rem;
   position: relative;
 }
 
@@ -20,10 +21,10 @@
   position: absolute;
   left: 0;
   top: 50%;
-  width: 8px;
-  height: 8px;
-  background: var(--color-primary-dark);
-  border-radius: 50%;
+  width: 12px;
+  height: 12px;
+  background: var(--duck);
+  border-radius: 3px;
   transform: translateY(-50%);
 }
 
@@ -48,19 +49,20 @@
 .contact-form-grid input,
 .contact-form-grid textarea {
   width: 100%;
-  padding: 0.6rem 0.8rem;
-  border: 1px solid #ccc;
-  border-radius: 4px;
+  padding: 0.7rem 0.95rem;
+  border: 1px solid var(--cream-deep);
+  border-radius: 10px;
   font-family: inherit;
   font-size: 0.92rem;
-  background: #fafafa;
-  transition: border-color 0.15s;
+  background: var(--cream);
+  transition: border-color 0.15s, box-shadow 0.15s;
 }
 
 .contact-form-grid input:focus,
 .contact-form-grid textarea:focus {
   outline: none;
-  border-color: var(--color-primary-dark);
+  border-color: var(--pond-600);
+  box-shadow: 0 0 0 3px rgba(22, 112, 122, 0.15);
 }
 
 .contact-form-grid textarea {
@@ -69,19 +71,20 @@
 }
 
 .contact-submit-btn {
-  background: var(--color-primary-dark);
-  color: #fff;
+  background: var(--pond-800);
+  color: var(--cream);
   border: none;
-  padding: 0.7rem 2rem;
-  border-radius: 4px;
+  padding: 0.8rem 2.2rem;
+  border-radius: 10px;
   font-size: 0.95rem;
   font-weight: 600;
   cursor: pointer;
-  transition: background 0.15s;
+  transition: background 0.15s, transform 0.15s;
 }
 
 .contact-submit-btn:hover {
-  background: var(--color-primary-medium);
+  background: var(--pond-700);
+  transform: translateY(-1px);
 }
 
 .contact-submit-btn:disabled {
@@ -101,4 +104,8 @@
 
 .contact-feedback.error {
   color: #dc3545;
+}
+
+.contact-section .duck-peek {
+  right: 2rem;
 }

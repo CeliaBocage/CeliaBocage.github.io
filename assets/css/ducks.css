@@ -1,0 +1,117 @@
+/* ===== Canards cachés =====
+   Chaque canard est un <button class="hidden-duck" data-duck="identifiant">.
+   Variantes de placement :
+   - .duck-peek  : seule la tête dépasse d'un bord (le parent doit être en position: relative)
+   - .duck-float : petit canard posé sur l'eau
+   - .duck-tiny  : minuscule, dans le texte
+*/
+.hidden-duck {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  line-height: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hidden-duck img {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+
+.hidden-duck:focus-visible {
+  outline: 2px solid var(--duck, #ffc83d);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* La tête dépasse d'un bord */
+.duck-peek {
+  position: absolute;
+  bottom: 100%;
+  width: 40px;
+  height: 20px;
+  overflow: hidden;
+}
+
+.duck-peek img {
+  width: 40px;
+  transform: translateY(9px);
+  transition: transform 0.25s ease;
+}
+
+.duck-peek:hover img,
+.duck-peek:focus-visible img,
+.duck-peek.is-found img {
+  transform: translateY(2px);
+}
+
+/* Petit canard sur l'eau */
+.duck-float {
+  position: absolute;
+  width: 46px;
+  animation: duck-bob 3.4s ease-in-out infinite;
+}
+
+/* Minuscule, discret */
+.duck-tiny {
+  display: inline-block;
+  width: 16px;
+  vertical-align: -2px;
+  margin-left: 0.35rem;
+  opacity: 0.45;
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.duck-tiny:hover,
+.duck-tiny.is-found {
+  opacity: 1;
+  transform: rotate(-12deg);
+}
+
+@keyframes duck-bob {
+  50% {
+    transform: translateY(-4px) rotate(-3deg);
+  }
+}
+
+/* Bulle affichée au clic (créée par ducks.js) */
+.duck-bubble {
+  position: fixed;
+  z-index: 1000;
+  transform: translate(-50%, -100%);
+  font: 600 0.82rem/1 'Inter', system-ui, sans-serif;
+  color: #1e2b2f;
+  background: #fff;
+  border: 1px solid #e6e0cf;
+  border-radius: 999px;
+  padding: 0.4rem 0.7rem;
+  box-shadow: 0 8px 20px rgba(11, 59, 64, 0.15);
+  pointer-events: none;
+  animation: duck-bubble 1.4s ease forwards;
+}
+
+@keyframes duck-bubble {
+  0% {
+    opacity: 0;
+    margin-top: 6px;
+  }
+  15%,
+  75% {
+    opacity: 1;
+    margin-top: 0;
+  }
+  100% {
+    opacity: 0;
+    margin-top: -6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .duck-float,
+  .duck-bubble {
+    animation: none;
+  }
+}

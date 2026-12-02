@@ -5,14 +5,27 @@
   box-sizing: border-box;
 }
 
-/* Couleurs de la marque */
+/* Couleurs de la marque : DA « mare aux canards » */
 :root {
-  --color-primary-dark: #0b2845;
-  --color-primary-medium: #0f3257;
-  --color-accent-light: #a5d0f3;
-  --color-text-dark: #222;
-  --color-background-app: #002f5f;
-  --sidebar-width: 260px;
+  --pond-900: #082f33;
+  --pond-800: #0b3b40;
+  --pond-700: #0f5257;
+  --pond-600: #16707a;
+  --duck: #ffc83d;
+  --duck-deep: #f2a900;
+  --beak: #e8932c;
+  --cream: #faf8f3;
+  --cream-deep: #e8e3d6;
+  --ink: #1b2629;
+  --ink-soft: #57676b;
+  --font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+
+  --color-primary-dark: var(--pond-800);
+  --color-primary-medium: var(--pond-700);
+  --color-accent-light: var(--duck);
+  --color-text-dark: var(--ink);
+  --color-background-app: var(--cream);
+  --sidebar-width: 270px;
 }
 
 html {
@@ -26,6 +39,18 @@ body {
   line-height: 1.6;
 }
 
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.015em;
+}
+
+::selection {
+  background: var(--duck);
+  color: var(--ink);
+}
+
 /* --- Layout general (Sidebar a gauche + Contenu a droite) --- */
 .site-wrapper {
   min-height: 100vh;
@@ -36,9 +61,9 @@ body {
 
 /* Header devenu Sidebar */
 header {
-  background: var(--color-primary-dark);
-  color: #fff;
-  padding: 2rem 1.5rem;
+  background: var(--pond-800);
+  color: var(--cream);
+  padding: 2rem 1.4rem;
   width: var(--sidebar-width);
   flex-shrink: 0;
   height: 100vh;
@@ -48,14 +73,48 @@ header {
 }
 
 header .logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.25rem;
+  color: var(--cream);
+  text-decoration: none;
+  margin-bottom: 0.4rem;
+}
+
+header .logo-mark {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: var(--duck);
+  color: var(--pond-800);
+  font-size: 0.85rem;
   font-weight: 700;
-  font-size: 1.5rem;
-  margin-bottom: 0.25rem;
+}
+
+/* Canard discret en bas du menu */
+header .duck-sidebar {
+  display: block;
+  width: 26px;
+  margin-top: 2.5rem;
+  opacity: 0.25;
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+header .duck-sidebar:hover,
+header .duck-sidebar.is-found {
+  opacity: 1;
+  transform: rotate(-10deg);
 }
 
 header .subtitle {
-  font-size: 0.85rem;
-  opacity: 0.75;
+  font-size: 0.84rem;
+  color: rgba(255, 248, 231, 0.6);
   margin-bottom: 1.5rem;
   line-height: 1.5;
 }
@@ -66,40 +125,58 @@ header .subtitle {
   display: flex;
   flex-direction: column;
   min-width: 0;
-  background-color: #f4f4f4;
-  padding: 2rem;
+  background: var(--cream);
+  padding: 2rem clamp(1rem, 3vw, 2.5rem);
 }
 
 /* Main (La feuille blanche) */
 main {
   flex: 1;
-  padding: 2.5rem;
-  max-width: 100%;
+  padding: clamp(1.5rem, 3vw, 3rem);
+  max-width: 1200px;
   margin: 0 auto;
   width: 100%;
-  background: #ffffff;
-  border-radius: 4px;
+  background: #fff;
+  border: 1px solid var(--cream-deep);
+  border-radius: 20px;
+  box-shadow: 0 20px 50px -36px rgba(11, 59, 64, 0.35);
 }
 
 main > h1 {
-  font-size: 2rem;
-  margin-bottom: 0.2rem;
-  color: var(--color-primary-dark);
+  font-size: clamp(2rem, 4vw, 2.5rem);
+  line-height: 1.15;
+  margin-bottom: 0.8rem;
+  color: var(--ink);
   font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+main > h1::after {
+  content: '';
+  display: block;
+  width: 44px;
+  height: 4px;
+  margin-top: 0.7rem;
+  border-radius: 4px;
+  background: var(--duck);
 }
 
 .tagline.cv-title-info {
   font-size: 1.05rem;
   font-style: normal;
-  color: #555;
+  color: var(--ink-soft);
   margin-bottom: 1.2rem;
 }
 
 .intro-block {
-  color: #444;
-  font-size: 0.95rem;
-  line-height: 1.7;
-  margin-bottom: 1.5rem;
+  color: #3d4a4e;
+  font-size: 0.96rem;
+  line-height: 1.75;
+  margin-bottom: 1.8rem;
+  padding: 1.1rem 1.3rem;
+  background: var(--cream);
+  border-radius: 12px;
+  border-left: 3px solid var(--pond-600);
 }
 
 /* Autres elements (Pages internes) */
@@ -109,14 +186,16 @@ main > h1 {
 
 .page-intro-details .intro-summary {
   font-size: 1rem;
-  color: #555;
+  color: var(--ink-soft);
   margin-bottom: 0.5rem;
   line-height: 1.7;
 }
 
 .page-intro-details .page-subsection-link {
   font-size: 0.9rem;
-  color: var(--color-primary-dark);
+  color: var(--pond-700);
   font-weight: 600;
   text-decoration: underline;
+  text-decoration-color: var(--duck);
+  text-decoration-thickness: 2px;
 }

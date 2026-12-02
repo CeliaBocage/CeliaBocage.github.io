@@ -6,6 +6,13 @@ if ('serviceWorker' in navigator) {
 
 document.addEventListener('DOMContentLoaded', function() {
 
+    // Surligne la page courante dans le menu
+    document.querySelectorAll('#menuList a').forEach(function(link) {
+        if (link.pathname === window.location.pathname) {
+            link.setAttribute('aria-current', 'page');
+        }
+    });
+
     const toggleButton = document.querySelector('.menu-toggle');
     const navList = document.querySelector('nav ul');
 
@@ -21,7 +28,5 @@ document.addEventListener('DOMContentLoaded', function() {
                 toggleButton.textContent = "\u2630 Menu";
             }
         });
-    } else {
-        console.error("Erreur : Le bouton menu ou la liste n'a pas \u00e9t\u00e9 trouv\u00e9.");
     }
 });

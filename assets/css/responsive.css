@@ -10,17 +10,17 @@
     height: auto;
     position: static;
     overflow-y: visible;
-    padding: 1.5rem;
+    padding: 1.2rem 1.2rem 0.8rem;
   }
 
   .content-area {
-    padding: 0.5rem;
+    padding: 0.75rem;
   }
 
   main {
-    padding: 1.5rem 1rem;
+    padding: 1.5rem 1.1rem;
     width: 100%;
-    border-radius: 4px;
+    border-radius: 16px;
   }
 
   main > h1 {
@@ -33,13 +33,13 @@
     display: block;
     width: 100%;
     background: none;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    color: #fff;
+    border: 1px solid rgba(255, 248, 231, 0.25);
+    color: var(--cream);
     font-size: 0.95rem;
     font-weight: 500;
     padding: 0.6rem;
     margin-bottom: 1rem;
-    border-radius: 4px;
+    border-radius: 12px;
     cursor: pointer;
   }
 
@@ -97,8 +97,9 @@
     grid-template-columns: 1fr;
   }
 
-  .cv-photo {
-    max-width: 140px;
+  .cv-photo-container {
+    width: 120px;
+    height: 120px;
   }
 
   .posts-grid {

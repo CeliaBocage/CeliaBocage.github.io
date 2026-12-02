@@ -39,7 +39,8 @@ function isNoTrack() {
 function trackVisit() {
   const path = window.location.pathname;
   let page = 'home';
-  if (path.includes('formations')) page = 'formations';
+  if (path.includes('/cv')) page = 'cv';
+  else if (path.includes('formations')) page = 'formations';
   else if (path.includes('experiences')) page = 'experiences';
   else if (path.includes('projets')) page = 'projets';
   else if (path.includes('vie-associative')) page = 'vie-associative';

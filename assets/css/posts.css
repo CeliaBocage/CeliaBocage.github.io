@@ -9,13 +9,13 @@
 /* ===== Post Card ===== */
 .post-card {
   background: #fff;
-  border-radius: 12px;
+  border-radius: 16px;
   padding: 0;
   cursor: pointer;
   display: flex;
   flex-direction: column;
   transition: transform 0.25s ease, box-shadow 0.25s ease;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--cream-deep);
   overflow: hidden;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
   position: relative;
@@ -28,15 +28,15 @@
   left: 0;
   right: 0;
   height: 3px;
-  background: linear-gradient(90deg, var(--color-primary-dark), var(--color-accent-light));
+  background: var(--duck);
   opacity: 0;
   transition: opacity 0.25s ease;
 }
 
 .post-card:hover {
   transform: translateY(-6px);
-  box-shadow: 0 12px 32px rgba(11, 40, 69, 0.12);
-  border-color: #cbd5e1;
+  box-shadow: 0 18px 36px -22px rgba(11, 59, 64, 0.45);
+  border-color: #d6cfbd;
 }
 
 .post-card:hover::before {
@@ -69,10 +69,11 @@
 }
 
 .post-title {
-  font-size: 1.1rem;
-  color: var(--color-primary-dark);
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--ink);
   margin: 0.5rem 0 0.6rem;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.4;
 }
 
@@ -167,10 +168,11 @@
 
 /* ===== Detail View ===== */
 .post-full-title {
-  font-size: 1.8rem;
-  color: var(--color-primary-dark);
+  font-family: var(--font-display);
+  font-size: 2rem;
+  color: var(--ink);
   margin: 0.5rem 0 1rem;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .post-content {
@@ -184,16 +186,16 @@
 }
 
 .post-content pre {
-  background: #1a1a2e;
-  color: #e0e0e0;
-  padding: 1rem;
-  border-radius: 4px;
+  background: var(--pond-900);
+  color: var(--cream);
+  padding: 1rem 1.2rem;
+  border-radius: 14px;
   overflow-x: auto;
   margin: 1rem 0;
 }
 
 .post-content code {
-  background: #eef;
+  background: var(--cream);
   padding: 0.15rem 0.4rem;
   border-radius: 3px;
   font-size: 0.9em;
@@ -221,7 +223,7 @@
   content: '\2022';
   position: absolute;
   left: 0.3rem;
-  color: var(--color-primary-dark);
+  color: var(--pond-600);
   font-weight: 700;
 }
 
@@ -229,7 +231,7 @@
   display: block;
   width: 100%;
   max-width: 480px;
-  border-radius: 6px;
+  border-radius: 16px;
   margin: 1rem 0;
 }
 
