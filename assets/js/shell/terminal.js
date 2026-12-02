@@ -6,6 +6,13 @@
     const TAPS = 5;
     const TAP_DELAY = 600;
     const MAX_BLOCKS = 100;
+    // Le canard qui remplace le train de "sl", tourné vers la gauche.
+    const PARADE_DUCK = [
+        '    __',
+        '  <(o )___     COIN COIN',
+        '   ( ._> /',
+        "    `---'",
+    ].join('\n');
 
     const terminal = document.querySelector('.home .terminal');
     const cursor = terminal && terminal.querySelector('.cursor');
@@ -31,6 +38,15 @@
     function print(className, text) {
         screen.appendChild(element('div', className, text));
         while (screen.childElementCount > MAX_BLOCKS) screen.firstChild.remove();
+        screen.scrollTop = screen.scrollHeight;
+    }
+
+    // Traverse l'écran de droite à gauche, puis disparaît.
+    function parade() {
+        const duck = element('div', 'mare-parade', PARADE_DUCK);
+        duck.setAttribute('aria-hidden', 'true');
+        duck.addEventListener('animationend', () => duck.remove());
+        screen.appendChild(duck);
         screen.scrollTop = screen.scrollHeight;
     }
 
@@ -68,6 +84,7 @@
         shell = window.Mare.createShell(window.Mare.createFs(window.Mare.files), {
             clear: () => { screen.textContent = ''; },
             close,
+            parade,
         });
         box = element('div', 'mare-shell');
         screen = element('div', 'mare-screen');
