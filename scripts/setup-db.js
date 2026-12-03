@@ -1073,7 +1073,7 @@ const cards = [
     link_url: null,
     context: `ÉCOLE`,
     category: `["Game Design"]`,
-    languages: `["C#"]`,
+    languages: `["C++"]`,
     tools: `["Unreal Engine","Maya"]`,
     libraries: `[]`,
     tags: `[]`,
@@ -1083,7 +1083,7 @@ const cards = [
     end_date: `2025-06`,
     description: `<ul class="card-description">
     <li>Réalisation <strong>individuelle</strong> complète d'un FPS solo sous <strong>Unreal Engine</strong>, de la conception au produit jouable.</li>
-    <li>Développement de la logique de jeu en <strong>C#</strong> : déplacements, tir, ennemis IA, conditions de victoire.</li>
+    <li>Développement de la logique de jeu en <strong>C++</strong> : déplacements, tir, ennemis IA, conditions de victoire.</li>
     <li>Création de la carte 3D, des textures et des assets visuels avec <strong>Maya</strong> et Paint.</li>
     <li>Projet réalisé en contexte international, entièrement en anglais.</li>
 </ul>`,

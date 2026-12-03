@@ -1,4 +1,4 @@
-const CACHE_NAME = 'portfolio-v29';
+const CACHE_NAME = 'portfolio-v30';
 const CACHE_DURATION = 60 * 60 * 1000; // 1 heure en ms
 
 // Sur l'ancien hote, redirige vers celiabocage.com, ce service worker ne sert

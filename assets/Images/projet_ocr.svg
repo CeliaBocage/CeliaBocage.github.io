@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 528" width="460" height="528" role="img" aria-label="Schéma : Image de la grille, Prétraitement, Segmentation, Réseau de neurones, Résolution" font-family="Inter, Arial, sans-serif">
+<rect width="460" height="528" rx="16" fill="#fff8e7"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0b3b40"/></marker></defs>
+<rect x="50" y="24" width="360" height="66" rx="12" fill="#0b3b40"/>
+<text x="230" y="54" text-anchor="middle" font-size="17" font-weight="700" fill="#fff8e7">Image de la grille</text>
+<text x="230" y="75" text-anchor="middle" font-size="12" fill="#fff8e7">chargée depuis l'interface GTK</text>
+<line x1="230" y1="92" x2="230" y2="122" stroke="#0b3b40" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="50" y="124" width="360" height="66" rx="12" fill="#0b3b40"/>
+<text x="230" y="154" text-anchor="middle" font-size="17" font-weight="700" fill="#fff8e7">Prétraitement</text>
+<text x="230" y="175" text-anchor="middle" font-size="12" fill="#fff8e7">nettoyage de l'image</text>
+<line x1="230" y1="192" x2="230" y2="222" stroke="#0b3b40" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="50" y="224" width="360" height="66" rx="12" fill="#0b3b40"/>
+<text x="230" y="254" text-anchor="middle" font-size="17" font-weight="700" fill="#fff8e7">Segmentation</text>
+<text x="230" y="275" text-anchor="middle" font-size="12" fill="#fff8e7">découpage des lettres</text>
+<line x1="230" y1="292" x2="230" y2="322" stroke="#0b3b40" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="50" y="324" width="360" height="66" rx="12" fill="#ffc83d"/>
+<text x="230" y="354" text-anchor="middle" font-size="17" font-weight="700" fill="#0b3b40">Réseau de neurones</text>
+<text x="230" y="375" text-anchor="middle" font-size="12" fill="#0b3b40">écrit en C, 99,9 % de précision</text>
+<line x1="230" y1="392" x2="230" y2="422" stroke="#0b3b40" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="50" y="424" width="360" height="66" rx="12" fill="#0b3b40"/>
+<text x="230" y="454" text-anchor="middle" font-size="17" font-weight="700" fill="#fff8e7">Résolution</text>
+<text x="230" y="475" text-anchor="middle" font-size="12" fill="#fff8e7">les mots sont retrouvés dans la grille</text>
+</svg>

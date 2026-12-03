@@ -336,6 +336,16 @@
   border-color: var(--line, #e8e3d6);
 }
 
+/* Couverture des vignettes de projets */
+.tile-cover {
+  display: block;
+  width: calc(100% + 1.8rem);
+  margin: -0.75rem -0.9rem 0.45rem;
+  aspect-ratio: 8 / 3;
+  object-fit: cover;
+  background: var(--cream);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .experience-card.card-tile,
   .card-tile::before,
@@ -493,4 +503,42 @@
 .chip-group .fiche-chips {
   flex: 1;
   margin-top: 0;
+}
+
+/* Bloc « en bref » d'une fiche */
+.fiche-content .fiche-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 0.6rem;
+  margin: 1.4rem 0;
+}
+
+.fiche-facts div {
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--line, #e8e3d6);
+  border-top: 3px solid var(--duck);
+  border-radius: 10px;
+}
+
+.fiche-facts dt {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.fiche-facts dd {
+  margin: 0.2rem 0 0;
+  font-weight: 600;
+}
+
+/* Galerie de captures */
+.fiche-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0.8rem;
+}
+
+.fiche-content .fiche-gallery figure {
+  margin: 0;
 }

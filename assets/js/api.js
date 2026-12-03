@@ -235,6 +235,9 @@ function renderCardHtml(card) {
   const chips = chipsHtml({ context: card.context, category: card.category }).slice(0, 3);
   const excerpt = plainText(card.description, 'li, p');
   const meta = [card.date_range, card.location].filter(Boolean).map(escapeHtml).join(' · ');
+  // Projets : l'image devient une couverture au-dessus du titre.
+  const image = card.image_url ? escapeHtml(card.image_url) : '';
+  const cover = card.page === 'projets' && image;
   return `
     <a class="experience-card card-tile${card.featured ? ' featured' : ''}"
       href="${escapeHtml(cardUrl(card))}"
@@ -244,8 +247,9 @@ function renderCardHtml(card) {
       data-languages='${escapeHtml(card.languages || '[]')}'
       data-tools='${escapeHtml(card.tools || '[]')}'
       data-libraries='${escapeHtml(card.libraries || '[]')}'>
+      ${cover ? `<img src="${image}" alt="" class="tile-cover" loading="lazy">` : ''}
       <div class="tile-head">
-        ${card.image_url ? `<img src="${escapeHtml(card.image_url)}" alt="" class="tile-image" loading="lazy">` : ''}
+        ${image && !cover ? `<img src="${image}" alt="" class="tile-image" loading="lazy">` : ''}
         <h2 class="card-title">${escapeHtml(plainText(card.title))}</h2>
       </div>
       ${meta ? `<p class="tile-meta">${meta}</p>` : ''}

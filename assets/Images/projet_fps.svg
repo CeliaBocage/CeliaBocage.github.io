@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 428" width="460" height="428" role="img" aria-label="Schéma : Conception, Carte et assets, Logique de jeu, FPS jouable" font-family="Inter, Arial, sans-serif">
+<rect width="460" height="428" rx="16" fill="#fff8e7"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0b3b40"/></marker></defs>
+<rect x="50" y="24" width="360" height="66" rx="12" fill="#0b3b40"/>
+<text x="230" y="54" text-anchor="middle" font-size="17" font-weight="700" fill="#fff8e7">Conception</text>
+<text x="230" y="75" text-anchor="middle" font-size="12" fill="#fff8e7">un projet individuel</text>
+<line x1="230" y1="92" x2="230" y2="122" stroke="#0b3b40" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="50" y="124" width="360" height="66" rx="12" fill="#0b3b40"/>
+<text x="230" y="154" text-anchor="middle" font-size="17" font-weight="700" fill="#fff8e7">Carte et assets</text>
+<text x="230" y="175" text-anchor="middle" font-size="12" fill="#fff8e7">Maya et Paint</text>
+<line x1="230" y1="192" x2="230" y2="222" stroke="#0b3b40" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="50" y="224" width="360" height="66" rx="12" fill="#ffc83d"/>
+<text x="230" y="254" text-anchor="middle" font-size="17" font-weight="700" fill="#0b3b40">Logique de jeu</text>
+<text x="230" y="275" text-anchor="middle" font-size="12" fill="#0b3b40">déplacements, tir, ennemis, victoire</text>
+<line x1="230" y1="292" x2="230" y2="322" stroke="#0b3b40" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="50" y="324" width="360" height="66" rx="12" fill="#0b3b40"/>
+<text x="230" y="354" text-anchor="middle" font-size="17" font-weight="700" fill="#fff8e7">FPS jouable</text>
+<text x="230" y="375" text-anchor="middle" font-size="12" fill="#fff8e7">dans Unreal Engine</text>
+</svg>
