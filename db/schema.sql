@@ -123,3 +123,13 @@ CREATE TABLE IF NOT EXISTS site_content (
   value TEXT NOT NULL,
   updated_at TEXT DEFAULT (datetime('now'))
 );
+
+-- Limitation de débit (lib/rate-limit.js, qui crée la table si besoin).
+-- client = empreinte de l'adresse IP, purgée après 24 h.
+CREATE TABLE IF NOT EXISTS rate_limits (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  bucket TEXT NOT NULL,
+  client TEXT NOT NULL,
+  created_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_rate_limits ON rate_limits(bucket, client, created_at);

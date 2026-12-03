@@ -1,5 +1,6 @@
 import { getDb } from '../lib/db.js';
 import { isAdmin } from '../lib/auth.js';
+import { takeSlot } from '../lib/rate-limit.js';
 
 async function getOrCreateSessionId(db, session_code) {
   if (!session_code) return null;
@@ -42,6 +43,10 @@ export default async function handler(req, res) {
     const db = getDb();
 
     if (req.method === 'POST') {
+      // 60 vues par 10 minutes : large pour une visite, trop peu pour gonfler.
+      const slot = await takeSlot(req, 'visit', 60, 10 * 60);
+      if (!slot.allowed) return res.status(429).json({ error: 'Trop de requêtes' });
+
       const session_id = await getOrCreateSessionId(db, session_code);
 
       await db.execute({
@@ -70,7 +75,7 @@ export default async function handler(req, res) {
     if (req.method === 'GET') {
       // Vue admin : statistiques globales (protégée par mot de passe)
       if (req.query.stats === '1') {
-        if (!isAdmin(req)) {
+        if (!(await isAdmin(req))) {
           return res.status(401).json({ error: 'Non autorisé' });
         }
         const byPage = await db.execute(

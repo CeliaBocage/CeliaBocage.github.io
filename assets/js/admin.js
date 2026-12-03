@@ -214,7 +214,9 @@ async function doLogin(e) {
     const res = await api('/posts?authcheck=1');
     if (!res.ok) {
       clearPw();
-      err.textContent = `Erreur serveur (${res.status}).`;
+      err.textContent = res.status === 429
+        ? 'Trop de tentatives : réessayez dans 15 minutes.'
+        : `Erreur serveur (${res.status}).`;
       return;
     }
     const data = await res.json();

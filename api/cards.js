@@ -42,7 +42,7 @@ export default async function handler(req, res) {
 
     // ── Création (POST) ───────────────────────────────────────────────────
     if (req.method === 'POST') {
-      if (!requireAdmin(req, res)) return;
+      if (!(await requireAdmin(req, res))) return;
       const b = req.body || {};
       if (!b.page || !b.title) {
         return res.status(400).json({ error: 'Champs requis : page, title' });
@@ -64,7 +64,7 @@ export default async function handler(req, res) {
 
     // ── Modification (PUT) ────────────────────────────────────────────────
     if (req.method === 'PUT') {
-      if (!requireAdmin(req, res)) return;
+      if (!(await requireAdmin(req, res))) return;
       const b = req.body || {};
       if (!b.id) return res.status(400).json({ error: 'Champ requis : id' });
       if (!b.page || !b.title) return res.status(400).json({ error: 'Champs requis : page, title' });
@@ -88,7 +88,7 @@ export default async function handler(req, res) {
 
     // ── Suppression (DELETE) ──────────────────────────────────────────────
     if (req.method === 'DELETE') {
-      if (!requireAdmin(req, res)) return;
+      if (!(await requireAdmin(req, res))) return;
       const id = req.query.id || (req.body && req.body.id);
       if (!id) return res.status(400).json({ error: 'Champ requis : id' });
       await db.execute({ sql: 'DELETE FROM cards WHERE id = ?', args: [id] });

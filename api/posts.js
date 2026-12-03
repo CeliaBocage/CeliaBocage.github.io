@@ -1,5 +1,5 @@
 import { getDb } from '../lib/db.js';
-import { isAdmin, requireAdmin } from '../lib/auth.js';
+import { adminStatus, requireAdmin, BLOCKED_MESSAGE } from '../lib/auth.js';
 
 // Normalise un champ liste : accepte un tableau (→ JSON) ou une chaîne déjà JSON.
 function jsonField(value, fallback = '[]') {
@@ -20,49 +20,13 @@ export default async function handler(req, res) {
     // ── Lecture (GET) ─────────────────────────────────────────────────────
     if (req.method === 'GET') {
       const { slug, tag, all } = req.query;
-      const admin = isAdmin(req);
+      const status = await adminStatus(req);
+      const admin = status === 'ok';
 
-      // Diagnostic : indique si un mot de passe admin est configuré côté serveur et si
-      // le header fourni correspond. Ne révèle jamais le mot de passe lui-même.
+      // Vérification du mot de passe à la connexion à l'espace admin.
       if (req.query.authcheck) {
-        return res.status(200).json({
-          admin_configured: Boolean(
-            process.env.ADMIN_PASSWORD_HASH || process.env.ADMIN_PASSWORD
-          ),
-          authenticated: admin,
-        });
-      }
-
-      // Diagnostic (admin) : liste les colonnes réelles de chaque table pour
-      // repérer un schéma déployé désynchronisé. Lecture seule, ne modifie rien.
-      if (req.query.schema) {
-        if (!admin) return res.status(401).json({ error: 'Non autorisé' });
-        const tables = ['posts', 'cards', 'visits', 'sessions', 'page_views', 'messages'];
-        const out = { columns: {}, probes: {} };
-        for (const t of tables) {
-          try {
-            const info = await db.execute(`PRAGMA table_info(${t})`);
-            out.columns[t] = info.rows.map(r => r.name);
-          } catch (e) {
-            out.columns[t] = `erreur: ${e.message}`;
-          }
-        }
-        // Exécute les requêtes réelles qui plantent, pour capturer l'erreur exacte.
-        const probes = {
-          posts_public: `SELECT id, slug, title, summary, tags, image_url, context, category, languages, tools, libraries, featured, sort_order, created_at FROM posts WHERE published = 1 ORDER BY created_at DESC`,
-          posts_all: `SELECT * FROM posts ORDER BY created_at DESC`,
-          visits_bypage: `SELECT page, COUNT(*) as count FROM visits GROUP BY page ORDER BY count DESC`,
-          visits_recent: `SELECT page, session_code, visited_at FROM visits ORDER BY visited_at DESC LIMIT 50`,
-        };
-        for (const [name, sql] of Object.entries(probes)) {
-          try {
-            const r = await db.execute(sql);
-            out.probes[name] = { ok: true, rows: r.rows.length };
-          } catch (e) {
-            out.probes[name] = { ok: false, error: e.message };
-          }
-        }
-        return res.status(200).json(out);
+        if (status === 'blocked') return res.status(429).json({ error: BLOCKED_MESSAGE });
+        return res.status(200).json({ authenticated: admin });
       }
 
       // Un post précis par slug
@@ -107,7 +71,7 @@ export default async function handler(req, res) {
 
     // ── Création (POST) ───────────────────────────────────────────────────
     if (req.method === 'POST') {
-      if (!requireAdmin(req, res)) return;
+      if (!(await requireAdmin(req, res))) return;
       const b = req.body || {};
 
       if (!b.slug || !b.title || !b.content) {
@@ -139,7 +103,7 @@ export default async function handler(req, res) {
 
     // ── Modification (PUT) ────────────────────────────────────────────────
     if (req.method === 'PUT') {
-      if (!requireAdmin(req, res)) return;
+      if (!(await requireAdmin(req, res))) return;
       const b = req.body || {};
       if (!b.id) {
         return res.status(400).json({ error: 'Champ requis : id' });
@@ -176,7 +140,7 @@ export default async function handler(req, res) {
 
     // ── Suppression (DELETE) ──────────────────────────────────────────────
     if (req.method === 'DELETE') {
-      if (!requireAdmin(req, res)) return;
+      if (!(await requireAdmin(req, res))) return;
       const id = req.query.id || (req.body && req.body.id);
       if (!id) {
         return res.status(400).json({ error: 'Champ requis : id' });

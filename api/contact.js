@@ -1,5 +1,6 @@
 import { getDb } from '../lib/db.js';
-import { isAdmin } from '../lib/auth.js';
+import { requireAdmin } from '../lib/auth.js';
+import { takeSlot } from '../lib/rate-limit.js';
 import { mailConfigured, sendMessageEmail, sendTestEmail } from '../lib/mail.js';
 
 async function getOrCreateSessionId(db, session_code) {
@@ -41,8 +42,11 @@ export default async function handler(req, res) {
 
   // Vue admin : liste des messages reçus (protégée par mot de passe)
   if (req.method === 'GET') {
-    if (!isAdmin(req)) {
-      return res.status(401).json({ error: 'Non autorisé' });
+    try {
+      if (!(await requireAdmin(req, res))) return;
+    } catch (err) {
+      console.error('Erreur contact (auth):', err);
+      return res.status(500).json({ error: 'Erreur serveur' });
     }
 
     // Bouton de test de l'admin : envoie un email à CONTACT_TO_EMAIL sans
@@ -75,12 +79,10 @@ export default async function handler(req, res) {
 
   // Vue admin : suppression d'un message
   if (req.method === 'DELETE') {
-    if (!isAdmin(req)) {
-      return res.status(401).json({ error: 'Non autorisé' });
-    }
-    const id = req.query.id || (req.body && req.body.id);
-    if (!id) return res.status(400).json({ error: 'Champ requis : id' });
     try {
+      if (!(await requireAdmin(req, res))) return;
+      const id = req.query.id || (req.body && req.body.id);
+      if (!id) return res.status(400).json({ error: 'Champ requis : id' });
       await getDb().execute({ sql: 'DELETE FROM messages WHERE id = ?', args: [id] });
       return res.status(200).json({ success: true });
     } catch (err) {
@@ -94,6 +96,13 @@ export default async function handler(req, res) {
   }
 
   const body = req.body || {};
+
+  // Champ piège, invisible dans le formulaire : seul un robot le remplit. La
+  // réponse imite un succès pour ne pas lui apprendre à le contourner.
+  if (body.website) {
+    return res.status(200).json({ success: true, message: 'Message envoyé !' });
+  }
+
   const invalid = findInvalidField(body);
   if (invalid) {
     return res.status(400).json({ error: `Champ invalide ou trop long : ${invalid}` });
@@ -110,6 +119,11 @@ export default async function handler(req, res) {
   }
 
   try {
+    const slot = await takeSlot(req, 'contact', 5, 60 * 60);
+    if (!slot.allowed) {
+      return res.status(429).json({ error: 'Trop de messages envoyés. Réessayez dans une heure.' });
+    }
+
     const db = getDb();
     const session_id = await getOrCreateSessionId(db, session_code);
 

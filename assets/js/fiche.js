@@ -40,7 +40,8 @@
                 return;
             }
             root.innerHTML = renderCardDetailHtml(cards[index]);
-            document.title = `Célia Bocage – ${plainText(cards[index].title)}`;
+            setPageMeta(cards[index].title, cards[index].description,
+                `fiche?page=${encodeURIComponent(page)}&id=${encodeURIComponent(id)}`);
             addNeighbour(cards[index - 1], 'pager-prev', '← Précédent');
             addNeighbour(cards[index + 1], 'pager-next', 'Suivant →');
         } catch {

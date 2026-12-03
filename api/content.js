@@ -39,7 +39,7 @@ export default async function handler(req, res) {
     if (req.method === 'GET') {
       const result = await db.execute('SELECT key, value, updated_at FROM site_content ORDER BY key');
       if (req.query.meta) {
-        if (!isAdmin(req)) return res.status(401).json({ error: 'Non autorisé' });
+        if (!(await isAdmin(req))) return res.status(401).json({ error: 'Non autorisé' });
         return res.status(200).json(result.rows);
       }
       const map = {};
@@ -49,7 +49,7 @@ export default async function handler(req, res) {
     }
 
     if (req.method === 'PUT') {
-      if (!requireAdmin(req, res)) return;
+      if (!(await requireAdmin(req, res))) return;
       const items = req.body && req.body.items;
       if (!items || typeof items !== 'object' || Array.isArray(items)) {
         return res.status(400).json({ error: 'Corps attendu : { items: { clé: valeur } }' });

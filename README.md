@@ -62,7 +62,7 @@ Un tableau de bord privé permet de gérer le contenu sans toucher au code :
 
 * **URL :** `/navigation/admin`
 * **Fonctions :** modifier **tous les textes du site** (accueil, CV, CV express, introductions des pages, sous-titre…), créer / modifier / réordonner / supprimer les **cartes** et les **publications**, consulter les **statistiques de visites** et les **messages de contact**.
-* **Accès :** protégé par mot de passe. Dans Vercel, définir `ADMIN_PASSWORD_HASH` (empreinte scrypt générée par `node scripts/hash-password.js`) ou, à défaut, `ADMIN_PASSWORD` en clair. Sans l'une des deux, toute écriture est refusée.
+* **Accès :** protégé par mot de passe. Dans Vercel, définir `ADMIN_PASSWORD_HASH` (empreinte scrypt générée par `node scripts/hash-password.js`) ou, à défaut, `ADMIN_PASSWORD` en clair. Sans l'une des deux, toute écriture est refusée. Après 10 échecs en 15 minutes, l'adresse IP est bloquée un quart d'heure ; le formulaire de contact accepte 5 messages par heure et par adresse.
 * **Édition avec aperçu :** l'onglet *Textes des pages* affiche la vraie page à côté de la liste de ses blocs ; on clique un texte dans l'aperçu pour le modifier (éditeur visuel ou HTML), le changement s'affiche en direct, puis *Tout enregistrer*. Les cartes et publications s'ouvrent dans un éditeur plein écran avec aperçu (ordinateur / téléphone), étiquettes avec suggestions, brouillon gardé automatiquement dans le navigateur.
 * **Navigation :** `Ctrl K` recherche tout (textes, cartes, posts, pages), onglets dans l'URL (`#pages/cv`, `#cards/12`…), raccourcis `1`–`6`, `/`, `N`, `R`, `Ctrl+S`, `Échap`.
 

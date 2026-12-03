@@ -680,12 +680,21 @@ main h2 {
 }
 
 @media (max-width: 560px) {
-  .home-nav ul li:not(:nth-last-child(-n + 2)) {
-    display: none;
+  /* Accueil : les liens passent sur une seconde ligne, sous le nom. */
+  .home:not(.lost) .home-nav {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.7rem;
   }
 
   .home-nav ul {
-    gap: 0.8rem;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 0.6rem;
+  }
+
+  .home:not(.lost) .hero {
+    padding-top: 6.5rem;
   }
 
   .explore-grid {
@@ -703,6 +712,21 @@ main h2 {
 
   .terminal dd {
     margin-bottom: 0.4rem;
+  }
+}
+
+/* Très petits écrans : les cinq éléments du menu doivent tenir sur une ligne. */
+@media (max-width: 360px) {
+  .home-nav {
+    padding-inline: 0.9rem;
+  }
+
+  .home-nav ul a {
+    font-size: 0.82rem;
+  }
+
+  .home-nav .home-nav-cta {
+    padding: 0.45rem 0.7rem;
   }
 }
 

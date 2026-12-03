@@ -109,3 +109,9 @@
 .contact-section .duck-peek {
   right: 2rem;
 }
+
+/* Champ piège anti-robot : hors écran, jamais rempli par une personne. */
+.form-trap {
+    position: absolute;
+    left: -9999px;
+}

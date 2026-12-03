@@ -93,6 +93,7 @@ function initContactForm() {
       sujet: form.sujet.value.trim(),
       message: form.message.value.trim(),
       session_code: getSessionCode(),
+      website: form.website.value,
     };
 
     try {
@@ -325,6 +326,24 @@ async function loadPosts() {
   }
 }
 
+// Titre, description et adresse canonique d'un contenu chargé par l'API : sans
+// cela, tous les articles et toutes les fiches se présentent comme une seule page.
+function setPageMeta(title, description, path) {
+  const set = (selector, tag, attrs) => {
+    let el = document.head.querySelector(selector);
+    if (!el) el = document.head.appendChild(document.createElement(tag));
+    Object.entries(attrs).forEach(([name, value]) => el.setAttribute(name, value));
+  };
+  const plain = (html) => new DOMParser().parseFromString(String(html || ''), 'text/html')
+    .body.textContent.replace(/\s+/g, ' ').trim();
+  const url = `https://www.celiabocage.com/navigation/${path}`;
+
+  document.title = `${plain(title)} – Célia Bocage`;
+  set('link[rel="canonical"]', 'link', { rel: 'canonical', href: url });
+  const summary = plain(description).slice(0, 160);
+  if (summary) set('meta[name="description"]', 'meta', { name: 'description', content: summary });
+}
+
 async function loadSinglePost(slug) {
   const container = document.getElementById('posts-grid');
   const detail = document.getElementById('post-detail');
@@ -335,6 +354,7 @@ async function loadSinglePost(slug) {
     const res = await fetch(`${API_BASE}/posts?slug=${encodeURIComponent(slug)}`);
     if (!res.ok) throw new Error('Not found');
     const post = await res.json();
+    setPageMeta(post.title, post.summary, `posts?slug=${encodeURIComponent(slug)}`);
 
     container.style.display = 'none';
     if (filters) filters.style.display = 'none';
