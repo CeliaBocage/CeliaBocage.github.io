@@ -220,30 +220,6 @@
     const BROKEN_WORDS = ['COIN', 'C̷O̷I̷N̷', '▓▓▓', 'ᴄᴏɪɴ', '�����', 'PAIN'];
     const BROKEN_TICK = 700;
 
-    function createCracks() {
-        const ns = 'http://www.w3.org/2000/svg';
-        const svg = document.createElementNS(ns, 'svg');
-        svg.setAttribute('class', 'curse-cracks');
-        svg.setAttribute('viewBox', '0 0 100 100');
-        svg.setAttribute('preserveAspectRatio', 'none');
-        [[18, 22], [83, 64]].forEach(([cx, cy]) => {
-            for (let ray = 0; ray < 9; ray++) {
-                const angle = (ray / 9) * 2 * Math.PI + Math.random() * 0.5;
-                let points = `${cx},${cy}`;
-                for (let step = 1; step <= 4; step++) {
-                    const length = step * (4 + Math.random() * 4);
-                    const x = cx + Math.cos(angle) * length + Math.random() * 3 - 1.5;
-                    const y = cy + Math.sin(angle) * length + Math.random() * 3 - 1.5;
-                    points += ` ${x},${y}`;
-                }
-                const line = document.createElementNS(ns, 'polyline');
-                line.setAttribute('points', points);
-                svg.appendChild(line);
-            }
-        });
-        return svg;
-    }
-
     // Remplace un mot dans quelques textes, en gardant l'original.
     function corruptText(element, originals) {
         element.childNodes.forEach((node) => {
@@ -307,7 +283,6 @@
         const veil = document.createElement('div');
         veil.className = 'curse-veil';
         veil.setAttribute('aria-hidden', 'true');
-        veil.appendChild(createCracks());
 
         const title = document.title;
         document.title = 'C̷O̷I̷N̷.';
