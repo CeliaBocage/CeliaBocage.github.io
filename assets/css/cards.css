@@ -532,6 +532,30 @@
   font-weight: 600;
 }
 
+/* Choix techniques : le choix, puis sa raison */
+.fiche-content .fiche-tech {
+  margin: 0.6rem 0 1rem;
+}
+
+.fiche-tech div {
+  padding: 0.7rem 0 0.7rem 1rem;
+  border-left: 3px solid var(--duck);
+}
+
+.fiche-tech div + div {
+  margin-top: 0.6rem;
+}
+
+.fiche-tech dt {
+  font-weight: 700;
+}
+
+.fiche-tech dd {
+  margin: 0.2rem 0 0;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
 /* Galerie de captures */
 .fiche-gallery {
   display: grid;
