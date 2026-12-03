@@ -382,6 +382,15 @@
   margin-bottom: 1.2rem;
 }
 
+.fiche-content h2 {
+  font-size: 1.1rem;
+  margin: 1.8rem 0 0.6rem;
+}
+
+.fiche-content p {
+  line-height: 1.7;
+}
+
 .fiche-content ul {
   padding-left: 1.2rem;
 }
@@ -433,4 +442,28 @@
   flex-wrap: wrap;
   gap: 0.4rem;
   margin-top: 1.4rem;
+}
+
+.chip-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem 0.8rem;
+  margin-top: 0.8rem;
+}
+
+.chip-group:first-of-type {
+  margin-top: 1.8rem;
+}
+
+.chip-group-label {
+  min-width: 5.5rem;
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.chip-group .fiche-chips {
+  flex: 1;
+  margin-top: 0;
 }

@@ -254,9 +254,27 @@ function renderCardHtml(card) {
     </a>`;
 }
 
+// Étiquettes d'une fiche de formation, rangées par groupe.
+function chipGroupsHtml(card) {
+  const groups = [
+    ['Repères', { context: card.context, category: card.category }],
+    ['Langages', { languages: card.languages }],
+    ['Outils', { tools: card.tools, libraries: card.libraries }],
+    ['Thèmes', { tags: card.tags }],
+  ];
+  return groups.map(([label, item]) => {
+    const chips = chipsHtml(item);
+    if (!chips.length) return '';
+    return `<div class="chip-group"><span class="chip-group-label">${label}</span>
+      <div class="fiche-chips">${chips.join('')}</div></div>`;
+  }).join('');
+}
+
 // Fiche complète d'une carte (page fiche et aperçu de l'admin).
 function renderCardDetailHtml(card) {
   const chips = chipsHtml(card);
+  let footer = chips.length ? `<div class="fiche-chips">${chips.join('')}</div>` : '';
+  if (card.page === 'formations') footer = chipGroupsHtml(card);
   const meta = [card.date_range, card.location].filter(Boolean).map(escapeHtml).join(' · ');
   const link = isSafeUrl(card.link_url) ? escapeHtml(card.link_url) : '';
   return `
@@ -265,7 +283,7 @@ function renderCardDetailHtml(card) {
     ${card.image_url ? `<img src="${escapeHtml(card.image_url)}" alt="" class="fiche-image">` : ''}
     <div class="fiche-content">${sanitizeHtml(card.description)}</div>
     ${link ? `<a class="fiche-link" href="${link}" target="_blank" rel="noopener">Voir le site ↗</a>` : ''}
-    ${chips.length ? `<div class="fiche-chips">${chips.join('')}</div>` : ''}`;
+    ${footer}`;
 }
 
 // ===== Page Posts =====

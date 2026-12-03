@@ -751,12 +751,23 @@ const cards = [
     sort_order: 0,
     start_date: `2023-09`,
     end_date: `2029-07`,
-    description: `<ul class="card-description">
-    <li>Formation d'ingénieur en informatique : <strong>cycle préparatoire</strong> (2023 - 2026) puis <strong>cycle ingénieur en apprentissage</strong>, majeure <strong>Cybersécurité &amp; Système</strong> (sept. 2026 - juil. 2029).</li>
-    <li>Tronc commun intensif en <strong>algorithmique</strong>, <strong>mathématiques</strong>, <strong>systèmes</strong>, <strong>réseaux</strong> et <strong>sécurité</strong>.</li>
-    <li>Apprentissage approfondi des langages <strong>C</strong>, <strong>C#</strong>, <strong>Python</strong>, <strong>Assembly</strong> et <strong>SQL</strong> à travers de nombreux travaux pratiques.</li>
-    <li>Projets techniques majeurs chaque semestre : <strong>jeu vidéo 3D multijoueur</strong> (S2), <strong>OCR par réseau de neurones</strong> à 99,9 % (S3).</li>
-    <li>Semestre d'échange international en <strong>Game Design</strong> en Irlande, renforçant autonomie et ouverture culturelle.</li>
+    description: `<p>Six ans d'école d'ingénieurs en informatique, avec un <strong>cycle ingénieur en apprentissage</strong>, majeure <strong>Cybersécurité &amp; Système</strong>.</p>
+<h2>Parcours</h2>
+<ul class="card-description">
+    <li>2023 - 2026 : cycle préparatoire</li>
+    <li>Sept. 2026 - juil. 2029 : cycle ingénieur en apprentissage</li>
+    <li>2025 : un semestre d'échange en Irlande (voir la fiche dédiée)</li>
+</ul>
+<h2>Au programme</h2>
+<ul class="card-description">
+    <li>Algorithmique et mathématiques</li>
+    <li>Systèmes, réseaux et sécurité</li>
+    <li>C, C#, Python, Rust, Assembly, SQL</li>
+</ul>
+<h2>Réalisations</h2>
+<ul class="card-description">
+    <li><strong>Jeu vidéo 3D multijoueur</strong> (S2)</li>
+    <li><strong>OCR par réseau de neurones</strong> (S3), précision de 99,9 %</li>
 </ul>`,
   },
   {
@@ -776,12 +787,19 @@ const cards = [
     sort_order: 1,
     start_date: `2021-01`,
     end_date: `2025-12`,
-    description: `<ul class="card-description">
-    <li><strong>Permis B</strong> : permis de conduire automobile.</li>
-    <li><strong>Permis A2</strong> : permis moto (motocyclettes de puissance intermédiaire).</li>
-    <li><strong>Permis bateau fluvial & côtier</strong> : navigation en eaux intérieures et en mer.</li>
-    <li><strong>Certificat de formation contre les VSS</strong> : formation à la prévention et à la prise en charge des violences sexistes et sexuelles.</li>
-    <li><strong>PSC1</strong> : Prévention et Secours Civiques de niveau 1, formation aux premiers secours (massage cardiaque, PLS, gestion des hémorragies, etc.).</li>
+    description: `<h2>Conduite</h2>
+<ul class="card-description">
+    <li><strong>Permis B</strong> : voiture</li>
+    <li><strong>Permis A2</strong> : moto de puissance intermédiaire</li>
+</ul>
+<h2>Navigation</h2>
+<ul class="card-description">
+    <li><strong>Permis bateau</strong> côtier et fluvial</li>
+</ul>
+<h2>Secours et prévention</h2>
+<ul class="card-description">
+    <li><strong>PSC1</strong> : premiers secours (massage cardiaque, PLS, hémorragies)</li>
+    <li><strong>Certificat de formation contre les VSS</strong> : prévention et prise en charge des violences sexistes et sexuelles</li>
 </ul>`,
   },
   {
@@ -801,13 +819,20 @@ const cards = [
     sort_order: 2,
     start_date: `2025-01`,
     end_date: `2025-06`,
-    description: `<ul class="card-description">
-    <li>Semestre d'échange dédié au <strong>Game Design</strong>, à la <strong>modélisation 3D</strong> et au développement logiciel.</li>
-    <li>Immersion anglophone complète pendant 6 mois, consolidant un <strong>niveau courant</strong> à l'oral et à l'écrit.</li>
-    <li>Conception et développement d'un <strong>logiciel de recettes de cuisine</strong> avec base de données relationnelle.</li>
-    <li>Création d'un <strong>jeu vidéo 3D</strong> complet sur <strong>Unreal Engine</strong>, de la modélisation au gameplay.</li>
-    <li>Apprentissage de <strong>Maya</strong> et <strong>Photoshop</strong> pour la création d'assets graphiques.</li>
-</ul>`,
+    description: `<p>Six mois d'échange à l'ATU Sligo, entièrement en anglais, autour du <strong>Game Design</strong>.</p>
+<h2>Au programme</h2>
+<ul class="card-description">
+    <li>Game design</li>
+    <li>Modélisation 3D et assets graphiques (Maya, Photoshop)</li>
+    <li>Développement logiciel</li>
+</ul>
+<h2>Réalisations</h2>
+<ul class="card-description">
+    <li><strong>Jeu vidéo 3D</strong> sur Unreal Engine, de la modélisation au gameplay</li>
+    <li><strong>Logiciel de recettes de cuisine</strong> avec base de données relationnelle</li>
+</ul>
+<h2>Ce que j'en retiens</h2>
+<p>Un anglais courant, à l'oral comme à l'écrit, plus d'autonomie et d'ouverture culturelle.</p>`,
   },
   {
     page: 'formations',
@@ -826,15 +851,21 @@ const cards = [
     sort_order: 3,
     start_date: `2024-04`,
     end_date: `2024-04`,
-    description: `<ul class="card-description">
-    <li>Obtention du <strong>Brevet d'Aptitude aux Fonctions d'Animateur</strong>, diplôme national d'encadrement de mineurs.</li>
-    <li>Spécialisation <strong>accueil de scoutisme</strong> : encadrement de camps et de week-ends avec des jeunes de 8 à 11 ans.</li>
-    <li>Formation aux techniques d'animation, à la gestion de groupes et aux responsabilités de sécurité.</li>
+    description: `<p>Le <strong>Brevet d'Aptitude aux Fonctions d'Animateur</strong>, diplôme national d'encadrement de mineurs, spécialisation scoutisme.</p>
+<h2>Au programme</h2>
+<ul class="card-description">
+    <li>Techniques d'animation</li>
+    <li>Gestion de groupe</li>
+    <li>Responsabilités de sécurité</li>
+</ul>
+<h2>Sur le terrain</h2>
+<ul class="card-description">
+    <li>Camps et week-ends avec des jeunes de 8 à 11 ans</li>
 </ul>`,
   },
   {
     page: 'formations',
-    title: `Baccalauréat Général, Mention`,
+    title: `Baccalauréat Général, Mention Assez Bien`,
     location: `Lycée St Joseph, Gaillac`,
     date_range: `2023`,
     image_url: null,
@@ -849,10 +880,11 @@ const cards = [
     sort_order: 4,
     start_date: `2020-09`,
     end_date: `2023-08`,
-    description: `<ul class="card-description">
-    <li>Baccalauréat général obtenu <strong>avec mention</strong>.</li>
-    <li>Spécialités <strong>Mathématiques</strong> et <strong>Physique-Chimie</strong>, avec l'option <strong>Maths Expertes</strong>.</li>
-    <li>Profil scientifique solide ayant préparé l'entrée en école d'ingénieurs.</li>
+    description: `<p>Un <strong>baccalauréat général</strong> scientifique, obtenu avec la mention Assez Bien, qui a préparé mon entrée en école d'ingénieurs.</p>
+<h2>Enseignements</h2>
+<ul class="card-description">
+    <li>Spécialités : Mathématiques et Physique-Chimie</li>
+    <li>Option : Maths Expertes</li>
 </ul>`,
   },
 
