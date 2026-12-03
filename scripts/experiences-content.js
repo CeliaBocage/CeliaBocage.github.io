@@ -86,6 +86,7 @@ ${figure('HotelEldorado2.jpg', `Tables dressées sous des parasols dans le jardi
   {
     start_date: `2024-07`, // Pharmacie, second passage
     description: `<p class="fiche-lead">Un nouvel été à la réception d'une pharmacie de grande envergure, où environ 2/3 des références relèvent de la parapharmacie.</p>
+${figure('pharmacie_facade_gierski.jpg', `Façade de la Pharmacie Giphar de Piquerouge`, `La pharmacie de Piquerouge, à Gaillac. Photo : Mathieu Gierski.`)}
 <h2>Au quotidien</h2>
 <p>Réception des livraisons, <strong>gestion de stock</strong> et mise en rayon.</p>
 ${figure('exp_pharmacie_circuit.svg', `Les quatre étapes : livraison, réception, stock, mise en rayon`, `Le parcours d'un produit, de la livraison au rayon.`)}
