@@ -88,6 +88,7 @@ ${figure('HotelEldorado2.jpg', `Tables dressées sous des parasols dans le jardi
     description: `<p class="fiche-lead">Un nouvel été à la réception d'une pharmacie de grande envergure, où environ 2/3 des références relèvent de la parapharmacie.</p>
 <h2>Au quotidien</h2>
 <p>Réception des livraisons, <strong>gestion de stock</strong> et mise en rayon.</p>
+${figure('exp_pharmacie_circuit.svg', `Les quatre étapes : livraison, réception, stock, mise en rayon`, `Le parcours d'un produit, de la livraison au rayon.`)}
 <h2>L'exigence</h2>
 <p>De la <strong>rigueur</strong> et de la rapidité, dans le respect des normes de traçabilité. Le volume est tel qu'un robot de stockage a été installé depuis.</p>
 <h2>Ce que j'en retiens</h2>
@@ -98,6 +99,7 @@ ${figure('HotelEldorado2.jpg', `Tables dressées sous des parasols dans le jardi
     description: `<p class="fiche-lead">Quatre mois à la réception d'une pharmacie de grande envergure, où environ 2/3 des références relèvent de la parapharmacie.</p>
 <h2>Au quotidien</h2>
 <p>Réception des livraisons, <strong>gestion de stock</strong> et mise en rayon.</p>
+${figure('exp_pharmacie_circuit.svg', `Les quatre étapes : livraison, réception, stock, mise en rayon`, `Le parcours d'un produit, de la livraison au rayon.`)}
 <h2>L'exigence</h2>
 <p>De la <strong>rigueur</strong> et de la rapidité, dans le respect des normes de traçabilité. Le volume est tel qu'un robot de stockage a été installé depuis.</p>
 <h2>Ce que j'en retiens</h2>
