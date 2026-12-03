@@ -47,6 +47,9 @@
       ]
     }
   ],
+  "rewrites": [
+    { "source": "/sitemap.xml", "destination": "/api/sitemap" }
+  ],
   "redirects": [
     {
       "source": "/:dir(lib|scripts|db)/:path*",

@@ -1,0 +1,62 @@
+import { getDb } from '../lib/db.js';
+
+// Servi sur /sitemap.xml (voir vercel.json) : les pages fixes, puis une
+// adresse par fiche et par publication en ligne.
+const SITE = 'https://www.celiabocage.com';
+
+const STATIC_PATHS = [
+  '/',
+  '/navigation/cv',
+  '/navigation/formations',
+  '/navigation/experiences',
+  '/navigation/projets',
+  '/navigation/vie-associative',
+  '/navigation/passions',
+  '/navigation/posts',
+];
+
+// Rubriques que la page fiche sait afficher (CARD_PAGES dans assets/js/api.js).
+const CARD_PAGES = ['formations', 'experiences', 'projets', 'vie-associative', 'passions'];
+
+async function cardPaths() {
+  const result = await getDb().execute('SELECT id, page FROM cards ORDER BY page, id');
+  return result.rows
+    .filter((card) => CARD_PAGES.includes(card.page))
+    .map((card) => `/navigation/fiche?page=${card.page}&id=${card.id}`);
+}
+
+// Les brouillons (published = 0) ne sont jamais annoncés.
+async function postPaths() {
+  const result = await getDb().execute('SELECT slug FROM posts WHERE published = 1 ORDER BY id');
+  return result.rows
+    .map((post) => `/navigation/posts?slug=${encodeURIComponent(post.slug)}`);
+}
+
+function renderSitemap(paths) {
+  const urls = paths
+    .map((path) => `  <url><loc>${SITE}${path.replace(/&/g, '&amp;')}</loc></url>`)
+    .join('\n');
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls}
+</urlset>
+`;
+}
+
+export default async function handler(req, res) {
+  let paths = STATIC_PATHS;
+  let cache = 'public, s-maxage=3600, stale-while-revalidate=86400';
+
+  try {
+    const [cards, posts] = await Promise.all([cardPaths(), postPaths()]);
+    paths = STATIC_PATHS.concat(cards, posts);
+  } catch (err) {
+    // Base injoignable : les pages fixes restent annoncées, sans mise en cache.
+    console.error('Erreur sitemap:', err);
+    cache = 'no-store';
+  }
+
+  res.setHeader('Content-Type', 'application/xml; charset=utf-8');
+  res.setHeader('Cache-Control', cache);
+  return res.status(200).send(renderSitemap(paths));
+}
