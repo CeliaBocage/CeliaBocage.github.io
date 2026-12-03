@@ -1,4 +1,4 @@
-const CACHE_NAME = 'portfolio-v34';
+const CACHE_NAME = 'portfolio-v35';
 const CACHE_DURATION = 60 * 60 * 1000; // 1 heure en ms
 
 // Sur l'ancien hote, redirige vers celiabocage.com, ce service worker ne sert
@@ -93,7 +93,8 @@ self.addEventListener('activate', (event) => {
     self.clients.claim();
 });
 
-// Fetch : network-first pour l'API, cache-first pour les assets statiques
+// Fetch : le réseau d'abord pour l'API, les pages, les scripts et les styles
+// (une mise à jour est visible tout de suite), le cache d'abord pour le reste.
 self.addEventListener('fetch', (event) => {
     // Ignorer les requetes non-GET
     if (RETIRED || event.request.method !== 'GET') return;
@@ -111,8 +112,10 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
         caches.open(CACHE_NAME).then(async (cache) => {
             const cached = await cache.match(event.request);
+            // Pages et code : le cache ne sert que hors ligne.
+            const isCode = ['document', 'script', 'style'].includes(event.request.destination);
 
-            if (cached) {
+            if (cached && !isCode) {
                 const cachedTime = cached.headers.get('sw-cache-time');
                 // Sans horodatage (entree du pre-cache), l'age est inconnu : expiree.
                 const isExpired = !cachedTime || (Date.now() - Number(cachedTime)) > CACHE_DURATION;

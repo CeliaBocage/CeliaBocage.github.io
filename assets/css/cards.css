@@ -336,7 +336,7 @@
   border-color: var(--line, #e8e3d6);
 }
 
-/* Couverture des vignettes (projets, vie associative, passions) */
+/* Couverture des vignettes (projets, expériences, vie associative, passions) */
 .tile-cover {
   display: block;
   width: calc(100% + 1.8rem);
@@ -344,6 +344,14 @@
   aspect-ratio: 8 / 3;
   object-fit: cover;
   background: var(--cream);
+}
+
+/* Le logo HORIBA s'affiche en entier, sur fond blanc. */
+.tile-cover[src$="horiba.png"] {
+  box-sizing: border-box;
+  padding: 0.8rem 1.4rem;
+  object-fit: contain;
+  background: #fff;
 }
 
 @media (prefers-reduced-motion: reduce) {

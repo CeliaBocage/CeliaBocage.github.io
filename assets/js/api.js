@@ -219,7 +219,7 @@ const CARD_PAGES = {
   passions: 'Passions',
 };
 
-const COVER_PAGES = ['projets', 'vie-associative', 'passions'];
+const COVER_PAGES = ['projets', 'experiences', 'vie-associative', 'passions'];
 
 // Texte seul d'un fragment HTML. DOMParser n'exécute ni ne charge rien.
 function plainText(html, selector) {
