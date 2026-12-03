@@ -510,6 +510,12 @@
   width: 140px;
   height: auto;
   margin: 0 auto 1.2rem;
+  border-radius: 20%;
+}
+
+.fiche-content .fiche-logo.fiche-logo-wide {
+  width: 220px;
+  border-radius: 12px;
 }
 
 /* Bloc « en bref » d'une fiche */

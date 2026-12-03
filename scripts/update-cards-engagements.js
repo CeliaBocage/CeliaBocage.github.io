@@ -22,7 +22,7 @@ const PAGES = `page IN ('vie-associative', 'passions')`;
 
 async function main() {
   const before = await db.execute(
-    `SELECT id, title, image_url, description FROM cards WHERE ${PAGES}`
+    `SELECT id, title, image_url, description, date_range, end_date FROM cards WHERE ${PAGES}`
   );
   // "wx" : ne jamais écraser une sauvegarde précédente.
   writeFileSync('engagements-backup.json', JSON.stringify(before.rows, null, 2), { flag: 'wx' });
@@ -34,6 +34,12 @@ async function main() {
       args: [card.description, card.image_url, card.id],
     });
     console.log(`${card.id} : ${result.rowsAffected} fiche(s) mise(s) à jour`);
+    if (card.dates) {
+      await db.execute({
+        sql: `UPDATE cards SET date_range = ?, end_date = ? WHERE ${PAGES} AND id = ?`,
+        args: [...card.dates, card.id],
+      });
+    }
   }
 }
 

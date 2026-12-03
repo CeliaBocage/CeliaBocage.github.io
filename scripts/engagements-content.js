@@ -4,7 +4,8 @@
  * Chaque fiche est repérée par son identifiant en base.
  *
  * Pour ajouter des photos : les déposer dans assets/Images/, puis remplir
- * `shots` avec des [fichier, légende]. `cover` est soit un nom court
+ * `shots` avec des [fichier, légende], sans y remettre la photo de
+ * couverture. `cover` est soit un nom court
  * (couverture vie_<cover>_cover.svg), soit un fichier d'assets/Images/.
  */
 
@@ -26,11 +27,15 @@ const gallery = (shots) => (shots.length ? `<h2>En images</h2>
 ${shots.map(([file, caption]) => figure(file, caption)).join('\n')}
 </div>` : '');
 
-const sheet = ({ id, cover, logo, lead, rows, sections, schema, shots = [] }) => ({
+const sheet = ({
+  id, cover, logo, lead, rows, sections, schema, shots = [], dates,
+}) => ({
   id,
+  // [libellé affiché, date de fin AAAA-MM], pour un engagement terminé.
+  dates,
   image_url: `../assets/Images/${cover.includes('.') ? cover : `vie_${cover}_cover.svg`}`,
   description: [
-    logo ? `<img src="../assets/Images/${logo[0]}" alt="${logo[1]}" class="fiche-logo">` : '',
+    logo ? `<img src="../assets/Images/${logo[0]}" alt="${logo[1]}" class="fiche-logo ${logo[2] || ''}">` : '',
     `<p class="fiche-lead">${lead}</p>`,
     facts(rows),
     ...sections.map(([title, body]) => `<h2>${title}</h2>\n${block(body)}`),
@@ -43,24 +48,30 @@ export const engagements = [
   // === Vie associative ===
   sheet({
     id: 221,
-    cover: 'com',
+    cover: 'vie_com_cover.jpg',
+    dates: ['2025 - 2026', '2026-08'],
     lead: `Représenter l'<strong>EPITA</strong> auprès des futurs étudiants et de leurs familles, en France comme à l'étranger.`,
-    rows: [['Mon rôle', `Membre du Staff' Communication`], ['Rythme', 'Environ 13 journées par an'], ['En 2025-2026', '3 JPO, 10 salons']],
+    rows: [['Mon rôle', `Membre du Staff' Communication`], ['Rythme', 'Environ 13 journées sur l\'année'], ['En 2025-2026', '3 JPO, 10 salons']],
     sections: [
       ['Sur le terrain', [
         `<strong>3 journées portes ouvertes</strong> et <strong>10 salons étudiants</strong>.`,
         `Des présentations dans des lycées en France (Dunkerque…) et à l'étranger (Roumanie…).`,
       ]],
-      ['Ce que j\'y fais', [
+      ['Ce que j\'y ai fait', [
         `Accueil et <strong>conseil personnalisé</strong> des candidats et de leurs familles.`,
         `<strong>Encadrement</strong> des étudiants présents sur les événements.`,
       ]],
-      ['Ce que j\'y gagne', `De l'<strong>aisance à l'oral</strong> et le sens du relationnel.`],
+      ['Ce que j\'y ai gagné', `De l'<strong>aisance à l'oral</strong> et le sens du relationnel.`],
+    ],
+    shots: [
+      ['vie_com_radio.jpg', `Au micro de l'atelier franceinfo, en sweat du Staff' Com.`],
+      ['vie_com_equipe.jpg', `L'équipe du Staff' Communication.`],
     ],
   }),
   sheet({
     id: 223,
-    cover: 'vss',
+    cover: 'vie_vss_cover.jpg',
+    logo: ['vie_vss_logo.webp', 'Logo de STOP VSS'],
     lead: `<strong>Sentinelle</strong> contre les violences sexistes et sexuelles : veiller, prévenir et accompagner pendant les soirées étudiantes.`,
     rows: [['Mon rôle', 'Sentinelle formée'], ['Terrain', 'Soirées étudiantes'], ['Depuis', '2025']],
     sections: [
@@ -96,7 +107,6 @@ export const engagements = [
     ],
     schema: ['vie_cave_prestation.svg', `La chaîne d'une prestation, prise en charge de bout en bout.`],
     shots: [
-      ['vie_cave_dune.jpg', `Service en plein air à La Dune des Pins.`],
       ['vie_cave_raclette.jpg', `La raclette, préparée à la demande.`],
       ['vie_cave_stand.jpg', `Fin de piscine Epitech : le stand du jeu « Piquette ou Prime », pendant que La Cave recrute.`],
       ['vie_cave_aveugle.jpg', `« Piquette ou Prime » : goûter les yeux bandés et deviner.`],
@@ -104,7 +114,8 @@ export const engagements = [
   }),
   sheet({
     id: 220,
-    cover: 'chef',
+    cover: 'vie_chef_cover.jpg',
+    logo: ['vie_sgdf_logo.png', 'Logo des Scouts et Guides de France', 'fiche-logo-wide'],
     lead: `Deux ans de bénévolat comme <strong>cheftaine</strong> aux Scouts et Guides de France : <strong>30 jeunes</strong> de 8 à 11 ans sous ma responsabilité et celle de l'équipe.`,
     rows: [['Mon rôle', 'Cheftaine bénévole'], ['Groupe', '30 jeunes, 8-11 ans'], ['Engagement', '5 à 15 h par mois']],
     sections: [
@@ -112,10 +123,15 @@ export const engagements = [
       ['Être responsable', `Veiller à la <strong>sécurité physique et morale</strong> des jeunes, en lien avec leurs familles.`],
       ['Ce que j\'en retiens', `La patience, la <strong>pédagogie</strong> et le sens des responsabilités.`],
     ],
+    shots: [
+      ['vie_chef_duo.jpg', `En chemise orange et foulard.`],
+      ['vie_chef_hamac.jpg', `Pause hamac au camp.`],
+    ],
   }),
   sheet({
     id: 219,
-    cover: 'scout',
+    cover: 'vie_scout_cover.jpg',
+    logo: ['vie_sgdf_logo.png', 'Logo des Scouts et Guides de France', 'fiche-logo-wide'],
     lead: `<strong>Neuf ans de scoutisme</strong> à Gaillac, de la branche cadette à la branche aînée.`,
     rows: [['Mouvement', 'Scouts et Guides de France'], ['Lieu', 'Gaillac'], ['Durée', '9 ans']],
     sections: [
@@ -128,6 +144,9 @@ export const engagements = [
       ['La suite', `En 2022, je suis passée de l'autre côté en devenant <a href="fiche?page=vie-associative&amp;id=220">cheftaine</a>.`],
     ],
     schema: ['vie_scout_parcours.svg', `De scoute à cheftaine.`],
+    shots: [
+      ['vie_scout_depart.jpg', `Sacs bouclés, avant le départ.`],
+    ],
   }),
 
   // === Passions ===

@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 180" width="480" height="180" role="img" aria-label="Scoutisme : 9 ans" font-family="Inter, Arial, sans-serif">
-<rect width="480" height="180" fill="#ffc83d"/>
-<text x="32" y="92" font-size="30" font-weight="800" fill="#0b3b40">Scoutisme</text>
-<text x="32" y="122" font-size="16" fill="#0b3b40">9 ans</text>
-<g transform="translate(350 40)" fill="none" stroke="#0b3b40" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M50 18L12 82h76z"/><path d="M50 50L34 82M50 50l16 32M42 8l16 20M58 8L42 28"/></g>
-</svg>
