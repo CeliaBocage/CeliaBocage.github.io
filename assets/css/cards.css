@@ -336,7 +336,7 @@
   border-color: var(--line, #e8e3d6);
 }
 
-/* Couverture des vignettes de projets */
+/* Couverture des vignettes (projets, vie associative, passions) */
 .tile-cover {
   display: block;
   width: calc(100% + 1.8rem);
@@ -503,6 +503,13 @@
 .chip-group .fiche-chips {
   flex: 1;
   margin-top: 0;
+}
+
+.fiche-content .fiche-logo {
+  display: block;
+  width: 140px;
+  height: auto;
+  margin: 0 auto 1.2rem;
 }
 
 /* Bloc « en bref » d'une fiche */

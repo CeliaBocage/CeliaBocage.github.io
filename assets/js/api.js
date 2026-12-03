@@ -219,6 +219,8 @@ const CARD_PAGES = {
   passions: 'Passions',
 };
 
+const COVER_PAGES = ['projets', 'vie-associative', 'passions'];
+
 // Texte seul d'un fragment HTML. DOMParser n'exécute ni ne charge rien.
 function plainText(html, selector) {
   const doc = new DOMParser().parseFromString(String(html ?? ''), 'text/html');
@@ -235,9 +237,9 @@ function renderCardHtml(card) {
   const chips = chipsHtml({ context: card.context, category: card.category }).slice(0, 3);
   const excerpt = plainText(card.description, 'li, p');
   const meta = [card.date_range, card.location].filter(Boolean).map(escapeHtml).join(' · ');
-  // Projets : l'image devient une couverture au-dessus du titre.
+  // Sur ces pages, l'image devient une couverture au-dessus du titre.
   const image = card.image_url ? escapeHtml(card.image_url) : '';
-  const cover = card.page === 'projets' && image;
+  const cover = COVER_PAGES.includes(card.page) && image;
   return `
     <a class="experience-card card-tile${card.featured ? ' featured' : ''}"
       href="${escapeHtml(cardUrl(card))}"

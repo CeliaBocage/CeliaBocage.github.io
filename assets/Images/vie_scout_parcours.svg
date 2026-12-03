@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 288" width="460" height="288" role="img" aria-label="Schéma : 2013 : scoute, Jusqu'en 2022, 2022 à 2024 : cheftaine" font-family="Inter, Arial, sans-serif">
+<rect width="460" height="288" rx="16" fill="#fff8e7"/>
+<rect x="50" y="24" width="360" height="64" rx="12" fill="#0b3b40"/>
+<text x="230" y="53" text-anchor="middle" font-size="17" font-weight="700" fill="#fff8e7">2013 : scoute</text>
+<text x="230" y="74" text-anchor="middle" font-size="12" fill="#fff8e7">branche cadette</text>
+<path d="M222 95h16l-8 11z" fill="#0b3b40"/>
+<rect x="50" y="112" width="360" height="64" rx="12" fill="#0b3b40"/>
+<text x="230" y="141" text-anchor="middle" font-size="17" font-weight="700" fill="#fff8e7">Jusqu'en 2022</text>
+<text x="230" y="162" text-anchor="middle" font-size="12" fill="#fff8e7">réunions, week-ends et camps, vers la branche aînée</text>
+<path d="M222 183h16l-8 11z" fill="#0b3b40"/>
+<rect x="50" y="200" width="360" height="64" rx="12" fill="#ffc83d"/>
+<text x="230" y="229" text-anchor="middle" font-size="17" font-weight="700" fill="#0b3b40">2022 à 2024 : cheftaine</text>
+<text x="230" y="250" text-anchor="middle" font-size="12" fill="#0b3b40">30 jeunes de 8 à 11 ans</text>
+</svg>

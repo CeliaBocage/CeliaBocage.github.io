@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 180" width="480" height="180" role="img" aria-label="Œnologie : cépages et terroirs" font-family="Inter, Arial, sans-serif">
+<rect width="480" height="180" fill="#ffc83d"/>
+<text x="32" y="92" font-size="30" font-weight="800" fill="#0b3b40">Œnologie</text>
+<text x="32" y="122" font-size="16" fill="#0b3b40">cépages et terroirs</text>
+<g transform="translate(350 40)" fill="none" stroke="#0b3b40" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="38" cy="40" r="10"/><circle cx="60" cy="40" r="10"/><circle cx="49" cy="57" r="10"/><circle cx="27" cy="57" r="10"/><circle cx="71" cy="57" r="10"/><circle cx="38" cy="74" r="10"/><circle cx="60" cy="74" r="10"/><path d="M49 28V10q12 0 20 8"/></g>
+</svg>

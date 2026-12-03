@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 464" width="460" height="464" role="img" aria-label="Schéma : Besoin, Devis, Achats, Logistique, Service" font-family="Inter, Arial, sans-serif">
+<rect width="460" height="464" rx="16" fill="#fff8e7"/>
+<rect x="50" y="24" width="360" height="64" rx="12" fill="#0b3b40"/>
+<text x="230" y="53" text-anchor="middle" font-size="17" font-weight="700" fill="#fff8e7">Besoin</text>
+<text x="230" y="74" text-anchor="middle" font-size="12" fill="#fff8e7">recueil auprès de l'école ou de l'association</text>
+<path d="M222 95h16l-8 11z" fill="#0b3b40"/>
+<rect x="50" y="112" width="360" height="64" rx="12" fill="#0b3b40"/>
+<text x="230" y="141" text-anchor="middle" font-size="17" font-weight="700" fill="#fff8e7">Devis</text>
+<text x="230" y="162" text-anchor="middle" font-size="12" fill="#fff8e7">budget et marge</text>
+<path d="M222 183h16l-8 11z" fill="#0b3b40"/>
+<rect x="50" y="200" width="360" height="64" rx="12" fill="#0b3b40"/>
+<text x="230" y="229" text-anchor="middle" font-size="17" font-weight="700" fill="#fff8e7">Achats</text>
+<text x="230" y="250" text-anchor="middle" font-size="12" fill="#fff8e7">auprès des producteurs</text>
+<path d="M222 271h16l-8 11z" fill="#0b3b40"/>
+<rect x="50" y="288" width="360" height="64" rx="12" fill="#0b3b40"/>
+<text x="230" y="317" text-anchor="middle" font-size="17" font-weight="700" fill="#fff8e7">Logistique</text>
+<text x="230" y="338" text-anchor="middle" font-size="12" fill="#fff8e7">hygiène alimentaire, cadre légal de l'alcool</text>
+<path d="M222 359h16l-8 11z" fill="#0b3b40"/>
+<rect x="50" y="376" width="360" height="64" rx="12" fill="#ffc83d"/>
+<text x="230" y="405" text-anchor="middle" font-size="17" font-weight="700" fill="#0b3b40">Service</text>
+<text x="230" y="426" text-anchor="middle" font-size="12" fill="#0b3b40">jusqu'à 500 convives</text>
+</svg>

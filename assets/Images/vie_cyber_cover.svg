@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 180" width="480" height="180" role="img" aria-label="Cybersécurité : pentest · CTF · veille" font-family="Inter, Arial, sans-serif">
+<rect width="480" height="180" fill="#0b3b40"/>
+<text x="32" y="92" font-size="30" font-weight="800" fill="#fff8e7">Cybersécurité</text>
+<text x="32" y="122" font-size="16" fill="#fff8e7">pentest · CTF · veille</text>
+<g transform="translate(350 40)" fill="none" stroke="#ffc83d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="18" width="80" height="64" rx="8"/><path d="M24 38l14 12-14 12M46 64h24"/></g>
+</svg>
