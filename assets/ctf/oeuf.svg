@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 150">
+  <!-- À l'intérieur de la coquille : 6f 65 75 66 2d 70 6f 75 72 72 69 -->
+  <path d="M60 6C30 6 10 60 10 94c0 32 22 50 50 50s50-18 50-50C110 60 90 6 60 6z" fill="#d9d3c0"/>
+  <path d="M14 78l18 10 10-16 14 20 12-18 12 14 12-12 15 8" fill="none" stroke="#0a0a0a" stroke-width="3"/>
+</svg>

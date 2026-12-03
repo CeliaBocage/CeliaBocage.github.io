@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>/admin</title>
+    <link rel="icon" href="/assets/Images/duck.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/assets/css/ctf.css">
+</head>
+<body class="ctf">
+    <!--
+        Gardien, note pour toi-même, tu oublies toujours le premier mot :
+        cGx1bWUtbm9pcmU=
+    -->
+    <main class="vault">
+        <p class="eye" aria-hidden="true"><span></span></p>
+        <h1>ACCÈS RESTREINT</h1>
+        <p class="sub">CTF : quatre verrous. Rien de réel derrière, n'entre aucun vrai mot de passe.</p>
+        <ol class="locks" id="locks" aria-label="Verrous ouverts">
+            <li>I</li><li>II</li><li>III</li><li>IV</li>
+        </ol>
+
+        <section class="level" data-level="0">
+            <h2>I. Ce qui ne se voit pas</h2>
+            <p>Le gardien ne surveille que la surface. Lui-même oublie ses mots de passe,
+               alors il les écrit là où les visiteurs ne regardent jamais.</p>
+        </section>
+
+        <section class="level" data-level="1" hidden>
+            <h2>II. Le canard recule</h2>
+            <p class="cipher">qlg-vhfuhw</p>
+            <p>Gravé en dessous : « Jules, trois pas en arrière. »</p>
+        </section>
+
+        <section class="level" data-level="2" hidden>
+            <h2>III. Qui es-tu ?</h2>
+            <p>La porte ne demande aucun mot. Elle regarde ton badge, et ton badge dit
+               que tu n'es qu'un visiteur. Les badges se rangent dans des boîtes à biscuits.</p>
+            <button type="button" id="badge">Présenter mon badge</button>
+        </section>
+
+        <section class="level" data-level="3" hidden>
+            <h2>IV. L'œuf</h2>
+            <img class="egg" src="/assets/ctf/oeuf.svg" alt="Un œuf fêlé" width="120" height="150">
+            <p>Il sent mauvais. Il n'est pas vide. Regarde à l'intérieur de la coquille.</p>
+        </section>
+
+        <form id="answer" autocomplete="off">
+            <span aria-hidden="true">&gt;</span>
+            <input id="word" type="text" maxlength="40" spellcheck="false"
+                   autocapitalize="off" aria-label="Réponse à l'énigme" placeholder="mot de passe du verrou">
+            <button type="submit">Ouvrir</button>
+        </form>
+        <p id="reply" class="reply" role="status"></p>
+
+        <section class="level hatch" data-level="4" hidden>
+            <h2>La trappe est ouverte</h2>
+            <p class="flag">IQWACK{la_mare_a_un_sous_sol}</p>
+            <p>Quelque chose pleure en bas.</p>
+            <a class="descend" href="/iqwack">Descendre</a>
+        </section>
+
+        <button type="button" id="reset" class="reset">Tout refermer</button>
+    </main>
+    <script src="/assets/js/ctf.js"></script>
+</body>
+</html>

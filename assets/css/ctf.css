@@ -1,0 +1,196 @@
+/* ===== /admin (CTF) et The Binding of IQWACK ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body.ctf {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 2rem 1rem;
+  background: radial-gradient(circle at 50% 20%, #17100f, #030303 70%);
+  color: #b9b2a3;
+  font: 15px/1.6 ui-monospace, 'JetBrains Mono', monospace;
+}
+
+.vault {
+  width: min(34rem, 100%);
+  text-align: center;
+}
+
+.vault h1 {
+  color: #d8d0bd;
+  font-size: 1.4rem;
+  letter-spacing: 0.5em;
+  margin: 1rem 0 0.4rem;
+}
+
+.vault h2 {
+  color: #b8433a;
+  font-size: 1rem;
+  margin-bottom: 0.6rem;
+}
+
+.sub {
+  font-size: 0.75rem;
+  color: #6f695f;
+}
+
+/* L'œil qui cligne */
+.eye {
+  width: 90px;
+  height: 44px;
+  margin: 0 auto;
+  display: grid;
+  place-items: center;
+  border: 2px solid #6f2a25;
+  border-radius: 100% 0;
+  animation: blink 6s infinite;
+}
+
+.eye span {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #ffc83d;
+  box-shadow: 0 0 18px #ffc83d88;
+}
+
+@keyframes blink {
+  0%, 94%, 100% { transform: scaleY(1); }
+  97% { transform: scaleY(0.08); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eye { animation: none; }
+}
+
+.locks {
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+  list-style: none;
+  margin: 1.4rem 0;
+}
+
+.locks li {
+  width: 2.6rem;
+  line-height: 2.6rem;
+  border: 1px solid #3a342e;
+  color: #55504a;
+}
+
+.locks li.open {
+  border-color: #ffc83d;
+  color: #ffc83d;
+}
+
+.level {
+  border: 1px solid #2c2622;
+  padding: 1.4rem;
+  margin-bottom: 1rem;
+  background: #0b0908;
+}
+
+.cipher,
+.flag {
+  color: #ffc83d;
+  letter-spacing: 0.15em;
+  margin-bottom: 0.8rem;
+  overflow-wrap: anywhere;
+}
+
+.egg {
+  margin-bottom: 0.8rem;
+}
+
+#answer {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.vault input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.6rem;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid #55504a;
+  color: #d8d0bd;
+  font: inherit;
+}
+
+.vault button,
+.descend,
+.cave button {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  margin-top: 0.4rem;
+  background: transparent;
+  border: 1px solid #6f2a25;
+  color: #d8d0bd;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.vault button:hover,
+.descend:hover,
+.cave button:hover {
+  background: #6f2a25;
+}
+
+.vault :focus-visible,
+.cave :focus-visible {
+  outline: 2px solid #ffc83d;
+  outline-offset: 2px;
+}
+
+.reply {
+  min-height: 1.6em;
+  margin: 0.8rem 0;
+  color: #b8433a;
+}
+
+.vault .reset {
+  border: 0;
+  color: #55504a;
+  font-size: 0.75rem;
+}
+
+/* La cave : le jeu */
+.cave {
+  width: min(780px, 100%, calc((100vh - 10rem) * 1.5));
+  text-align: center;
+}
+
+.cave h1 {
+  color: #d8d0bd;
+  font-size: 1.2rem;
+  letter-spacing: 0.2em;
+  margin-bottom: 0.8rem;
+}
+
+.cave canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 2px solid #2c2622;
+  background: #000;
+}
+
+.cave p {
+  margin-top: 0.6rem;
+  font-size: 0.8rem;
+}
+
+.cave a {
+  color: #ffc83d;
+}
