@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 414" width="460" height="414" role="img" aria-label="Architecture de DB360" font-family="Inter, Arial, sans-serif">
+<rect width="460" height="414" rx="16" fill="#fff8e7"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0b3b40"/></marker></defs>
+<rect x="80" y="24" width="300" height="66" rx="12" fill="#0b3b40"/>
+<text x="230.0" y="54.0" text-anchor="middle" font-size="17" font-weight="700" fill="#fff8e7">Événements</text>
+<text x="230.0" y="75.0" text-anchor="middle" font-size="12" fill="#fff8e7">releases, downtimes, campagnes, incidents</text>
+<line x1="230" y1="92" x2="230" y2="122" stroke="#0b3b40" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="80" y="124" width="300" height="66" rx="12" fill="#0b3b40"/>
+<text x="230.0" y="154.0" text-anchor="middle" font-size="17" font-weight="700" fill="#fff8e7">Agent IA</text>
+<text x="230.0" y="175.0" text-anchor="middle" font-size="12" fill="#fff8e7">alimentation automatique</text>
+<line x1="230" y1="192" x2="230" y2="222" stroke="#0b3b40" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="244" y="212" font-size="13" font-weight="700" fill="#0b3b40">MCP</text>
+<rect x="80" y="224" width="300" height="66" rx="12" fill="#ffc83d"/>
+<text x="230.0" y="254.0" text-anchor="middle" font-size="17" font-weight="700" fill="#0b3b40">Base DB360</text>
+<text x="230.0" y="275.0" text-anchor="middle" font-size="12" fill="#0b3b40">MongoDB</text>
+<line x1="230" y1="292" x2="230" y2="322" stroke="#0b3b40" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="244" y="312" font-size="13" font-weight="700" fill="#0b3b40">API REST</text>
+<rect x="80" y="324" width="300" height="66" rx="12" fill="#0b3b40"/>
+<text x="230.0" y="354.0" text-anchor="middle" font-size="17" font-weight="700" fill="#fff8e7">Grafana</text>
+<text x="230.0" y="375.0" text-anchor="middle" font-size="12" fill="#fff8e7">corrélation avec les métriques</text>
+</svg>
