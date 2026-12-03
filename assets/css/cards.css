@@ -405,6 +405,12 @@
   margin: 1.8rem 0 0.6rem;
 }
 
+.fiche-content h3 {
+  margin: 1.2rem 0 0.4rem;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+
 .fiche-content p {
   line-height: 1.7;
 }

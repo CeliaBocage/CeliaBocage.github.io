@@ -2,7 +2,7 @@
  * Remplace le texte des fiches de la page expériences par la version en
  * articles (scripts/experiences-content.js). L'image principale n'est
  * ajoutée que si la fiche n'en a pas. Les anciens textes sont d'abord
- * sauvegardés dans experiences-backup.json.
+ * sauvegardés dans experiences-backup-v2.json.
  *
  * Utilisation (après le déploiement des nouvelles images) :
  *   TURSO_DB_URL=libsql://... TURSO_DB_TOKEN=... node scripts/update-cards-experiences.js
@@ -22,7 +22,7 @@ async function main() {
     `SELECT id, start_date, image_url, description FROM cards WHERE page = 'experiences'`
   );
   // "wx" : ne jamais écraser une sauvegarde précédente.
-  writeFileSync('experiences-backup.json', JSON.stringify(before.rows, null, 2), { flag: 'wx' });
+  writeFileSync('experiences-backup-v2.json', JSON.stringify(before.rows, null, 2), { flag: 'wx' });
 
   for (const card of experiences) {
     const result = await db.execute({
