@@ -37,6 +37,12 @@ export default async function handler(req, res) {
           return tags.some(t => t.toLowerCase().includes(tag.toLowerCase()));
         });
       }
+      // Les pages publiques (?page=…) passent par le cache du CDN : une
+      // modification y apparaît en une à deux minutes. L'admin lit sans
+      // paramètre et voit toujours la base à jour.
+      res.setHeader('Cache-Control', page
+        ? 'public, max-age=0, s-maxage=60, stale-while-revalidate=60'
+        : 'no-store');
       return res.status(200).json(cards);
     }
 

@@ -41,20 +41,32 @@ Mon engagement bénévole :
 
 ## 🛠️ Technologies Utilisées
 
-Ce projet privilégie la légèreté et la compatibilité :
-* **HTML5 :** Structure sémantique.
-* **CSS3 :** Mise en page personnalisée (fichier `assets/css/style.css`).
-* **JavaScript :** Fonctionnalités dynamiques légères.
+* **Front :** HTML5, CSS3 et JavaScript sans framework.
+* **API :** fonctions serverless Node.js (dossier `api/`), hébergées sur Vercel.
+* **Base de données :** Turso (libSQL), pour les cartes, les publications, les textes modifiables, les messages et les visites.
+* **Tests :** `node:test`, lancés par GitHub Actions à chaque push et pull request.
 
 ## 🚀 Installation & Visualisation
 
-Ce site est statique. Pour le visualiser localement :
-
-1.  Cloner ce dépôt :
+1.  Cloner ce dépôt et installer les dépendances :
     ```bash
-    git clone [https://github.com/CeliaBocage/CeliaBocage.github.io.git](https://github.com/CeliaBocage/CeliaBocage.github.io.git)
+    git clone https://github.com/CeliaBocage/portfolio.git
+    cd portfolio
+    npm install
     ```
-2.  Ouvrir le fichier `index.html` dans votre navigateur.
+2.  Copier `.env.example` vers `.env.local` et renseigner les variables.
+3.  Lancer le site avec son API (nécessite la [CLI Vercel](https://vercel.com/docs/cli)) :
+    ```bash
+    vercel dev
+    ```
+
+Ouvrir directement `index.html` ne suffit pas : les cartes et les publications viennent de l'API.
+
+Pour lancer les tests (aucun accès à la base de production) :
+
+```bash
+npm test
+```
 
 ## 🔐 Espace admin
 
@@ -98,7 +110,7 @@ Voir [`.env.example`](.env.example). À définir dans Vercel :
 
 ## 📧 Contact
 
-Pour toute opportunité de stage ou question :
+Pour toute question ou envie d'échanger :
 
 * **Email :** [celia.bocage.pro@gmail.com](mailto:celia.bocage.pro@gmail.com)
 * **LinkedIn :** [Célia Bocage](https://www.linkedin.com/in/célia-bocage-549b082ab)

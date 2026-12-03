@@ -52,7 +52,7 @@
   ],
   "redirects": [
     {
-      "source": "/:dir(lib|scripts|db)/:path*",
+      "source": "/:dir(lib|scripts|db|tests)/:path*",
       "destination": "/introuvable",
       "permanent": false
     },

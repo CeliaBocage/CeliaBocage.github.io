@@ -1045,7 +1045,7 @@ const cards = [
     location: `Le Kremlin-Bicêtre`,
     date_range: `Continu`,
     image_url: null,
-    link_url: `https://github.com/CeliaBocage/CeliaBocage.github.io`,
+    link_url: `https://github.com/CeliaBocage/portfolio`,
     context: `PERSO`,
     category: `["Informatique","Web"]`,
     languages: `["HTML","CSS","JavaScript","SQL"]`,
