@@ -738,3 +738,7 @@ main h2 {
     transition: none !important;
   }
 }
+
+.legal-link a {
+  color: inherit;
+}

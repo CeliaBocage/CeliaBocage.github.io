@@ -15,3 +15,12 @@ footer {
   opacity: 0.5;
   margin-top: 0.25rem;
 }
+
+.legal-link a {
+  color: inherit;
+}
+
+/* ===== Mentions légales ===== */
+.legal-page section {
+  margin-top: 1.75rem;
+}

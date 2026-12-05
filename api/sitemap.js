@@ -13,6 +13,7 @@ const STATIC_PATHS = [
   '/navigation/vie-associative',
   '/navigation/passions',
   '/navigation/posts',
+  '/navigation/mentions-legales',
 ];
 
 // Rubriques que la page fiche sait afficher (CARD_PAGES dans assets/js/api.js).

@@ -1,6 +1,9 @@
 {
   "framework": null,
   "outputDirectory": ".",
+  "functions": {
+    "api/page.js": { "includeFiles": "navigation/{posts,fiche}.html" }
+  },
   "cleanUrls": true,
   "trailingSlash": false,
   "headers": [

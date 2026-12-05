@@ -6,6 +6,8 @@ if ('serviceWorker' in navigator) {
 
 document.addEventListener('DOMContentLoaded', function() {
 
+    addLegalLink();
+
     // Surligne la page courante dans le menu
     // Sur une fiche, c'est la rubrique d'origine qui est surlignée.
     const onSheet = /\/fiche(\.html)?$/.test(window.location.pathname);
@@ -51,6 +53,17 @@ document.addEventListener('DOMContentLoaded', function() {
     if (!onSheet) addPager(main);
     addBackToTop();
 });
+
+// Lien vers les mentions légales, ajouté au pied de chaque page.
+function addLegalLink() {
+    const footer = document.querySelector('footer');
+    if (!footer) return;
+    const link = createElement('a', '', 'Mentions légales et confidentialité');
+    link.href = '/navigation/mentions-legales';
+    const line = createElement('p', 'legal-link');
+    line.appendChild(link);
+    footer.appendChild(line);
+}
 
 function createElement(tag, className, text) {
     const node = document.createElement(tag);

@@ -108,6 +108,12 @@ Voir [`.env.example`](.env.example). À définir dans Vercel :
 * Obligatoires : `TURSO_DB_URL`, `TURSO_DB_TOKEN`, `ADMIN_PASSWORD_HASH` (ou `ADMIN_PASSWORD`).
 * Pour l'alerte email : `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, et `MAIL_FROM` si le domaine d'envoi est vérifié dans Resend.
 
+## 🔗 Partage, mentions légales et signalement
+
+* `middleware.js` fait passer les publications et les fiches par `api/page.js`, qui écrit leurs balises de partage (Open Graph) dans la page. Les images SVG sont remplacées par l'image du site. Ceci ne fonctionne que sur Vercel.
+* Les données collectées sont décrites dans `navigation/mentions-legales.html`, à tenir à jour si elles changent.
+* `.well-known/security.txt` indique où signaler une faille. Sa date `Expires` (1er décembre 2027) est à renouveler.
+
 ## 📧 Contact
 
 Pour toute question ou envie d'échanger :
