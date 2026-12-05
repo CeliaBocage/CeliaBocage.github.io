@@ -1,4 +1,4 @@
-/* ===== /admin (CTF) et The Binding of IQWACK ===== */
+/* ===== /admin (CTF), The Binding of IQWACK et /sbom ===== */
 * {
   margin: 0;
   padding: 0;
@@ -193,4 +193,78 @@ body.ctf {
 
 .cave a {
   color: #ffc83d;
+}
+
+/* /sbom : la liste des composants */
+.sbom {
+  width: min(68rem, 100%);
+  min-width: 0;
+}
+
+.sbom h1 {
+  color: #d8d0bd;
+  font-size: 1.4rem;
+}
+
+.sbom h2 {
+  color: #b8433a;
+  font-size: 1rem;
+  margin: 1.6rem 0 0.6rem;
+}
+
+.sbom a {
+  color: #ffc83d;
+}
+
+.sbom button {
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.sbom :focus-visible {
+  outline: 2px solid #ffc83d;
+  outline-offset: 2px;
+}
+
+.sbom .scroll {
+  overflow-x: auto;
+}
+
+.sbom table {
+  width: 100%;
+  min-width: 42rem;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+}
+
+.sbom th,
+.sbom td {
+  padding: 0.4rem 0.6rem;
+  border: 1px solid #2c2622;
+  text-align: left;
+  vertical-align: top;
+}
+
+.sbom thead th {
+  color: #d8d0bd;
+}
+
+.state {
+  white-space: nowrap;
+}
+
+.state.ok {
+  color: #7fbf7f;
+}
+
+.state.soon {
+  color: #ffc83d;
+}
+
+.state.dead {
+  color: #e0564b;
 }

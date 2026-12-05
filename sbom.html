@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>/sbom</title>
+    <link rel="icon" href="/assets/Images/duck.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/assets/css/ctf.css">
+</head>
+<body class="ctf">
+    <main class="vault" id="door" hidden>
+        <p class="eye" aria-hidden="true"><span></span></p>
+        <h1>INGRÉDIENTS</h1>
+        <p class="sub">CTF : un verrou. Rien de secret derrière, n'entre aucun vrai mot de passe.</p>
+        <section class="level">
+            <h2>La recette du canard</h2>
+            <p>La liste des ingrédients ne se lit pas sur la page. Elle voyage avec elle,
+               sur l'étiquette du colis, là où seul le facteur regarde. Le canard,
+               lui, lit à reculons.</p>
+        </section>
+        <form id="answer" autocomplete="off">
+            <span aria-hidden="true">&gt;</span>
+            <input id="word" type="text" maxlength="40" spellcheck="false"
+                   autocapitalize="off" aria-label="Réponse à l'énigme" placeholder="mot de passe du verrou">
+            <button type="submit">Ouvrir</button>
+        </form>
+        <p id="reply" class="reply" role="status"></p>
+    </main>
+
+    <main class="sbom" id="sbom" hidden>
+        <h1>SBOM du site</h1>
+        <p id="summary" role="status">Chargement…</p>
+        <p><a href="/assets/sbom.json" download="sbom.cdx.json">Télécharger (CycloneDX JSON)</a>
+           · <a href="/">Retour à l'accueil</a>
+           · <button type="button" id="reset">Refermer</button></p>
+        <div id="groups"></div>
+    </main>
+    <script src="/assets/js/track.js"></script>
+    <script src="/assets/js/sbom.js"></script>
+</body>
+</html>

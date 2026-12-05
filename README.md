@@ -110,6 +110,12 @@ Voir [`.env.example`](.env.example). À définir dans Vercel :
 * Obligatoires : `TURSO_DB_URL`, `TURSO_DB_TOKEN`, `ADMIN_PASSWORD_HASH` (ou `ADMIN_PASSWORD`).
 * Pour l'alerte email : `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, et `MAIL_FROM` si le domaine d'envoi est vérifié dans Resend.
 
+## 📦 SBOM
+
+La page `/sbom`, derrière un verrou de CTF, liste les composants du site et leur fin de vie. Le verrou est un jeu : [`assets/sbom.json`](assets/sbom.json) (format CycloneDX) reste public.
+
+Après une mise à jour de dépendance, ou pour revérifier les dates : modifier au besoin [`scripts/build-sbom.js`](scripts/build-sbom.js) (dont `CHECKED`), puis lancer `node scripts/build-sbom.js`. Un test échoue si le fichier ne correspond plus à `package-lock.json`.
+
 ## 🔗 Partage, mentions légales et signalement
 
 * `middleware.js` fait passer les publications et les fiches par `api/page.js`, qui écrit leurs balises de partage (Open Graph) dans la page. Les images SVG sont remplacées par l'image du site. Ceci ne fonctionne que sur Vercel.

@@ -67,6 +67,7 @@
     // de /navigation/admin, qui ne charge pas ce script) et le jeu.
     if (/^\/admin(\.html)?$/.test(path)) return 'ctf';
     if (/^\/iqwack(\.html)?$/.test(path)) return 'iqwack';
+    if (/^\/sbom(\.html)?$/.test(path)) return 'sbom';
     if (path.includes('mentions-legales')) return 'mentions-legales';
     if (path.includes('cv-mobile')) return 'cv-mobile';
     return SECTIONS.find((name) => path.includes(`/${name}`)) || 'home';

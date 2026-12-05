@@ -8,6 +8,10 @@
   "trailingSlash": false,
   "headers": [
     {
+      "source": "/sbom",
+      "headers": [{ "key": "X-Ingredient", "value": "etterces-etteim" }]
+    },
+    {
       "source": "/(.*)",
       "headers": [
         {

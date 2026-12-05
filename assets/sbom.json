@@ -1,0 +1,686 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-05T00:00:00Z",
+    "component": {
+      "type": "application",
+      "name": "celia-bocage-portfolio",
+      "version": "1.0.0"
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "group": "Exécution",
+      "name": "Node.js (fonctions Vercel et tests)",
+      "version": "24",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/nodejs/Release"
+        }
+      ],
+      "properties": [
+        {
+          "name": "support:note",
+          "value": "Version fixée dans package.json et .github/workflows/tests.yml."
+        },
+        {
+          "name": "support:eol",
+          "value": "2028-04-30"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "Code embarqué",
+      "name": "DOMPurify",
+      "version": "3.5.1",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/cure53/DOMPurify/blob/main/SECURITY.md"
+        }
+      ],
+      "properties": [
+        {
+          "name": "support:note",
+          "value": "Seule la dernière version est maintenue. 3.5.1 est la dernière ; aucune faille connue dans OSV."
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "Intégration continue",
+      "name": "actions/checkout",
+      "version": "v7",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/actions/checkout"
+        }
+      ],
+      "properties": [
+        {
+          "name": "support:note",
+          "value": "Aucune date de fin de vie publiée."
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "Intégration continue",
+      "name": "actions/setup-node",
+      "version": "v7",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/actions/setup-node"
+        }
+      ],
+      "properties": [
+        {
+          "name": "support:note",
+          "value": "Aucune date de fin de vie publiée."
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "Intégration continue",
+      "name": "Machine GitHub Actions",
+      "version": "ubuntu-latest",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/actions/runner-images"
+        }
+      ],
+      "properties": [
+        {
+          "name": "support:note",
+          "value": "Étiquette glissante : GitHub change l'image au fil du temps."
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "Service",
+      "name": "Vercel (hébergement)",
+      "version": "service en ligne",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://vercel.com"
+        }
+      ],
+      "properties": [
+        {
+          "name": "support:note",
+          "value": "Aucune date de fin de vie publiée."
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "Service",
+      "name": "Turso (base libSQL)",
+      "version": "service en ligne",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://turso.tech"
+        }
+      ],
+      "properties": [
+        {
+          "name": "support:note",
+          "value": "Aucune date de fin de vie publiée."
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "Service",
+      "name": "Resend (envoi d'emails)",
+      "version": "API HTTPS",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://resend.com"
+        }
+      ],
+      "properties": [
+        {
+          "name": "support:note",
+          "value": "Aucune date de fin de vie publiée."
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "Service",
+      "name": "Google Fonts (Inter, Space Grotesk)",
+      "version": "API css2",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://fonts.google.com"
+        }
+      ],
+      "properties": [
+        {
+          "name": "support:note",
+          "value": "Aucune date de fin de vie publiée."
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "Dépendances npm",
+      "name": "@libsql/client",
+      "version": "0.14.0",
+      "purl": "pkg:npm/%40libsql/client@0.14.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "support:note",
+          "value": "Dépendance directe. En retard : 0.18.0 est disponible. Pas de politique de support publiée."
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "Dépendances npm",
+      "name": "@libsql/core",
+      "version": "0.14.0",
+      "purl": "pkg:npm/%40libsql/core@0.14.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "support:note",
+          "value": "Aucune date de fin de vie publiée."
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "Dépendances npm",
+      "name": "@libsql/darwin-arm64",
+      "version": "0.4.7",
+      "purl": "pkg:npm/%40libsql/darwin-arm64@0.4.7",
+      "properties": [
+        {
+          "name": "support:note",
+          "value": "Aucune date de fin de vie publiée."
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "Dépendances npm",
+      "name": "@libsql/darwin-x64",
+      "version": "0.4.7",
+      "purl": "pkg:npm/%40libsql/darwin-x64@0.4.7",
+      "properties": [
+        {
+          "name": "support:note",
+          "value": "Aucune date de fin de vie publiée."
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "Dépendances npm",
+      "name": "@libsql/hrana-client",
+      "version": "0.7.0",
+      "purl": "pkg:npm/%40libsql/hrana-client@0.7.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "support:note",
+          "value": "Aucune date de fin de vie publiée."
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "Dépendances npm",
+      "name": "@libsql/isomorphic-fetch",
+      "version": "0.3.1",
+      "purl": "pkg:npm/%40libsql/isomorphic-fetch@0.3.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "support:note",
+          "value": "Aucune date de fin de vie publiée."
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "Dépendances npm",
+      "name": "@libsql/isomorphic-ws",
+      "version": "0.1.5",
+      "purl": "pkg:npm/%40libsql/isomorphic-ws@0.1.5",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "support:note",
+          "value": "Aucune date de fin de vie publiée."
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "Dépendances npm",
+      "name": "@libsql/linux-arm64-gnu",
+      "version": "0.4.7",
+      "purl": "pkg:npm/%40libsql/linux-arm64-gnu@0.4.7",
+      "properties": [
+        {
+          "name": "support:note",
+          "value": "Aucune date de fin de vie publiée."
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "Dépendances npm",
+      "name": "@libsql/linux-arm64-musl",
+      "version": "0.4.7",
+      "purl": "pkg:npm/%40libsql/linux-arm64-musl@0.4.7",
+      "properties": [
+        {
+          "name": "support:note",
+          "value": "Aucune date de fin de vie publiée."
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "Dépendances npm",
+      "name": "@libsql/linux-x64-gnu",
+      "version": "0.4.7",
+      "purl": "pkg:npm/%40libsql/linux-x64-gnu@0.4.7",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "support:note",
+          "value": "Aucune date de fin de vie publiée."
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "Dépendances npm",
+      "name": "@libsql/linux-x64-musl",
+      "version": "0.4.7",
+      "purl": "pkg:npm/%40libsql/linux-x64-musl@0.4.7",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "support:note",
+          "value": "Aucune date de fin de vie publiée."
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "Dépendances npm",
+      "name": "@libsql/win32-x64-msvc",
+      "version": "0.4.7",
+      "purl": "pkg:npm/%40libsql/win32-x64-msvc@0.4.7",
+      "properties": [
+        {
+          "name": "support:note",
+          "value": "Aucune date de fin de vie publiée."
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "Dépendances npm",
+      "name": "@neon-rs/load",
+      "version": "0.0.4",
+      "purl": "pkg:npm/%40neon-rs/load@0.0.4",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "support:note",
+          "value": "Aucune date de fin de vie publiée."
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "Dépendances npm",
+      "name": "@types/node",
+      "version": "25.5.0",
+      "purl": "pkg:npm/%40types/node@25.5.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "support:note",
+          "value": "Aucune date de fin de vie publiée."
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "Dépendances npm",
+      "name": "@types/ws",
+      "version": "8.18.1",
+      "purl": "pkg:npm/%40types/ws@8.18.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "support:note",
+          "value": "Aucune date de fin de vie publiée."
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "Dépendances npm",
+      "name": "data-uri-to-buffer",
+      "version": "4.0.1",
+      "purl": "pkg:npm/data-uri-to-buffer@4.0.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "support:note",
+          "value": "Aucune date de fin de vie publiée."
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "Dépendances npm",
+      "name": "detect-libc",
+      "version": "2.0.2",
+      "purl": "pkg:npm/detect-libc@2.0.2",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "support:note",
+          "value": "Aucune date de fin de vie publiée."
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "Dépendances npm",
+      "name": "fetch-blob",
+      "version": "3.2.0",
+      "purl": "pkg:npm/fetch-blob@3.2.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "support:note",
+          "value": "Aucune date de fin de vie publiée."
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "Dépendances npm",
+      "name": "formdata-polyfill",
+      "version": "4.0.10",
+      "purl": "pkg:npm/formdata-polyfill@4.0.10",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "support:note",
+          "value": "Aucune date de fin de vie publiée."
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "Dépendances npm",
+      "name": "js-base64",
+      "version": "3.7.8",
+      "purl": "pkg:npm/js-base64@3.7.8",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "support:note",
+          "value": "Aucune date de fin de vie publiée."
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "Dépendances npm",
+      "name": "libsql",
+      "version": "0.4.7",
+      "purl": "pkg:npm/libsql@0.4.7",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "support:note",
+          "value": "Aucune date de fin de vie publiée."
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "Dépendances npm",
+      "name": "node-domexception",
+      "version": "1.0.0",
+      "purl": "pkg:npm/node-domexception@1.0.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "support:note",
+          "value": "Paquet déclaré obsolète par son auteur (dépendance indirecte)."
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "Dépendances npm",
+      "name": "node-fetch",
+      "version": "3.3.2",
+      "purl": "pkg:npm/node-fetch@3.3.2",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "support:note",
+          "value": "Aucune date de fin de vie publiée."
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "Dépendances npm",
+      "name": "promise-limit",
+      "version": "2.7.0",
+      "purl": "pkg:npm/promise-limit@2.7.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "ISC"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "support:note",
+          "value": "Aucune date de fin de vie publiée."
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "Dépendances npm",
+      "name": "undici-types",
+      "version": "7.18.2",
+      "purl": "pkg:npm/undici-types@7.18.2",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "support:note",
+          "value": "Aucune date de fin de vie publiée."
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "Dépendances npm",
+      "name": "web-streams-polyfill",
+      "version": "3.3.3",
+      "purl": "pkg:npm/web-streams-polyfill@3.3.3",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "support:note",
+          "value": "Aucune date de fin de vie publiée."
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "Dépendances npm",
+      "name": "ws",
+      "version": "8.23.1",
+      "purl": "pkg:npm/ws@8.23.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "support:note",
+          "value": "Aucune date de fin de vie publiée."
+        }
+      ]
+    }
+  ]
+}

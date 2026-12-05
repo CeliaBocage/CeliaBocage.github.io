@@ -7,7 +7,7 @@ const PAGE_NAMES = {
   home: 'Accueil', cv: 'CV', 'cv-mobile': 'CV express', formations: 'Formations',
   experiences: 'Expériences', projets: 'Projets', 'vie-associative': 'Vie associative',
   passions: 'Passions', posts: 'Publications', 'mentions-legales': 'Mentions légales', 404: 'Page introuvable',
-  ctf: 'CTF caché (/admin)', iqwack: 'Jeu IQWACK',
+  ctf: 'CTF caché (/admin)', iqwack: 'Jeu IQWACK', sbom: 'SBOM (/sbom)',
 };
 const EVENT_NAMES = {
   cv: '📄 CV téléchargé', file: '📎 Fichier ouvert', outbound: '↗ Lien externe', email: '✉️ Clic sur l\'email',
