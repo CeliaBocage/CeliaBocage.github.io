@@ -98,7 +98,9 @@ CREATE TABLE IF NOT EXISTS page_views (
   UNIQUE(session_code, page)
 );
 
--- Cartes affichées sur les pages de navigation
+-- Cartes affichées sur les pages de navigation.
+-- i18n : traductions { "en": { champ: texte, … } } (lib/i18n.js), aussi
+-- ajoutée à la volée par l'API sur une base plus ancienne.
 CREATE TABLE IF NOT EXISTS cards (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   page TEXT NOT NULL,
@@ -121,10 +123,11 @@ CREATE TABLE IF NOT EXISTS cards (
   sort_order INTEGER DEFAULT 0,
   link_url TEXT,
   image_url TEXT,
-  created_at TEXT DEFAULT (datetime('now'))
+  created_at TEXT DEFAULT (datetime('now')),
+  i18n TEXT
 );
 
--- Publications du blog
+-- Publications du blog. i18n : comme pour cards.
 CREATE TABLE IF NOT EXISTS posts (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   slug TEXT UNIQUE NOT NULL,
@@ -142,7 +145,8 @@ CREATE TABLE IF NOT EXISTS posts (
   sort_order INTEGER DEFAULT 0,
   published INTEGER DEFAULT 0,
   created_at TEXT DEFAULT (datetime('now')),
-  updated_at TEXT DEFAULT (datetime('now'))
+  updated_at TEXT DEFAULT (datetime('now')),
+  i18n TEXT
 );
 
 -- Textes des pages statiques modifiés depuis l'admin. Chaque élément HTML

@@ -15,14 +15,19 @@
         return document.querySelectorAll('[data-edit]');
     }
 
+    // Sur les pages anglaises, seules les clés préfixées « en. » s'appliquent :
+    // un texte français modifié dans l'admin ne remplace pas sa traduction.
+    var PREFIX = window.LANG === 'en' ? 'en.' : '';
+
     function apply(map) {
         blocks().forEach(function (el) {
             if (!originals.has(el)) originals.set(el, el.innerHTML);
+            var key = PREFIX + el.dataset.edit;
             // La valeur venue de la base est du HTML : on la nettoie. Le texte
             // d'origine, lui, vient du fichier et reste tel quel.
-            var value = map && Object.prototype.hasOwnProperty.call(map, el.dataset.edit)
-                && typeof map[el.dataset.edit] === 'string'
-                ? window.sanitizeHtml(map[el.dataset.edit])
+            var value = map && Object.prototype.hasOwnProperty.call(map, key)
+                && typeof map[key] === 'string'
+                ? window.sanitizeHtml(map[key])
                 : originals.get(el);
             if (typeof value === 'string' && el.innerHTML !== value) el.innerHTML = value;
         });

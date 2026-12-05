@@ -352,3 +352,63 @@
   border-color: var(--line);
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
 }
+
+/* --- Sélecteur de langue (assets/js/i18n.js) --- */
+.lang-switch {
+  display: inline-grid;
+  place-items: center;
+  min-width: 38px;
+  height: 38px;
+  padding: 0 0.5rem;
+  border-radius: 10px;
+  border: 1px solid var(--line, #e8e3d6);
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.lang-switch:hover {
+  color: var(--duck-deep);
+  border-color: var(--duck);
+}
+
+.lang-switch:focus-visible {
+  outline: 2px solid var(--duck);
+  outline-offset: 2px;
+}
+
+.cvm-bar .lang-switch {
+  margin-left: auto;
+  margin-right: 0.5rem;
+}
+
+/* Sous le bouton de thème, pour ne pas chevaucher le nom. */
+.lang-switch-sidebar {
+  position: absolute;
+  top: calc(1.6rem + 34px + 0.4rem);
+  right: 1.1rem;
+  min-width: 34px;
+  height: 34px;
+  border-color: rgba(255, 248, 231, 0.18);
+  color: rgba(255, 248, 231, 0.72);
+}
+
+.lang-switch-sidebar:hover {
+  color: var(--duck);
+}
+
+/* Mobile : barre compacte (page-nav.css), le sélecteur se place entre le
+   bouton Menu et le bouton de thème. */
+@media (max-width: 900px) {
+  .site-wrapper > header .lang-switch-sidebar {
+    top: 0.7rem;
+    right: calc(1rem + 34px + 0.4rem);
+  }
+
+  .site-wrapper > header .menu-toggle {
+    margin-right: calc(44px + 34px + 0.4rem);
+  }
+}

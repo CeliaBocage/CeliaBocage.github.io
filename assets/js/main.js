@@ -27,8 +27,8 @@ document.addEventListener('DOMContentLoaded', function() {
             navList.classList.toggle('open', open);
             toggleButton.closest('header').classList.toggle('menu-open', open);
             toggleButton.setAttribute('aria-expanded', String(open));
-            toggleButton.setAttribute('aria-label', open ? 'Fermer le menu' : 'Menu');
-            toggleButton.textContent = open ? "✕ Fermer" : "☰ Menu";
+            toggleButton.setAttribute('aria-label', (window.t || String)(open ? 'Fermer le menu' : 'Menu'));
+            toggleButton.textContent = (window.t || String)(open ? '✕ Fermer' : '☰ Menu');
         };
 
         setMenu(false);
@@ -58,8 +58,8 @@ document.addEventListener('DOMContentLoaded', function() {
 function addLegalLink() {
     const footer = document.querySelector('footer');
     if (!footer) return;
-    const link = createElement('a', '', 'Mentions légales et confidentialité');
-    link.href = '/navigation/mentions-legales';
+    const link = createElement('a', '', (window.t || String)('Mentions légales et confidentialité'));
+    link.href = window.localPath ? window.localPath('/navigation/mentions-legales') : '/navigation/mentions-legales';
     const line = createElement('p', 'legal-link');
     line.appendChild(link);
     footer.appendChild(line);
@@ -75,7 +75,7 @@ function createElement(tag, className, text) {
 function addSkipLink(main) {
     main.id = main.id || 'contenu';
     main.tabIndex = -1;
-    const link = createElement('a', 'skip-link', 'Aller au contenu');
+    const link = createElement('a', 'skip-link', (window.t || String)('Aller au contenu'));
     link.href = '#' + main.id;
     document.body.prepend(link);
 }
@@ -87,15 +87,16 @@ function addPageToc(main) {
 
     const headings = [...main.querySelectorAll('.cv-main-content h2, .contact-section h2')];
     const toc = createElement('nav', 'page-toc');
-    toc.setAttribute('aria-label', 'Sur cette page');
+    toc.setAttribute('aria-label', (window.t || String)('Sur cette page'));
 
     const entries = headings.map(function(heading, index) {
         // La section contact a déjà son ancre (#contact).
         const target = heading.closest('.contact-section') || heading;
         target.id = target.id || 'section-' + (index + 1);
         target.classList.add('toc-target');
-        const text = heading.textContent.trim().toLocaleLowerCase('fr');
-        const link = createElement('a', '', text.charAt(0).toLocaleUpperCase('fr') + text.slice(1));
+        const locale = window.LANG || 'fr';
+        const text = heading.textContent.trim().toLocaleLowerCase(locale);
+        const link = createElement('a', '', text.charAt(0).toLocaleUpperCase(locale) + text.slice(1));
         link.href = '#' + target.id;
         toc.appendChild(link);
         return { target: target, link: link };
@@ -129,7 +130,7 @@ function addPager(main) {
     if (index < 0) return;
 
     const pager = createElement('nav', 'page-pager');
-    pager.setAttribute('aria-label', 'Pages voisines');
+    pager.setAttribute('aria-label', (window.t || String)('Pages voisines'));
     const add = function(source, className, label) {
         if (!source) return;
         const link = createElement('a', className);
@@ -137,15 +138,15 @@ function addPager(main) {
         link.append(createElement('small', '', label), source.textContent);
         pager.appendChild(link);
     };
-    add(links[index - 1], 'pager-prev', '← Précédent');
-    add(links[index + 1], 'pager-next', 'Suivant →');
+    add(links[index - 1], 'pager-prev', (window.t || String)('← Précédent'));
+    add(links[index + 1], 'pager-next', (window.t || String)('Suivant →'));
     main.appendChild(pager);
 }
 
 function addBackToTop() {
     const button = createElement('button', 'back-to-top', '↑');
     button.type = 'button';
-    button.setAttribute('aria-label', 'Revenir en haut de la page');
+    button.setAttribute('aria-label', (window.t || String)('Revenir en haut de la page'));
     const update = function() { button.hidden = window.scrollY < 600; };
     button.addEventListener('click', function() { window.scrollTo({ top: 0 }); });
     window.addEventListener('scroll', update, { passive: true });

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<!-- Généré par scripts/build-en.js depuis navigation/posts.html : ne pas modifier à la main. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Posts on cybersecurity, data and AI – Célia Bocage</title>
+  <meta name="description" content="Articles by Célia Bocage: lessons learned from internships and projects in cybersecurity, data science and AI governance.">
+  <link rel="canonical" href="https://www.celiabocage.com/en/navigation/posts">
+  <link rel="alternate" hreflang="fr" href="https://www.celiabocage.com/navigation/posts">
+  <link rel="alternate" hreflang="en" href="https://www.celiabocage.com/en/navigation/posts">
+  <link rel="alternate" hreflang="x-default" href="https://www.celiabocage.com/navigation/posts">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+    <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:site_name" content="Célia Bocage">
+  <meta property="og:title" content="Posts on cybersecurity, data and AI – Célia Bocage">
+  <meta property="og:description" content="Articles by Célia Bocage: lessons learned from internships and projects in cybersecurity, data science and AI governance.">
+  <meta property="og:url" content="https://www.celiabocage.com/en/navigation/posts">
+  <meta property="og:image" content="https://www.celiabocage.com/assets/Images/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/Images/duck.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/vim.css">
+  <script src="/assets/js/i18n.js"></script>
+  <script src="/assets/js/theme.js"></script>
+</head>
+<body>
+<div class="site-wrapper">
+<header>
+    <a class="logo" href="/en"><span class="logo-mark">CB</span>Célia Bocage</a>
+    <div data-edit="site.subtitle" class="subtitle">EPITA engineering student – Cybersecurity apprentice at HORIBA ABX SAS</div>
+
+    <button id="menuButton" class="menu-toggle" aria-label="Menu">☰ Menu</button>
+
+    <nav>
+        <ul id="menuList">
+            <li><a href="/en">Home</a></li>
+            <li><a href="cv">CV</a></li>
+            <li><a href="formations">Education</a></li>
+            <li><a href="experiences">Experience</a></li>
+            <li><a href="projets">Projects</a></li>
+            <li><a href="vie-associative">Volunteering</a></li>
+            <li><a href="passions">Interests</a></li>
+            <li><a href="posts">Posts</a></li>
+        </ul>
+    </nav>
+    <button type="button" class="hidden-duck duck-sidebar" data-duck="sidebar" aria-label="A hidden duck"><img src="/assets/Images/duck.svg" alt=""></button>
+</header>
+
+  <div class="content-area">
+    <main>
+      <h1 data-edit="posts.title">Posts</h1>
+
+      <div class="page-intro-details">
+        <p data-edit="posts.intro" class="intro-summary">Lessons learned, thoughts on data and AI, and takeaways from my projects and internships. Most posts were first written in French.</p>
+        <a href="https://www.linkedin.com/in/c%C3%A9lia-bocage-549b082ab/" target="_blank" rel="noopener" class="linkedin-cta">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          Follow me on LinkedIn
+        </a>
+      </div>
+
+      <!-- ===== Detail view (hidden by default) ===== -->
+      <div id="post-detail" style="display: none;">
+        <a href="#" class="back-link" id="back-to-posts">&larr; Back to posts</a>
+        <div id="post-detail-content"></div>
+      </div>
+
+      <div class="card-filters" id="card-filters"></div>
+
+      <!-- ===== Grid view (populated dynamically from API) ===== -->
+      <div class="posts-grid" id="posts-grid">
+        <p class="empty-state">Loading posts...</p>
+      </div>
+    </main>
+
+    <footer>
+      <p>&copy; <span id="year"></span> Célia Bocage - All rights reserved.</p>
+    </footer>
+  </div>
+</div>
+
+<script src="/assets/js/vendor/purify.min.js"></script>
+<script src="/assets/js/sanitize.js"></script>
+<script src="/assets/js/content.js"></script>
+<script src="/assets/js/main.js"></script>
+<script src="/assets/js/track.js"></script>
+<script src="/assets/js/api.js"></script>
+<script src="/assets/js/ducks.js"></script>
+<script src="/assets/js/posts-page.js"></script>
+<script src="/assets/js/happenings.js"></script>
+<script src="/assets/js/vim.js"></script>
+</body>
+</html>

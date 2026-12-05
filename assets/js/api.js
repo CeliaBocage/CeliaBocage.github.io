@@ -1,6 +1,12 @@
 // ===== Configuration =====
 const API_BASE = '/api';
 
+// Traduction des textes de l'interface (assets/js/i18n.js) et paramètre de
+// langue des appels à l'API (vide en français).
+const tr = (text) => (window.t ? window.t(text) : text);
+const LANG_QUERY = window.LANG === 'en' ? 'lang=en' : '';
+const withLang = (url) => (LANG_QUERY ? `${url}${url.includes('?') ? '&' : '?'}${LANG_QUERY}` : url);
+
 // ===== Formulaire de contact =====
 function initContactForm() {
   const form = document.getElementById('contact-form');
@@ -11,7 +17,7 @@ function initContactForm() {
     const btn = form.querySelector('button[type="submit"]');
     const feedback = document.getElementById('contact-feedback');
     btn.disabled = true;
-    btn.textContent = 'Envoi...';
+    btn.textContent = tr('Envoi...');
     feedback.textContent = '';
     feedback.className = 'contact-feedback';
 
@@ -33,21 +39,21 @@ function initContactForm() {
       const result = await res.json();
 
       if (res.ok) {
-        feedback.textContent = 'Message envoyé avec succès !';
+        feedback.textContent = tr('Message envoyé avec succès !');
         feedback.classList.add('success');
         form.reset();
         window.trackEvent?.('contact', window.location.pathname);
       } else {
-        feedback.textContent = result.error || 'Erreur lors de l\'envoi.';
+        feedback.textContent = result.error || tr('Erreur lors de l\'envoi.');
         feedback.classList.add('error');
       }
     } catch {
-      feedback.textContent = 'Impossible de contacter le serveur.';
+      feedback.textContent = tr('Impossible de contacter le serveur.');
       feedback.classList.add('error');
     }
 
     btn.disabled = false;
-    btn.textContent = 'Envoyer';
+    btn.textContent = tr('Envoyer');
   });
 }
 
@@ -95,7 +101,7 @@ function chipsHtml(item) {
 function formatPostDate(value) {
   const d = new Date(value);
   if (Number.isNaN(d.getTime())) return escapeHtml(value);
-  return d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+  return d.toLocaleDateString(window.LOCALE || 'fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
 }
 
 function renderPostCardHtml(post) {
@@ -193,10 +199,10 @@ function renderCardHtml(card) {
 // Étiquettes d'une fiche de formation, rangées par groupe.
 function chipGroupsHtml(card) {
   const groups = [
-    ['Repères', { context: card.context, category: card.category }],
-    ['Langages', { languages: card.languages }],
-    ['Outils', { tools: card.tools, libraries: card.libraries }],
-    ['Thèmes', { tags: card.tags }],
+    [tr('Repères'), { context: card.context, category: card.category }],
+    [tr('Langages'), { languages: card.languages }],
+    [tr('Outils'), { tools: card.tools, libraries: card.libraries }],
+    [tr('Thèmes'), { tags: card.tags }],
   ];
   return groups.map(([label, item]) => {
     const chips = chipsHtml(item);
@@ -218,7 +224,7 @@ function renderCardDetailHtml(card) {
     ${meta ? `<p class="fiche-meta">${meta}</p>` : ''}
     ${card.image_url ? `<img src="${escapeHtml(card.image_url)}" alt="" class="fiche-image">` : ''}
     <div class="fiche-content">${sanitizeHtml(card.description)}</div>
-    ${link ? `<a class="fiche-link" href="${link}" target="_blank" rel="noopener">Voir le site ↗</a>` : ''}
+    ${link ? `<a class="fiche-link" href="${link}" target="_blank" rel="noopener">${tr('Voir le site ↗')}</a>` : ''}
     ${footer}`;
 }
 
@@ -238,11 +244,11 @@ async function loadPosts() {
   try {
     const tag = params.get('tag') || '';
     const url = tag ? `${API_BASE}/posts?tag=${encodeURIComponent(tag)}` : `${API_BASE}/posts`;
-    const res = await fetch(url);
+    const res = await fetch(withLang(url));
     const posts = await res.json();
 
     if (!posts.length) {
-      container.innerHTML = '<p class="empty-state">Aucune publication pour le moment.</p>';
+      container.innerHTML = `<p class="empty-state">${tr('Aucune publication pour le moment.')}</p>`;
       return;
     }
 
@@ -251,7 +257,7 @@ async function loadPosts() {
     // Init filters after cards are rendered
     initCardFilters();
   } catch {
-    container.innerHTML = '<p class="empty-state">Impossible de charger les publications.</p>';
+    container.innerHTML = `<p class="empty-state">${tr('Impossible de charger les publications.')}</p>`;
   }
 }
 
@@ -265,7 +271,8 @@ function setPageMeta(title, description, path) {
   };
   const plain = (html) => new DOMParser().parseFromString(String(html || ''), 'text/html')
     .body.textContent.replace(/\s+/g, ' ').trim();
-  const url = `https://www.celiabocage.com/navigation/${path}`;
+  const prefix = window.LANG === 'en' ? '/en' : '';
+  const url = `https://www.celiabocage.com${prefix}/navigation/${path}`;
 
   document.title = `${plain(title)} – Célia Bocage`;
   set('link[rel="canonical"]', 'link', { rel: 'canonical', href: url });
@@ -280,7 +287,7 @@ async function loadSinglePost(slug) {
   if (!detail) return;
 
   try {
-    const res = await fetch(`${API_BASE}/posts?slug=${encodeURIComponent(slug)}`);
+    const res = await fetch(withLang(`${API_BASE}/posts?slug=${encodeURIComponent(slug)}`));
     if (!res.ok) throw new Error('Not found');
     const post = await res.json();
     setPageMeta(post.title, post.summary, `posts?slug=${encodeURIComponent(slug)}`);
@@ -295,7 +302,7 @@ async function loadSinglePost(slug) {
     if (filters) filters.style.display = 'none';
     detail.style.display = 'block';
     detail.querySelector('#post-detail-content').innerHTML =
-      '<p class="empty-state">Publication introuvable.</p>';
+      `<p class="empty-state">${tr('Publication introuvable.')}</p>`;
   }
 }
 
@@ -312,11 +319,11 @@ document.addEventListener('click', (e) => {
 // ===== Filtrage dynamique (multi-sélection, menus dépliants) =====
 
 const FILTER_DIMENSIONS = [
-  { name: 'Contexte', attr: 'context', isArray: false },
-  { name: 'Catégorie', attr: 'category', isArray: true },
-  { name: 'Langages', attr: 'languages', isArray: true },
-  { name: 'Outils', attr: 'tools', isArray: true },
-  { name: 'Bibliothèques', attr: 'libraries', isArray: true },
+  { name: tr('Contexte'), attr: 'context', isArray: false },
+  { name: tr('Catégorie'), attr: 'category', isArray: true },
+  { name: tr('Langages'), attr: 'languages', isArray: true },
+  { name: tr('Outils'), attr: 'tools', isArray: true },
+  { name: tr('Bibliothèques'), attr: 'libraries', isArray: true },
 ];
 
 function buildStructuredCategories(cards) {
@@ -351,7 +358,7 @@ function buildFlatTagCategories(cards) {
     });
   });
   if (allTags.size === 0) return [];
-  return [{ name: 'Tags', tags: [...allTags].sort(), attr: null, isArray: false }];
+  return [{ name: tr('Tags'), tags: [...allTags].sort(), attr: null, isArray: false }];
 }
 
 function initCardFilters() {
@@ -393,7 +400,7 @@ function initCardFilters() {
   filterContainer.innerHTML = `
     <div class="filter-bar">
       ${barHTML}
-      <button class="filter-reset" type="button">Réinitialiser</button>
+      <button class="filter-reset" type="button">${tr('Réinitialiser')}</button>
     </div>
     <div class="filter-active-tags" id="filter-active-tags"></div>
   `;
@@ -554,7 +561,7 @@ function paginateCards(grid, limit = CARDS_STEP) {
 
   const remaining = matching.length - limit;
   button.hidden = remaining <= 0;
-  button.textContent = `Charger plus (${remaining})`;
+  button.textContent = `${tr('Charger plus')} (${remaining})`;
   button.onclick = () => {
     paginateCards(grid, limit + CARDS_STEP);
     // Le focus suit la première vignette apparue (utile au clavier).
@@ -565,11 +572,11 @@ function paginateCards(grid, limit = CARDS_STEP) {
 // ===== Chargement dynamique des cartes =====
 async function loadCards(page, container) {
   try {
-    const res = await fetch(`${API_BASE}/cards?page=${page}`);
+    const res = await fetch(withLang(`${API_BASE}/cards?page=${encodeURIComponent(page)}`));
     const cards = await res.json();
 
     if (!cards.length) {
-      container.innerHTML = '<p class="empty-state">Aucun contenu pour le moment.</p>';
+      container.innerHTML = `<p class="empty-state">${tr('Aucun contenu pour le moment.')}</p>`;
       return;
     }
 
@@ -578,7 +585,7 @@ async function loadCards(page, container) {
     initCardFilters();
     paginateCards(container);
   } catch {
-    container.innerHTML = '<p class="empty-state">Impossible de charger le contenu.</p>';
+    container.innerHTML = `<p class="empty-state">${tr('Impossible de charger le contenu.')}</p>`;
   }
 }
 

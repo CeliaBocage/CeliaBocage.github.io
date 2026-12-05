@@ -1,5 +1,6 @@
 import { getDb } from '../lib/db.js';
 import { requireAdmin } from '../lib/auth.js';
+import { ensureI18nColumn, localize, requestedLang } from '../lib/i18n.js';
 
 function jsonField(value, fallback = '[]') {
   if (value === undefined || value === null) return fallback;
@@ -19,6 +20,7 @@ export default async function handler(req, res) {
     // ── Lecture (GET, public) ─────────────────────────────────────────────
     if (req.method === 'GET') {
       const { page, tag } = req.query;
+      await ensureI18nColumn(db, 'cards');
 
       let sql = 'SELECT * FROM cards';
       const args = [];
@@ -37,9 +39,15 @@ export default async function handler(req, res) {
           return tags.some(t => t.toLowerCase().includes(tag.toLowerCase()));
         });
       }
-      // Les pages publiques (?page=…) passent par le cache du CDN : une
-      // modification y apparaît en une à deux minutes. L'admin lit sans
-      // paramètre et voit toujours la base à jour.
+      // Les pages publiques (?page=…) reçoivent les textes dans leur langue
+      // (?lang=en), sans la colonne des traductions. L'admin lit sans
+      // paramètre et reçoit les lignes brutes.
+      if (page) {
+        const lang = requestedLang(req.query.lang);
+        cards = cards.map((card) => localize(card, 'cards', lang));
+      }
+      // Les pages publiques passent par le cache du CDN : une modification y
+      // apparaît en une à deux minutes. L'admin voit toujours la base à jour.
       res.setHeader('Cache-Control', page
         ? 'public, max-age=0, s-maxage=60, stale-while-revalidate=60'
         : 'no-store');

@@ -2,7 +2,7 @@
   "framework": null,
   "outputDirectory": ".",
   "functions": {
-    "api/page.js": { "includeFiles": "navigation/{posts,fiche}.html" }
+    "api/page.js": { "includeFiles": "{navigation,en/navigation}/{posts,fiche}.html" }
   },
   "cleanUrls": true,
   "trailingSlash": false,
@@ -55,7 +55,8 @@
     }
   ],
   "rewrites": [
-    { "source": "/sitemap.xml", "destination": "/api/sitemap" }
+    { "source": "/sitemap.xml", "destination": "/api/sitemap" },
+    { "source": "/en/assets/:path*", "destination": "/assets/:path*" }
   ],
   "redirects": [
     {

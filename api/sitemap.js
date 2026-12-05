@@ -1,7 +1,8 @@
 import { getDb } from '../lib/db.js';
 
 // Servi sur /sitemap.xml (voir vercel.json) : les pages fixes, puis une
-// adresse par fiche et par publication en ligne.
+// adresse par fiche et par publication en ligne, chacune en français et en
+// anglais (/en/…), avec les liens hreflang entre les deux versions.
 const SITE = 'https://www.celiabocage.com';
 
 const STATIC_PATHS = [
@@ -33,12 +34,23 @@ async function postPaths() {
     .map((post) => `/navigation/posts?slug=${encodeURIComponent(post.slug)}`);
 }
 
+// Adresse anglaise d'une page : /en, /en/navigation/…
+function englishPath(path) {
+  return path === '/' ? '/en' : `/en${path}`;
+}
+
 function renderSitemap(paths) {
-  const urls = paths
-    .map((path) => `  <url><loc>${SITE}${path.replace(/&/g, '&amp;')}</loc></url>`)
-    .join('\n');
+  const xml = (path) => `${SITE}${path.replace(/&/g, '&amp;')}`;
+  const urls = paths.flatMap((path) => {
+    const versions = { fr: path, en: englishPath(path) };
+    const links = Object.entries(versions)
+      .map(([lang, href]) => `<xhtml:link rel="alternate" hreflang="${lang}" href="${xml(href)}"/>`)
+      .concat(`<xhtml:link rel="alternate" hreflang="x-default" href="${xml(path)}"/>`)
+      .join('');
+    return Object.values(versions).map((href) => `  <url><loc>${xml(href)}</loc>${links}</url>`);
+  }).join('\n');
   return `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${urls}
 </urlset>
 `;

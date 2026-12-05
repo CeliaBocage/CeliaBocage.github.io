@@ -24,28 +24,28 @@
 
     async function load() {
         if (!Object.prototype.hasOwnProperty.call(CARD_PAGES, page)) {
-            showMessage('Fiche introuvable.');
+            showMessage(tr('Fiche introuvable.'));
             return;
         }
         back.href = page;
-        back.textContent = '← ' + CARD_PAGES[page];
+        back.textContent = '← ' + tr(CARD_PAGES[page]);
 
         try {
-            const res = await fetch(`${API_BASE}/cards?page=${encodeURIComponent(page)}`);
+            const res = await fetch(withLang(`${API_BASE}/cards?page=${encodeURIComponent(page)}`));
             if (!res.ok) throw new Error(res.status);
             const cards = sortCards(await res.json());
             const index = cards.findIndex((card) => String(card.id) === id);
             if (index < 0) {
-                showMessage('Fiche introuvable.');
+                showMessage(tr('Fiche introuvable.'));
                 return;
             }
             root.innerHTML = renderCardDetailHtml(cards[index]);
             setPageMeta(cards[index].title, cards[index].description,
                 `fiche?page=${encodeURIComponent(page)}&id=${encodeURIComponent(id)}`);
-            addNeighbour(cards[index - 1], 'pager-prev', '← Précédent');
-            addNeighbour(cards[index + 1], 'pager-next', 'Suivant →');
+            addNeighbour(cards[index - 1], 'pager-prev', tr('← Précédent'));
+            addNeighbour(cards[index + 1], 'pager-next', tr('Suivant →'));
         } catch {
-            showMessage('Impossible de charger le contenu.');
+            showMessage(tr('Impossible de charger le contenu.'));
         }
     }
 

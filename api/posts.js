@@ -1,5 +1,6 @@
 import { getDb } from '../lib/db.js';
 import { adminStatus, requireAdmin, BLOCKED_MESSAGE } from '../lib/auth.js';
+import { ensureI18nColumn, localize, requestedLang } from '../lib/i18n.js';
 
 // Normalise un champ liste : accepte un tableau (→ JSON) ou une chaîne déjà JSON.
 function jsonField(value, fallback = '[]') {
@@ -20,6 +21,8 @@ export default async function handler(req, res) {
     // ── Lecture (GET) ─────────────────────────────────────────────────────
     if (req.method === 'GET') {
       const { slug, tag, all } = req.query;
+      const lang = requestedLang(req.query.lang);
+      await ensureI18nColumn(db, 'posts');
       const status = await adminStatus(req);
       const admin = status === 'ok';
 
@@ -39,7 +42,10 @@ export default async function handler(req, res) {
         if (!result.rows.length) {
           return res.status(404).json({ error: 'Post non trouvé' });
         }
-        return res.status(200).json(result.rows[0]);
+        // L'éditeur de l'admin lit la ligne brute ; le site, sa version
+        // dans la langue de la page.
+        const post = result.rows[0];
+        return res.status(200).json(admin && !lang ? post : localize(post, 'posts', lang));
       }
 
       // Vue admin : tous les posts (brouillons inclus), tous les champs.
@@ -54,11 +60,16 @@ export default async function handler(req, res) {
       // Vue publique : posts publiés uniquement (sans le contenu complet).
       const result = await db.execute({
         sql: `SELECT id, slug, title, summary, tags, image_url, context, category,
-                     languages, tools, libraries, featured, sort_order, created_at
+                     languages, tools, libraries, featured, sort_order, created_at, i18n
               FROM posts WHERE published = 1 ORDER BY created_at DESC`,
         args: [],
       });
-      let posts = result.rows;
+      // Le contenu complet n'est pas envoyé : sa traduction non plus.
+      let posts = result.rows.map((post) => {
+        const out = localize(post, 'posts', lang);
+        delete out.content;
+        return out;
+      });
 
       if (tag) {
         posts = posts.filter(post => {

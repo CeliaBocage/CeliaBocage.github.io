@@ -65,13 +65,16 @@
     }
 
     function changePage(step) {
-        let path = window.location.pathname.replace(/\.html$/, '').replace(/\/index$/, '/');
+        // Les pages anglaises (/en/…) suivent le même ordre.
+        let path = window.location.pathname.replace(/\.html$/, '').replace(/\/index$/, '/')
+            .replace(/^\/en(?=\/|$)/, '') || '/';
         if (path === '/navigation/cv-mobile') path = '/navigation/cv';
         if (path === '/navigation/fiche') {
             path = `/navigation/${new URLSearchParams(window.location.search).get('page')}`;
         }
         const index = Math.max(0, PAGES.indexOf(path));
-        window.location.href = PAGES[(index + step + PAGES.length) % PAGES.length];
+        const target = PAGES[(index + step + PAGES.length) % PAGES.length];
+        window.location.href = window.localPath ? window.localPath(target) : target;
     }
 
     // ----- Liens étiquetés (f) -----

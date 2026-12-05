@@ -46,6 +46,24 @@ Mon engagement bénévole :
 * **Base de données :** Turso (libSQL), pour les cartes, les publications, les textes modifiables, les messages et les visites.
 * **Tests :** `node:test`, lancés par GitHub Actions à chaque push et pull request.
 
+## 🇬🇧 Version anglaise
+
+Le site existe en anglais sous `/en/…` (`/en`, `/en/navigation/cv`…). Un bouton FR / EN, ajouté par `assets/js/i18n.js`, mène à la même page dans l'autre langue. Les pages déclarent leurs versions (`hreflang`), et le sitemap annonce les deux langues.
+
+* **Pages statiques :** `en/` est **généré**, il ne se modifie pas à la main. Après un changement d'une page française, lancer :
+  ```bash
+  node scripts/build-en.js
+  ```
+  Les traductions sont des paires [français, anglais] dans `scripts/i18n/pages.en.js`. Si un texte français a changé, sa paire ne trouve plus rien : le script et les tests échouent en indiquant le texte à retraduire.
+* **Textes écrits en JavaScript** (boutons, filtres, messages) : dictionnaire de `assets/js/i18n.js`.
+* **Fiches et publications :** colonne `i18n` des tables `cards` et `posts` (`lib/i18n.js`), servie par l'API avec `?lang=en`. Un champ sans traduction garde le français. Les traductions sont dans `scripts/i18n/{cards,posts}.en.js`, les étiquettes dans `scripts/i18n/terms.en.js`. Pour les écrire en base :
+  ```bash
+  node --env-file=.env.local scripts/translate-en.js
+  ```
+  Sans option, le script n'écrit rien : il affiche ce qui changerait, et signale les fiches modifiées dans l'admin depuis leur traduction. Ajouter `--write` pour écrire.
+* **Textes modifiables :** sur les pages anglaises, seules les clés préfixées `en.` de `site_content` s'appliquent (par exemple `en.home.role`).
+* **Non traduits :** le CV PDF, les textes des schémas SVG, l'espace admin et les jeux cachés.
+
 ## 🚀 Installation & Visualisation
 
 1.  Cloner ce dépôt et installer les dépendances :

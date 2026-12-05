@@ -224,4 +224,8 @@
     font-weight: 600;
     color: var(--pond-600);
   }
+
+  :lang(en) .intro-block.cv-foldable:not(.is-open)::after {
+    content: 'Read more';
+  }
 }

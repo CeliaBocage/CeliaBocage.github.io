@@ -21,7 +21,8 @@
         document.querySelectorAll('.theme-toggle').forEach(function (btn) {
             var dark = theme === 'dark';
             btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
-            btn.setAttribute('aria-label', dark ? 'Passer en mode clair' : 'Passer en mode sombre');
+            var label = dark ? 'Passer en mode clair' : 'Passer en mode sombre';
+            btn.setAttribute('aria-label', window.t ? window.t(label) : label);
             btn.title = btn.getAttribute('aria-label');
         });
     }
