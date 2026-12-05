@@ -9,7 +9,7 @@
 -- migration idempotent (voir scripts/migrate-visits-journal.js) plutôt que par
 -- ce fichier : il décrit l'état cible, il ne le fabrique pas.
 --
--- Exécution sur une base neuve : turso db shell portfolio < db/schema.sql
+-- Exécution sur une base neuve : turso db shell portfollio < db/schema.sql
 
 -- Sessions : un code anonyme par navigateur (assets/js/api.js, localStorage)
 CREATE TABLE IF NOT EXISTS sessions (
@@ -46,14 +46,45 @@ CREATE TABLE IF NOT EXISTS visits (
 CREATE INDEX IF NOT EXISTS idx_visits_page ON visits(page);
 CREATE INDEX IF NOT EXISTS idx_visits_visited_at ON visits(visited_at);
 
--- Ancien compteur, gardé pour mémoire : 48 vues cumulées sans dates, donc
--- inutilisable en statistiques. Affiché à part dans l'espace admin.
-CREATE TABLE IF NOT EXISTS visits_legacy (
-  page TEXT PRIMARY KEY,
-  count INTEGER NOT NULL DEFAULT 0,
-  session_id INTEGER,
-  session_code TEXT
+-- Complément d'une vue (lib/analytics.js, qui crée ces tables si besoin) :
+-- provenance, appareil, pays, temps passé. visit_key regroupe les vues d'une
+-- même visite (30 minutes d'inactivité en ouvrent une nouvelle).
+CREATE TABLE IF NOT EXISTS visit_details (
+  visit_id INTEGER PRIMARY KEY,
+  visit_key TEXT,
+  path TEXT,
+  source TEXT,
+  referrer TEXT,
+  medium TEXT,
+  campaign TEXT,
+  device TEXT,
+  browser TEXT,
+  os TEXT,
+  screen TEXT,
+  lang TEXT,
+  country TEXT,
+  city TEXT,
+  duration INTEGER,
+  scroll INTEGER,
+  theme TEXT,
+  connection TEXT,
+  load_ms INTEGER
 );
+CREATE INDEX IF NOT EXISTS idx_visit_details_key ON visit_details(visit_key);
+
+-- Actions : CV téléchargé, lien externe, email, formulaire commencé ou envoyé,
+-- texte copié, section lue, thème, filtre, commande du terminal, canard trouvé,
+-- partie lancée, verrou du CTF ouvert (liste fermée : EVENT_TYPES).
+CREATE TABLE IF NOT EXISTS visit_events (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  visit_key TEXT,
+  session_code TEXT,
+  page TEXT,
+  type TEXT NOT NULL,
+  target TEXT,
+  created_at TEXT DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS idx_visit_events_date ON visit_events(created_at);
 
 -- Résumé par visiteur et par page, alimenté en upsert à chaque vue.
 CREATE TABLE IF NOT EXISTS page_views (

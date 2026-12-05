@@ -46,6 +46,7 @@
 
     function advance() {
         step += 1;
+        window.trackEvent?.('ctf', `Verrou ${step} ouvert`);
         localStorage.setItem(STEP_KEY, step);
         reply.textContent = 'Clac.';
         input.value = '';

@@ -86,12 +86,14 @@ Pour rendre un nouveau passage modifiable : ajouter `data-edit="page.nom"` sur l
 
 ### Statistiques de visites
 
-Chaque vue est enregistrée dans la table `visits` avec sa date, ce qui permet un suivi par mois et par page. Deux points à connaître :
+Chaque vue est enregistrée dans la table `visits` avec sa date. `visit_details` la complète (provenance, campagne `utm_*`, appareil, navigateur, pays et ville fournis par Vercel, temps passé, profondeur de lecture) et `visit_events` note les actions (CV téléchargé, liens externes, email, formulaire commencé ou envoyé, impression, copie, sections lues, filtres, thème, terminal, canards, jeux, CTF). Les deux tables sont créées automatiquement au premier appel ([`lib/analytics.js`](lib/analytics.js)) ; la collecte est dans [`assets/js/track.js`](assets/js/track.js). Les statistiques de plus de **13 mois** sont effacées automatiquement (`purgeOld`, lancée au passage des visites, au plus toutes les 6 heures) et l'identifiant du navigateur est renouvelé au même terme ; les messages de contact ne sont pas concernés. L'onglet *Visites* de l'admin les analyse par période (indicateurs et évolution, courbe, jours et heures, parcours vers le contact, qualité des visites par source, durée et profondeur des visites, fidélité, sources, pages et temps de chargement, sections lues, curiosités, adresses 404, parcours des visites, export CSV).
+
+Pour savoir quel envoi amène des visites, ajouter un paramètre au lien partagé, par exemple `https://www.celiabocage.com/?utm_source=cv-pdf`. Les robots qui se déclarent ne sont pas comptés. À connaître aussi :
 
 * Le **code de session** vit dans le `localStorage` du navigateur : un visiteur reste le même visiteur d'une visite à l'autre. Avant, il était en `sessionStorage` et chaque onglet comptait pour une personne différente.
 * **Vos propres visites ne sont pas comptées.** Le drapeau est posé automatiquement à la connexion à l'espace admin. Pour le poser ou le retirer à la main sur un appareil : ouvrir n'importe quelle page avec `?notrack=1` ou `?notrack=0`.
 
-L'ancien compteur sans dates est conservé sous `visits_legacy` et affiché à part : ses 48 vues cumulées ne sont pas comparables aux chiffres du journal.
+L'ancien compteur sans dates (`visits_legacy`, 48 vues) a été abandonné : il est supprimé de la base au premier ménage automatique.
 
 ### Alerte email des messages
 

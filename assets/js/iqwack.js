@@ -113,6 +113,7 @@
     }
 
     function start() {
+        window.trackEvent?.('game', 'IQWACK');
         player = {
             x: W / 2, y: H / 2, r: 15, hp: 6, speed: 3.2, damage: 3.5,
             delay: 22, wait: 0, safe: 0, triple: false, face: 1,

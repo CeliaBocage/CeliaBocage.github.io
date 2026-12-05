@@ -55,6 +55,9 @@
         const line = input.value;
         input.value = '';
         print('mare-typed', `${shell.prompt()} ${line}`);
+        // Seul le nom de la commande est noté, jamais ses arguments.
+        const command = line.trim().split(/\s+/)[0];
+        if (command) window.trackEvent?.('terminal', command.slice(0, 30));
         const output = shell.run(line);
         if (output) print('mare-output', output);
         prompt.textContent = shell.prompt();

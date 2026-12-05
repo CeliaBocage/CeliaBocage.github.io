@@ -81,6 +81,7 @@
     };
 
     function start() {
+        window.trackEvent?.('game', 'Pêche aux canards');
         state.mode = 'playing';
         state.left = DURATION;
         state.score = 0;

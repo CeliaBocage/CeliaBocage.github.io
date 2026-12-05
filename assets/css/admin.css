@@ -276,6 +276,36 @@ a.stat-card:hover { border-color: var(--accent-line); }
 .details { margin-top: 1.5rem; }
 .details summary { cursor: pointer; font-weight: 600; margin-bottom: .75rem; }
 
+#visits-content h3 { margin: 1.5rem 0 .7rem; font-size: 1rem; }
+#visits-content .panel-box { margin-bottom: 1rem; min-width: 0; }
+#visits-content .panel-box h3 { margin-top: 0 !important; }
+#visits-content .toolbar { flex-direction: row; flex-wrap: wrap; align-items: center; margin-bottom: 1rem; }
+.delta { font-size: .75rem; margin-top: .2rem; }
+.delta.up { color: var(--ok); }
+.delta.down { color: var(--bad); }
+.columns { display: flex; align-items: flex-end; gap: 2px; height: 160px; border-bottom: 1px solid var(--line); }
+.columns .col { flex: 1; height: 100%; display: flex; align-items: flex-end; justify-content: center; }
+.columns .col:hover { background: var(--accent-soft); }
+.columns i { display: block; width: 100%; max-width: 28px; background: var(--accent); border-radius: 4px 4px 0 0; }
+.axis { display: flex; justify-content: space-between; color: var(--muted); font-size: .75rem; margin-top: .3rem; }
+.heatmap { display: grid; grid-template-columns: 2.5rem repeat(24, minmax(12px, 1fr)); gap: 2px; align-items: center; }
+.heat-day, .heat-hour { font-size: .72rem; color: var(--muted); white-space: nowrap; }
+.heat-cell { height: 18px; border-radius: 3px; background: linear-gradient(rgb(79 70 229 / var(--heat)), rgb(79 70 229 / var(--heat))), #eef0f4; }
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+.stat-grid .panel-box { margin-bottom: 0 !important; }
+.ranking { list-style: none; font-size: .84rem; }
+.ranking li { display: grid; grid-template-columns: 1fr auto; gap: .15rem .6rem; margin-bottom: .55rem; }
+.rank-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rank-value { font-variant-numeric: tabular-nums; font-weight: 600; }
+.ranking .bar { grid-column: 1 / -1; height: 5px; }
+.journey { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: .6rem .9rem; margin-bottom: .4rem; font-size: .85rem; }
+.journey summary { cursor: pointer; }
+.journey summary .msg-date { float: right; }
+.journey .small { margin: .5rem 0; }
+.steps { padding-left: 1.4rem; line-height: 1.7; }
+#visits-content .stat-grid { margin-bottom: 1rem; }
+.funnel .bar { background: var(--accent); }
+
 /* ---- Messages ---- */
 .msg-card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 1rem 1.2rem; margin-bottom: .75rem; }
 .msg-head { font-size: .9rem; margin-bottom: .4rem; display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; }

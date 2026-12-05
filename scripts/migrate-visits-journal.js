@@ -9,6 +9,7 @@
  * (table vide). Résultat : aucune statistique datée, et impossible de savoir
  * quelles pages étaient lues.
  *
+ * (Historique : `visits_legacy` est depuis supprimée par lib/analytics.js.)
  * L'ancien compteur est conservé sous `visits_legacy` plutôt que converti :
  * il n'a pas de dates, et inventer des horodatages pour ses 48 vues
  * fabriquerait des statistiques fausses. Le journal repart donc de zéro, et

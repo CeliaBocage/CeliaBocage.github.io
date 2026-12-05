@@ -103,6 +103,7 @@
     };
 
     function start() {
+        window.trackEvent?.('game', 'Tir aux canards');
         state.mode = 'playing';
         state.left = DURATION;
         state.score = 0;

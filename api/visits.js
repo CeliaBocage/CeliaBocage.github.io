@@ -1,6 +1,9 @@
 import { getDb } from '../lib/db.js';
 import { isAdmin } from '../lib/auth.js';
 import { takeSlot } from '../lib/rate-limit.js';
+import { buildReport, isBot, purgeOld, recordDetail, recordEvent, recordPing } from '../lib/analytics.js';
+
+const PERIODS = [0, 7, 30, 90, 365];
 
 async function getOrCreateSessionId(db, session_code) {
   if (!session_code) return null;
@@ -42,17 +45,45 @@ export default async function handler(req, res) {
   try {
     const db = getDb();
 
-    if (req.method === 'POST') {
+    // Compléments d'une vue déjà comptée : temps passé, actions.
+    if (req.method === 'POST' && req.query.type) {
+      const slot = await takeSlot(req, 'signal', 300, 10 * 60);
+      if (!slot.allowed) return res.status(429).json({ error: 'Trop de requêtes' });
+
+      const body = req.body || {};
+      let saved = false;
+      if (req.query.type === 'ping') saved = await recordPing(db, body, session_code);
+      else if (req.query.type === 'event') saved = await recordEvent(db, body, session_code, page);
+      return saved
+        ? res.status(200).json({ success: true })
+        : res.status(400).json({ error: 'Paramètre invalide' });
+    }
+
+    if (req.method === 'POST' && !isBot(req)) {
       // 60 vues par 10 minutes : large pour une visite, trop peu pour gonfler.
       const slot = await takeSlot(req, 'visit', 60, 10 * 60);
       if (!slot.allowed) return res.status(429).json({ error: 'Trop de requêtes' });
 
       const session_id = await getOrCreateSessionId(db, session_code);
 
-      await db.execute({
+      const inserted = await db.execute({
         sql: 'INSERT INTO visits (page, session_id, session_code) VALUES (?, ?, ?)',
         args: [page, session_id, session_code],
       });
+      const id = Number(inserted.lastInsertRowid);
+
+      // Un détail manquant ne doit pas faire perdre la vue.
+      try {
+        await recordDetail(db, req, id);
+      } catch (err) {
+        console.error('Erreur visits (détail):', err);
+      }
+      // Ménage des données de plus de 13 mois, sans faire échouer la vue.
+      try {
+        await purgeOld(db);
+      } catch (err) {
+        console.error('Erreur visits (purge):', err);
+      }
 
       // Upsert page_views: increment view_count or create new row
       if (session_code) {
@@ -69,20 +100,18 @@ export default async function handler(req, res) {
         sql: 'SELECT COUNT(*) as count FROM visits WHERE page = ?',
         args: [page],
       });
-      return res.status(200).json({ page, count: result.rows[0]?.count || 1 });
+      return res.status(200).json({ page, count: result.rows[0]?.count || 1, id });
     }
 
-    if (req.method === 'GET') {
+    // Un robot reçoit le compteur sans être compté.
+    if (req.method === 'GET' || req.method === 'POST') {
       // Vue admin : statistiques globales (protégée par mot de passe)
       if (req.query.stats === '1') {
         if (!(await isAdmin(req))) {
           return res.status(401).json({ error: 'Non autorisé' });
         }
-        const byPage = await db.execute(
-          `SELECT page, COUNT(*) as count, COUNT(DISTINCT session_code) as visiteurs,
-                  MAX(visited_at) as derniere
-           FROM visits GROUP BY page ORDER BY count DESC`
-        );
+        const days = Number(req.query.days ?? 30);
+        const report = await buildReport(db, PERIODS.includes(days) ? days : 30);
         // Par mois : c'est ce qui répond à « est-ce que des gens sont venus
         // ces derniers temps », impossible à savoir avec un simple compteur.
         const byMonth = await db.execute(
@@ -97,28 +126,14 @@ export default async function handler(req, res) {
                   (SELECT COUNT(*) FROM visits WHERE visited_at >= date('now', '-30 day')) as visites_30j,
                   (SELECT COUNT(DISTINCT session_code) FROM visits WHERE visited_at >= date('now', '-30 day')) as visiteurs_30j`
         );
-        // Le compteur d'avant la migration en journal : pas de dates, donc pas
-        // de statistiques possibles, mais le total reste affiché pour mémoire.
-        let legacy = 0;
-        try {
-          const r = await db.execute('SELECT SUM(count) as total FROM visits_legacy');
-          legacy = Number(r.rows[0]?.total || 0);
-        } catch {
-          legacy = 0; // table absente : rien à afficher
-        }
-        const recent = await db.execute(
-          `SELECT page, session_code, visited_at FROM visits ORDER BY visited_at DESC LIMIT 50`
-        );
         return res.status(200).json({
-          pages: byPage.rows,
+          ...report,
           months: byMonth.rows,
           total_visits: totals.rows[0]?.total_visits || 0,
           total_visiteurs: totals.rows[0]?.total_visiteurs || 0,
           total_sessions: totals.rows[0]?.total_sessions || 0,
           visites_30j: totals.rows[0]?.visites_30j || 0,
           visiteurs_30j: totals.rows[0]?.visiteurs_30j || 0,
-          legacy_visits: legacy,
-          recent: recent.rows,
         });
       }
 

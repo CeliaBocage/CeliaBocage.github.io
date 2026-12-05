@@ -1,4 +1,4 @@
-const CACHE_NAME = 'portfolio-v37';
+const CACHE_NAME = 'portfolio-v40';
 const CACHE_DURATION = 60 * 60 * 1000; // 1 heure en ms
 
 // Sur l'ancien hote, redirige vers celiabocage.com, ce service worker ne sert
@@ -44,6 +44,7 @@ const PRECACHE_URLS = [
     '/assets/css/cards.css',
     '/assets/css/posts.css',
     '/assets/js/main.js',
+    '/assets/js/track.js',
     '/assets/js/api.js',
     '/assets/js/vendor/purify.min.js',
     '/assets/js/sanitize.js',

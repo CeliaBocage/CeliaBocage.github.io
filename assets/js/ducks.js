@@ -334,6 +334,7 @@
 
             duck.addEventListener('click', () => {
                 const isNew = !found.has(id);
+                if (!found.has(id)) window.trackEvent?.('duck', id);
                 found.add(id);
                 saveFound(found);
                 duck.classList.add('is-found');

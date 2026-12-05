@@ -161,7 +161,7 @@ async function loadContent() {
 const loaders = {
   posts: () => fetchJson('posts', '/posts?all=1'),
   cards: () => fetchJson('cards', '/cards'),
-  visits: () => fetchJson('visits', '/visits?stats=1'),
+  visits: () => fetchJson('visits', `/visits?stats=1&days=${visitDays}`),
   messages: () => fetchJson('messages', '/contact'),
   content: loadContent,
 };
@@ -379,7 +379,7 @@ const NEEDS = {
   cards: ['cards', 'content'],
   posts: ['posts'],
   messages: ['messages'],
-  visits: ['visits'],
+  visits: ['visits', 'posts', 'cards'],
 };
 const CONTAINERS = {
   overview: 'overview-content', pages: 'blocks-list', cards: 'cards-list',
@@ -1622,38 +1622,6 @@ async function onDragEnd() {
   }
   await ensure('cards', true);
   renderCards();
-}
-
-// ---- Visites ----------------------------------------------------------------
-
-function renderVisits() {
-  const d = cache.visits;
-  const maxViews = Math.max(1, ...d.months.map(m => m.vues));
-  const bar = (n) => `<span class="bar" style="width:${Math.round((n / maxViews) * 100)}%"></span>`;
-  $('visits-content').innerHTML = `
-    <div class="stat-cards">
-      ${statCard(d.visiteurs_30j, 'visiteurs (30 jours)')}
-      ${statCard(d.visites_30j, 'vues (30 jours)')}
-      ${statCard(d.total_visiteurs, 'visiteurs au total')}
-      ${statCard(d.total_visits, 'vues au total')}
-    </div>
-    <h3>Par mois</h3>
-    ${d.months.length ? `<table class="data-table"><thead><tr><th>Mois</th><th>Visiteurs</th><th>Vues</th><th class="bar-col"></th></tr></thead><tbody>
-      ${d.months.map(m => `<tr><td>${escapeHtml(m.mois)}</td><td>${m.visiteurs}</td><td>${m.vues}</td><td class="bar-col">${bar(m.vues)}</td></tr>`).join('')}
-    </tbody></table>` : '<p class="muted">Aucune visite enregistrée pour le moment.</p>'}
-    <h3>Vues par page</h3>
-    <div class="table-wrap"><table class="data-table"><thead><tr><th>Page</th><th>Visiteurs</th><th>Vues</th><th>Dernière</th></tr></thead><tbody>
-      ${d.pages.map(p => `<tr><td>${escapeHtml(p.page)}</td><td>${p.visiteurs}</td><td>${p.count}</td><td>${escapeHtml(p.derniere || '')}</td></tr>`).join('')}
-    </tbody></table></div>
-    <details class="details">
-      <summary>50 dernières visites</summary>
-      <div class="table-wrap"><table class="data-table"><thead><tr><th>Date</th><th>Page</th><th>Session</th></tr></thead><tbody>
-        ${d.recent.map(r => `<tr><td>${escapeHtml(r.visited_at)}</td><td>${escapeHtml(r.page)}</td><td>${escapeHtml(r.session_code || '')}</td></tr>`).join('')}
-      </tbody></table></div>
-    </details>
-    <p class="stat-note">Vos propres visites ne sont plus comptées depuis ce navigateur.
-    ${d.legacy_visits ? `Avant le passage au journal daté, l'ancien compteur totalisait ${d.legacy_visits} vues, sans dates ni visiteurs distincts.` : ''}
-    ${d.total_sessions ? `${d.total_sessions} sessions ont été enregistrées au total, dont beaucoup avant cette correction : ce chiffre n'est pas comparable aux visiteurs ci-dessus.` : ''}</p>`;
 }
 
 // ---- Messages ---------------------------------------------------------------
